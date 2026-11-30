@@ -3,7 +3,7 @@ module.exports = function (config) {
   var junitOutputDir = 'junit'
 
   config.set({
-    browserDisconnectTimeout: 15000,
+    browserDisconnectTimeout: 20000,
     customLaunchers: {
       ChromeHeadlessNoSandbox: {
         base: 'ChromeHeadless',

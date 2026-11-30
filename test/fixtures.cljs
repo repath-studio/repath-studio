@@ -10,7 +10,6 @@
    [renderer.element.effects :as-alias element.effects]
    [renderer.error.effects :as-alias error.effects]
    [renderer.i18n.effects :as-alias i18n.effects]
-   [renderer.input.events :as-alias input.events]
    [renderer.shell.effects :as-alias shell.effects]
    [renderer.theme.effects :as-alias theme.effects]
    [renderer.utils.element :as utils.element]
@@ -239,8 +238,4 @@
 
 (rf/reg-fx
  ::effects/ipc-invoke
- (fn [_]))
-
-(rf/reg-event-db
- ::input.events/keyboard
  (fn [_]))
