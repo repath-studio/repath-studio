@@ -549,6 +549,11 @@
  {:label "Πολύγωνο"
   :create-polygon "Δημιουργία πολύγωνου"}
 
+ :renderer.tool.impl.extension.regular-polygon
+ {:label "Κανονικό πολύγωνο"
+  :create-regular-polygon "Δημιουργία κανονικού πολυγώνου"
+  :polygon-radius "ακτίνα πολυγώνου"}
+
  :renderer.tool.impl.element.image
  {:label "Εικόνα"}
 
@@ -688,6 +693,21 @@
  :renderer.element.impl.custom.guide
  {:vertical "Κάθετος"
   :horizontal "Οριζόντιος"}
+
+ :renderer.element.impl.custom.regular-polygon
+ {:label "Κανονικό πολύγωνο"
+  :description "Κλειστό σχήμα με ρυθμιζόμενο αριθμό ίσων πλευρών,
+                αποικονιζόμενο ως <polygon>. Το σχήμα ορίζεται από το
+                κέντρο του, την ακτίνα του περιγεγραμμένου κύκλου και τον
+                αριθμό των πλευρών."
+  :cx "Η οριζόντια συντεταγμένη του κέντρου του πολυγώνου."
+  :cy "Η κάθετη συντεταγμένη του κέντρου του πολυγώνου."
+  :r "Η ακτίνα του περιγεγραμμένου κύκλου του πολυγώνου."
+  :sides "Ο αριθμός των πλευρών."
+  :rotation "Η περιστροφή του πολυγώνου με φορά των δεικτών
+              του ρολογιού, σε μοίρες."
+  :r-handle "χειριστήριο ακτίνας"
+  :vertex "κορυφή"}
 
  :renderer.tool.impl.base.transform.core
  {:label "Μετασχηματισμός"

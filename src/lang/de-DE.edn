@@ -530,6 +530,11 @@
  {:label "Polygon"
   :create-polygon "Polygon erstellen"}
 
+ :renderer.tool.impl.extension.regular-polygon
+ {:label "Regelmäßiges Polygon"
+  :create-regular-polygon "Regelmäßiges Polygon erstellen"
+  :polygon-radius "Polygonradius"}
+
  :renderer.tool.impl.element.image
  {:label "Bild"}
 
@@ -683,6 +688,20 @@
  :renderer.element.impl.custom.guide
  {:vertical "Vertikal"
   :horizontal "Horizontal"}
+
+ :renderer.element.impl.custom.regular-polygon
+ {:label "Regelmäßiges Polygon"
+  :description "Eine geschlossene Form mit einer konfigurierbaren Anzahl
+                gleicher Seiten, dargestellt als <polygon>. Die Form wird
+                durch ihren Mittelpunkt, den Radius ihres Umkreises und die
+                Anzahl der Seiten definiert."
+  :cx "Horizontale Koordinate des Polygon-Zentrums."
+  :cy "Vertikale Koordinate des Polygon-Zentrums."
+  :r "Der Radius des Umkreises des Polygons."
+  :sides "Die Anzahl der Seiten."
+  :rotation "Die Drehung des Polygons im Uhrzeigersinn in Grad."
+  :r-handle "Radiusgriff"
+  :vertex "Ecke"}
 
  :renderer.tool.impl.base.transform.core
  {:label "Transformieren"

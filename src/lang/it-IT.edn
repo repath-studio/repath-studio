@@ -473,6 +473,11 @@
  {:label "Poligono"
   :create-polygon "Crea poligono"}
 
+ :renderer.tool.impl.extension.regular-polygon
+ {:label "Poligono regolare"
+  :create-regular-polygon "Crea poligono regolare"
+  :polygon-radius "raggio del poligono"}
+
  :renderer.tool.impl.element.image
  {:label "Immagine"}
 
@@ -680,6 +685,20 @@
  :renderer.element.impl.custom.guide
  {:vertical "Verticale"
   :horizontal "Orizzontale"}
+
+ :renderer.element.impl.custom.regular-polygon
+ {:label "Poligono regolare"
+  :description "Una forma chiusa con un numero configurabile di lati uguali,
+                resa come <polygon>. La forma è definita dal suo centro, dal
+                raggio della sua circonferenza circoscritta e dal numero di
+                lati."
+  :cx "Coordinata orizzontale del centro del poligono."
+  :cy "Coordinata verticale del centro del poligono."
+  :r "Il raggio della circonferenza circoscritta del poligono."
+  :sides "Il numero di lati."
+  :rotation "La rotazione del poligono in senso orario, in gradi."
+  :r-handle "maniglia di raggio"
+  :vertex "vertice"}
 
  :renderer.tool.impl.base.transform.core
  {:label "Trasforma"

@@ -480,6 +480,11 @@
  {:label "多角形"
   :create-polygon "多角形を作成"}
 
+ :renderer.tool.impl.extension.regular-polygon
+ {:label "正多角形"
+  :create-regular-polygon "正多角形を作成"
+  :polygon-radius "多角形の半径"}
+
  :renderer.tool.impl.element.image
  {:label "画像"}
 
@@ -624,6 +629,18 @@
  :renderer.element.impl.custom.guide
  {:vertical "垂直"
   :horizontal "水平"}
+
+ :renderer.element.impl.custom.regular-polygon
+ {:label "正多角形"
+  :description "辺の数を設定でき、<polygon>としてレンダリングされる閉じた形状です。
+                形状は中心、外接円の半径、辺の数によって定義されます。"
+  :cx "多角形の中心のX座標。"
+  :cy "多角形の中心のY座標。"
+  :r "多角形の外接円の半径。"
+  :sides "辺の数。"
+  :rotation "多角形の時計回りの回転（度数法）。"
+  :r-handle "半径ハンドル"
+  :vertex "頂点"}
 
  :renderer.tool.impl.base.transform.core
  {:label "変形"

@@ -455,6 +455,11 @@
  {:label "Çokgen"
   :create-polygon "Çokgen oluştur"}
 
+ :renderer.tool.impl.extension.regular-polygon
+ {:label "Düzgün çokgen"
+  :create-regular-polygon "Düzgün çokgen oluştur"
+  :polygon-radius "çokgen yarıçapı"}
+
  :renderer.tool.impl.element.image
  {:label "Resim"}
 
@@ -658,6 +663,19 @@
  :renderer.element.impl.custom.guide
  {:vertical "Dikey"
   :horizontal "Yatay"}
+
+ :renderer.element.impl.custom.regular-polygon
+ {:label "Düzgün çokgen"
+  :description "Yapılandırılabilir sayıda eşit kenara sahip, <polygon>
+                olarak gösterilen kapalı bir şekil. Şekil merkezi, çevrel
+                çemberinin yarıçapı ve kenar sayısı ile tanımlanır."
+  :cx "Çokgenin merkezinin yatay koordinatı."
+  :cy "Çokgenin merkezinin dikey koordinatı."
+  :r "Çokgenin çevrel çemberinin yarıçapı."
+  :sides "Kenar sayısı."
+  :rotation "Çokgenin saat yönünde dönüşü, derece cinsinden."
+  :r-handle "yarıçap tutamacı"
+  :vertex "köşe"}
 
  :renderer.tool.impl.base.transform.core
  {:label "Dönüştür"

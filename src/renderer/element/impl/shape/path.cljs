@@ -58,6 +58,12 @@
                          (.scale scale-x scale-y)
                          (.translate x y)))))
 
+(defmethod element.hierarchy/rotate :path
+  [el angle [cx cy]]
+  (update-path el #(->> (utils.transform/rotate angle cx cy)
+                        (clj->js)
+                        (.matrix %))))
+
 (defmethod element.hierarchy/bbox :path
   [el transform]
   (some-> el :attrs :d

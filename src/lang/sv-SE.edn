@@ -462,6 +462,11 @@
  {:label "Polygon"
   :create-polygon "Skapa polygon"}
 
+ :renderer.tool.impl.extension.regular-polygon
+ {:label "Regelbunden månghörning"
+  :create-regular-polygon "Skapa regelbunden månghörning"
+  :polygon-radius "månghörningsradie"}
+
  :renderer.tool.impl.element.image
  {:label "Bild"}
 
@@ -666,6 +671,19 @@
  :renderer.element.impl.custom.guide
  {:vertical "Vertikal"
   :horizontal "Horisontal"}
+
+ :renderer.element.impl.custom.regular-polygon
+ {:label "Regelbunden månghörning"
+  :description "En sluten form med ett inställbart antal lika sidor,
+                återgiven som <polygon>. Formen definieras av dess centrum,
+                radien för dess omskrivna cirkel och antalet sidor."
+  :cx "Horisontell koordinat för månghörningens centrum."
+  :cy "Vertikal koordinat för månghörningens centrum."
+  :r "Radien för månghörningens omskrivna cirkel."
+  :sides "Antalet sidor."
+  :rotation "Rotationen av månghörningen medurs, i grader."
+  :r-handle "radiehandtag"
+  :vertex "hörna"}
 
  :renderer.tool.impl.base.transform.core
  {:label "Transformera"

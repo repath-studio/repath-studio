@@ -523,6 +523,11 @@
  {:label "Polygone"
   :create-polygon "Créer polygone"}
 
+ :renderer.tool.impl.extension.regular-polygon
+ {:label "Polygone régulier"
+  :create-regular-polygon "Créer polygone régulier"
+  :polygon-radius "rayon du polygone"}
+
  :renderer.tool.impl.element.image
  {:label "Image"}
 
@@ -675,6 +680,21 @@
  :renderer.element.impl.custom.guide
  {:vertical "Verticale"
   :horizontal "Horizontale"}
+
+ :renderer.element.impl.custom.regular-polygon
+ {:label "Polygone régulier"
+  :description "Une forme fermée comportant un nombre configurable de côtés
+                égaux, rendue sous forme de <polygon>. La forme est définie
+                par son centre, le rayon de son cercle circonscrit et le
+                nombre de côtés."
+  :cx "Coordonnée horizontale du centre du polygone."
+  :cy "Coordonnée verticale du centre du polygone."
+  :r "Le rayon du cercle circonscrit du polygone."
+  :sides "Le nombre de côtés."
+  :rotation "La rotation du polygone dans le sens des aiguilles
+              d'une montre, en degrés."
+  :r-handle "poignée de rayon"
+  :vertex "sommet"}
 
  :renderer.tool.impl.base.transform.core
  {:label "Transformer"

@@ -474,6 +474,11 @@
  {:label "Polygoon"
   :create-polygon "Polygoon maken"}
 
+ :renderer.tool.impl.extension.regular-polygon
+ {:label "Regelmatige polygoon"
+  :create-regular-polygon "Regelmatige polygoon maken"
+  :polygon-radius "polygoonstraal"}
+
  :renderer.tool.impl.element.image
  {:label "Afbeelding"}
 
@@ -681,6 +686,20 @@
  :renderer.element.impl.custom.guide
  {:vertical "Verticaal"
   :horizontal "Horizontaal"}
+
+ :renderer.element.impl.custom.regular-polygon
+ {:label "Regelmatige polygoon"
+  :description "Een gesloten vorm met een configureerbaar aantal gelijke
+                zijden, weergegeven als <polygon>. De vorm wordt bepaald door
+                het middelpunt, de straal van de omgeschreven cirkel en het
+                aantal zijden."
+  :cx "Horizontale coördinaat van het middelpunt van de polygoon."
+  :cy "Verticale coördinaat van het middelpunt van de polygoon."
+  :r "De straal van de omgeschreven cirkel van de polygoon."
+  :sides "Het aantal zijden."
+  :rotation "De draaiing van de polygoon met de klok mee, in graden."
+  :r-handle "straalgreep"
+  :vertex "hoekpunt"}
 
  :renderer.tool.impl.base.transform.core
  {:label "Transformeren"

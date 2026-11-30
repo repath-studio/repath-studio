@@ -3,6 +3,7 @@
    [renderer.attribute.hierarchy :as attribute.hierarchy]
    [renderer.attribute.impl.accumulate]
    [renderer.attribute.impl.additive]
+   [renderer.attribute.impl.angle]
    [renderer.attribute.impl.attribute-name]
    [renderer.attribute.impl.calc-mode]
    [renderer.attribute.impl.clock-value]

@@ -132,10 +132,6 @@
                    :on-pointer-move pointer-handler}
                   (select-keys attrs [:id :class :opacity :fill :transform]))]))
 
-(defmethod element.hierarchy/render-to-string :brush
-  [el]
-  [element.hierarchy/render el])
-
 (defn points->vec
   [points]
   (utils.attribute/points->vec points 3))
@@ -186,6 +182,22 @@
   (let [bbox-min (take 2 (utils.element/local-bbox el))
         offset (utils.element/scale-offset ratio pivot-point)]
     (update-in el [:attrs :points] (partial scale-el ratio bbox-min offset))))
+
+(defmethod element.hierarchy/rotate :brush
+  [el angle pivot-point]
+  (update-in el
+             [:attrs :points]
+             #(->> (points->vec %)
+                   (reduce (fn [points [x y pressure]]
+                             (let [[x y] (mapv utils.length/unit->px [x y])
+                                   [nx ny] (utils.transform/rotate-point
+                                            [x y] angle pivot-point)]
+                               (conj points
+                                     (utils.attribute/->fixed nx)
+                                     (utils.attribute/->fixed ny)
+                                     pressure)))
+                           [])
+                   (string/join " "))))
 
 (defmethod element.hierarchy/path :brush
   [el]

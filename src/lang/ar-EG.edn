@@ -493,6 +493,11 @@
  {:label "مضلع"
   :create-polygon "إنشاء مضلع"}
 
+ :renderer.tool.impl.extension.regular-polygon
+ {:label "مضلع منتظم"
+  :create-regular-polygon "إنشاء مضلع منتظم"
+  :polygon-radius "نصف قطر المضلع"}
+
  :renderer.tool.impl.element.image
  {:label "صورة"}
 
@@ -635,6 +640,19 @@
  :renderer.element.impl.custom.guide
  {:vertical "عمودي"
   :horizontal "أفقي"}
+
+ :renderer.element.impl.custom.regular-polygon
+ {:label "مضلع منتظم"
+  :description "شكل مغلق بعدد قابل للتكوين من الأضلاع المتساوية، يُعرض
+                على شكل <polygon>. يُحدد الشكل بمركزه ونصف قطر دائرته
+                المحيطة بالمضلع وعدد أضلاعه."
+  :cx "الإحداثي الأفقي لمركز المضلع."
+  :cy "الإحداثي العمودي لمركز المضلع."
+  :r "نصف قطر الدائرة المحيطة بالمضلع."
+  :sides "عدد الأضلاع."
+  :rotation "دوران المضلع في اتجاه عقارب الساعة، بالدرجات."
+  :r-handle "مقبض نصف القطر"
+  :vertex "رأس"}
 
  :renderer.tool.impl.base.transform.core
  {:label "تحويل"

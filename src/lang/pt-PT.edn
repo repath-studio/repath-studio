@@ -513,6 +513,11 @@
  {:label "Polígono"
   :create-polygon "Criar polígono"}
 
+ :renderer.tool.impl.extension.regular-polygon
+ {:label "Polígono regular"
+  :create-regular-polygon "Criar polígono regular"
+  :polygon-radius "raio do polígono"}
+
  :renderer.tool.impl.element.image
  {:label "Imagem"}
 
@@ -662,6 +667,21 @@
  :renderer.element.impl.custom.guide
  {:vertical "Vertical"
   :horizontal "Horizontal"}
+
+ :renderer.element.impl.custom.regular-polygon
+ {:label "Polígono regular"
+  :description "Uma forma fechada com um número configurável de lados
+                iguais, apresentada como <polygon>. A forma é definida pelo
+                seu centro, pelo raio da sua circunferência circunscrita e
+                pelo número de lados."
+  :cx "Coordenada horizontal do centro do polígono."
+  :cy "Coordenada vertical do centro do polígono."
+  :r "O raio da circunferência circunscrita do polígono."
+  :sides "O número de lados."
+  :rotation "A rotação do polígono no sentido dos ponteiros do
+              relógio, em graus."
+  :r-handle "alça de raio"
+  :vertex "vértice"}
 
  :renderer.tool.impl.base.transform.core
  {:label "Transformar"

@@ -37,6 +37,18 @@
       (attribute.hierarchy/update-attr :x2 + x)
       (attribute.hierarchy/update-attr :y2 + y)))
 
+(defmethod element.hierarchy/rotate :line
+  [el angle pivot-point]
+  (let [{{:keys [x1 y1 x2 y2]} :attrs} el
+        [x1 y1 x2 y2] (mapv utils.length/unit->px [x1 y1 x2 y2])
+        [x1 y1] (utils.transform/rotate-point [x1 y1] angle pivot-point)
+        [x2 y2] (utils.transform/rotate-point [x2 y2] angle pivot-point)]
+    (-> el
+        (attribute.hierarchy/update-attr :x1 (constantly x1))
+        (attribute.hierarchy/update-attr :y1 (constantly y1))
+        (attribute.hierarchy/update-attr :x2 (constantly x2))
+        (attribute.hierarchy/update-attr :y2 (constantly y2)))))
+
 (defmethod element.hierarchy/scale :line
   [el ratio pivot-point]
   (let [{:keys [x1 y1 x2 y2]} (:attrs el)

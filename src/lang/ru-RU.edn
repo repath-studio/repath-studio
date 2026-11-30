@@ -512,6 +512,11 @@
  {:label "Многоугольник"
   :create-polygon "Создать многоугольник"}
 
+ :renderer.tool.impl.extension.regular-polygon
+ {:label "Правильный многоугольник"
+  :create-regular-polygon "Создать правильный многоугольник"
+  :polygon-radius "радиус многоугольника"}
+
  :renderer.tool.impl.element.image
  {:label "Изображение"}
 
@@ -663,6 +668,19 @@
  :renderer.element.impl.custom.guide
  {:vertical "Вертикальная"
   :horizontal "Горизонтальная"}
+
+ :renderer.element.impl.custom.regular-polygon
+ {:label "Правильный многоугольник"
+  :description "Замкнутая форма с настраиваемым числом равных сторон,
+                отображаемая как <polygon>. Форма определяется её центром,
+                радиусом описанной окружности и числом сторон."
+  :cx "Горизонтальная координата центра многоугольника."
+  :cy "Вертикальная координата центра многоугольника."
+  :r "Радиус описанной окружности многоугольника."
+  :sides "Число сторон."
+  :rotation "Поворот многоугольника по часовой стрелке, в градусах."
+  :r-handle "маркер радиуса"
+  :vertex "вершина"}
 
  :renderer.tool.impl.base.transform.core
  {:label "Трансформация"

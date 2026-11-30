@@ -443,6 +443,11 @@
  {:label "多边形"
   :create-polygon "创建多边形"}
 
+ :renderer.tool.impl.extension.regular-polygon
+ {:label "正多边形"
+  :create-regular-polygon "创建正多边形"
+  :polygon-radius "多边形半径"}
+
  :renderer.tool.impl.element.image
  {:label "图像"}
 
@@ -577,6 +582,17 @@
  :renderer.element.impl.custom.guide
  {:vertical "垂直"
   :horizontal "水平"}
+
+ :renderer.element.impl.custom.regular-polygon
+ {:label "正多边形"
+  :description "由数量可配置的等长边组成的封闭形状，渲染为 <polygon>。该形状由其中心、外接圆半径和边数定义。"
+  :cx "多边形中心的水平坐标。"
+  :cy "多边形中心的垂直坐标。"
+  :r "多边形外接圆的半径。"
+  :sides "边的数量。"
+  :rotation "多边形的顺时针旋转角度，以度为单位。"
+  :r-handle "半径手柄"
+  :vertex "顶点"}
 
  :renderer.tool.impl.base.transform.core
  {:label "变换"

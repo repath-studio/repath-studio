@@ -420,6 +420,11 @@
  {:label "다각형"
   :create-polygon "다각형 생성"}
 
+ :renderer.tool.impl.extension.regular-polygon
+ {:label "정다각형"
+  :create-regular-polygon "정다각형 생성"
+  :polygon-radius "다각형 반지름"}
+
  :renderer.tool.impl.element.image
  {:label "이미지"}
 
@@ -618,6 +623,18 @@
  :renderer.element.impl.custom.guide
  {:vertical "수직"
   :horizontal "수평"}
+
+ :renderer.element.impl.custom.regular-polygon
+ {:label "정다각형"
+  :description "변의 개수를 설정할 수 있고 <polygon>으로 렌더링되는 닫힌 도형입니다.
+                도형은 중심, 외접원 반지름, 변의 개수로 정의됩니다."
+  :cx "다각형 중심의 수평 좌표입니다."
+  :cy "다각형 중심의 수직 좌표입니다."
+  :r "다각형 외접원의 반지름입니다."
+  :sides "변의 개수입니다."
+  :rotation "다각형의 시계 방향 회전(도 단위)."
+  :r-handle "반지름 핸들"
+  :vertex "꼭짓점"}
 
  :renderer.tool.impl.base.transform.core
  {:label "변환"
