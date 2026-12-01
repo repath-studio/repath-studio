@@ -97,7 +97,7 @@
   []
   (let [size (or @(rf/subscribe [::document.subs/attr ::size]) default-size)]
     [:div.flex.items-center.gap-2.p-1
-     [:span size]
+     [:span.w-3.text-right size]
      [views/slider
       {:min min-size
        :max max-size

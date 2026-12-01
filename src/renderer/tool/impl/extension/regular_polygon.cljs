@@ -4,7 +4,9 @@
   (:require
    [re-frame.core :as rf]
    [renderer.action.events :as-alias action.events]
+   [renderer.document.events :as-alias document.events]
    [renderer.document.handlers :as document.handlers]
+   [renderer.document.subs :as-alias document.subs]
    [renderer.element.handlers :as element.handlers]
    [renderer.hierarchy :as hierarchy]
    [renderer.history.handlers :as history.handlers]
@@ -15,13 +17,30 @@
    [renderer.tool.subs :as-alias tool.subs]
    [renderer.utils.attribute :as utils.attribute]
    [renderer.utils.length :as utils.length]
-   [renderer.utils.math :as utils.math]))
+   [renderer.utils.math :as utils.math]
+   [renderer.views :as views]))
 
 (hierarchy/derive! ::regular-polygon ::tool.hierarchy/element)
+
+(defmethod tool.hierarchy/tool-options ::regular-polygon
+  []
+  (let [sides (or @(rf/subscribe [::document.subs/attr :regular-polygon/sides])
+                  3)]
+    [:div.flex.items-center.gap-2.p-1
+     [:span.w-3.text-right sides]
+     [views/slider
+      {:min 3
+       :max 12
+       :step 1
+       :class "w-32"
+       :value [sides]
+       :on-value-change (fn [[v]] (rf/dispatch [::document.events/set-attr
+                                                :regular-polygon/sides v]))}]]))
 
 (defn create-el
   [db]
   (let [parent-id (:id (element.handlers/hovered-svg db))
+        sides (document.handlers/attr db :regular-polygon/sides)
         to-local (partial element.handlers/container-local-point db parent-id)
         offset (to-local (tool.handlers/snapped-offset db))
         position (to-local (tool.handlers/snapped-position db))
@@ -37,7 +56,7 @@
                                :attrs (merge attrs {:cx cx
                                                     :cy cy
                                                     :r radius
-                                                    :sides "3"
+                                                    :sides (or sides 3)
                                                     :rotation "0"})}))))
 
 (defn update-el
