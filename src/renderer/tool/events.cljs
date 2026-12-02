@@ -3,6 +3,7 @@
    [re-frame.core :as rf]
    [renderer.element.events :as-alias element.events]
    [renderer.element.handlers :as element.handlers]
+   [renderer.input.handlers :as input.handlers]
    [renderer.tool.db :as tool.db]
    [renderer.tool.handlers :as tool.handlers]
    [renderer.tool.impl.base.transform.core :as-alias tool.impl.base.transform]))
@@ -13,7 +14,8 @@
    (cond-> db
      (and (tool.db/tool? tool)
           (:active-document db))
-     (tool.handlers/activate tool opts))))
+     (-> (tool.handlers/activate tool opts)
+         (input.handlers/clear-pointer-data)))))
 
 (rf/reg-event-db
  ::edit

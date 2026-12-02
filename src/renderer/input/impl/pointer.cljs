@@ -169,8 +169,10 @@
 
 (defmethod input.hierarchy/pointer "pointerdown"
   [db e]
-  (let [{:keys [active-pointers]} db
-        {:keys [button pointer-pos pointer-id]} e]
+  (let [{:keys [button pointer-pos pointer-id]} e
+        db (cond-> db
+             (contains? (:active-pointers db) pointer-id)
+             (input.handlers/clear-pointer-data))]
     (cond-> db
       (not= button :right)
       (assoc-in [:active-pointers pointer-id] e)
@@ -179,7 +181,7 @@
       (-> (tool.handlers/set-cached ::tool.impl.base.pan/pan))
 
       (or (= button :middle)
-          (and (= button :left) (empty? active-pointers)))
+          (and (= button :left) (empty? (:active-pointers db))))
       (assoc :pointer-pos pointer-pos
              :local-pointer-pos (input.handlers/adjusted-pos db pointer-pos)
              :pointer-offset pointer-pos
@@ -189,7 +191,7 @@
       (init-snapped-offset pointer-pos)
 
       (or (= button :middle)
-          (empty? active-pointers))
+          (empty? (:active-pointers db)))
       (-> (tool.hierarchy/on-pointer-down e)
           (app.handlers/enqueue-fx [::effects/focus-canvas nil])))))
 
@@ -251,6 +253,30 @@
       (and (contains? active-pointers pointer-id)
            (not= button :right))
       (on-pointer-up e))))
+
+(m/=> on-pointer-cancel [:-> App PointerEvent App])
+(defn on-pointer-cancel
+  [db e]
+  (if (:pinch-distance db)
+    (on-pointer-up db e)
+    (let [{:keys [pointer-id]} e]
+      (cond-> db
+        (drag-pointer? db e)
+        (on-drag-end e)
+
+        (not (input.handlers/multi-touch? db))
+        (input.handlers/clear-pointer-data)
+
+        :always
+        (update :active-pointers dissoc pointer-id)))))
+
+(defmethod input.hierarchy/pointer "pointercancel"
+  [db e]
+  (let [{:keys [active-pointers]} db
+        {:keys [pointer-id]} e]
+    (cond-> db
+      (contains? active-pointers pointer-id)
+      (on-pointer-cancel e))))
 
 (defmethod input.hierarchy/pointer "contextmenu"
   [db e]

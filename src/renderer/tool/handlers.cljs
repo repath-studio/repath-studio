@@ -70,7 +70,7 @@
     (-> (assoc :tool tool)
         (set-state :idle)
         (set-cursor "default")
-        (dissoc :drag :pointer-offset :clicked-element)
+        (dissoc :pointer-offset :clicked-element)
         (snap.handlers/rebuild-tree)
         (tool.hierarchy/on-activate props))))
 
