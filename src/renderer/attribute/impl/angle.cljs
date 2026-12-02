@@ -105,7 +105,7 @@
              :font-size 14
              :text-anchor "middle"
              :dominant-baseline "central"
-             :class "fill-current fill-foreground-hovered"}
+             :class "fill-foreground-hovered"}
       (str deg "°")]]))
 
 (defn circular-slider
