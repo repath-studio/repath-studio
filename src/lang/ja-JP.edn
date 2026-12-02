@@ -412,8 +412,10 @@
   :select-attribute "属性を選択"}
 
  :renderer.tool.impl.element.core
- {:click-and-drag "クリックしてドラッグして要素を作成します。"
-  :release-to-finalize "要素を確定するには離す。"
+ {:click-and-drag [:div "クリックしてドラッグして要素を作成します。
+                         %1を押すと 15° 刻みにスナップします。"]
+  :release-to-finalize [:div "要素を確定するには離す。
+                              %1を押すと 15° 刻みにスナップします。"]
   :edge "エッジ"
   :elements "要素"
   :containers "コンテナ"
@@ -421,8 +423,9 @@
 
  :renderer.tool.impl.element.poly
  {:click-to-start "クリックして描画を開始。"
-  :help-create "クリックしてポイントを追加。
-                右クリックまたはダブルクリックして形状を確定。"}
+  :help-create [:div "クリックしてポイントを追加。
+                      %1を押すと 15° 刻みにスナップします。
+                      右クリックまたはダブルクリックして形状を確定。"]}
 
  :renderer.tool.impl.element.rect
  {:label "矩形"
@@ -437,7 +440,9 @@
 
  :renderer.tool.impl.extension.blob
  {:label "ブロブ"
-  :create-blob "ブロブを作成"}
+  :create-blob "ブロブを作成"
+  :click-and-drag "クリックしてドラッグして要素を作成します。"
+  :release-to-finalize "要素を確定するには離す。"}
 
  :renderer.tool.impl.misc.dropper
  {:label "スポイト"
@@ -467,8 +472,9 @@
 
  :renderer.tool.impl.element.path
  {:click-to-start "最初のポイントを追加するにはクリック。"
-  :help-create "セグメントを追加するにはクリック、曲線を追加するにはクリックしてドラッグ。
-                パスを確定するにはダブルクリックまたは右クリック。"
+  :help-create [:div "セグメントを追加するにはクリック、曲線を追加するにはクリックしてドラッグ。
+                      %1を押すと 15° 刻みにスナップします。
+                      パスを確定するにはダブルクリックまたは右クリック。"]
   :create-path "パスを作成"
   :label "パス"}
 
@@ -486,7 +492,8 @@
   :polygon-radius "多角形の半径"}
 
  :renderer.tool.impl.element.image
- {:label "画像"}
+ {:label "画像"
+  :click-to-place "クリックして画像を配置します。"}
 
  :renderer.attribute.impl.stroke-linecap
  {:description "stroke-linecap属性は、ストロークされた開いたサブパスの端で
@@ -713,7 +720,9 @@
  {:label "円"
   :create-circle "円を作成"
   :circle-radius "円の半径"
-  :circle-center "円の中心"}
+  :circle-center "円の中心"
+  :click-and-drag "クリックしてドラッグして要素を作成します。"
+  :release-to-finalize "要素を確定するには離す。"}
 
  :renderer.tool.impl.element.ellipse
  {:label "楕円"

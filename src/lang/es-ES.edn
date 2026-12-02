@@ -448,8 +448,10 @@
   :select-attribute "Seleccionar atributo"}
 
  :renderer.tool.impl.element.core
- {:click-and-drag "Haga clic y arrastre para crear un elemento."
-  :release-to-finalize "Suelte para finalizar el elemento."
+ {:click-and-drag [:div "Haga clic y arrastre para crear un elemento.
+                          Mantenga %1 para ajustar en incrementos de 15°."]
+  :release-to-finalize [:div "Suelte para finalizar el elemento.
+                              Mantenga %1 para ajustar en incrementos de 15°."]
   :edge "borde"
   :elements "Elementos"
   :containers "Contenedores"
@@ -457,8 +459,9 @@
 
  :renderer.tool.impl.element.poly
  {:click-to-start "Haga clic para empezar a dibujar."
-  :help-create "Haga clic para agregar más puntos.
-                Clic derecho o doble clic para finalizar la forma."}
+  :help-create [:div "Haga clic para agregar más puntos.
+                      Mantenga %1 para ajustar en incrementos de 15°.
+                      Clic derecho o doble clic para finalizar la forma."]}
 
  :renderer.tool.impl.element.rect
  {:label "Rectángulo"
@@ -473,7 +476,9 @@
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"
-  :create-blob "Crear blob"}
+  :create-blob "Crear blob"
+  :click-and-drag "Haga clic y arrastre para crear un elemento."
+  :release-to-finalize "Suelte para finalizar el elemento."}
 
  :renderer.tool.impl.misc.dropper
  {:label "Gotero"
@@ -503,9 +508,10 @@
 
  :renderer.tool.impl.element.path
  {:click-to-start "Haga clic para añadir el primer punto."
-  :help-create "Haga clic para añadir un segmento, o haga clic y arrastre
-                para añadir una curva. Doble clic o clic derecho para finalizar
-                el trazado."
+  :help-create [:div "Haga clic para añadir un segmento, o haga clic y
+                      arrastre para añadir una curva. Mantenga %1 para
+                      ajustar en incrementos de 15°. Doble clic o clic
+                      derecho para finalizar el trazado."]
   :create-path "Crear trazado"
   :label "Trazado"}
 
@@ -523,7 +529,8 @@
   :polygon-radius "radio del polígono"}
 
  :renderer.tool.impl.element.image
- {:label "Imagen"}
+ {:label "Imagen"
+  :click-to-place "Haga clic para colocar una imagen."}
 
  :renderer.attribute.impl.stroke-linecap
  {:description "El atributo stroke-linecap es un atributo de presentación que
@@ -761,7 +768,9 @@
  {:label "Círculo"
   :create-circle "Crear círculo"
   :circle-radius "radio del círculo"
-  :circle-center "centro del círculo"}
+  :circle-center "centro del círculo"
+  :click-and-drag "Haga clic y arrastre para crear un elemento."
+  :release-to-finalize "Suelte para finalizar el elemento."}
 
  :renderer.tool.impl.element.ellipse
  {:label "Elipse"

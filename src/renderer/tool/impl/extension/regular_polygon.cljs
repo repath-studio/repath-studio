@@ -1,6 +1,5 @@
 (ns renderer.tool.impl.extension.regular-polygon
-  "Creates :regular-polygon elements by dragging from the center outwards,
-   like the circle tool."
+  "Creates regular-polygon elements by dragging from the center outwards."
   (:require
    [re-frame.core :as rf]
    [renderer.action.events :as-alias action.events]

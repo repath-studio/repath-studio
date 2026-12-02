@@ -7,6 +7,7 @@
    [renderer.element.handlers :as element.handlers]
    [renderer.hierarchy :as hierarchy]
    [renderer.history.handlers :as history.handlers]
+   [renderer.i18n.views :as i18n.views]
    [renderer.tool.events :as-alias tool.events]
    [renderer.tool.handlers :as tool.handlers]
    [renderer.tool.hierarchy :as tool.hierarchy]
@@ -16,6 +17,14 @@
    [renderer.utils.math :as utils.math]))
 
 (hierarchy/derive! ::circle ::tool.hierarchy/element)
+
+(defmethod tool.hierarchy/help [::circle :idle]
+  []
+  (i18n.views/t [::click-and-drag "Click and drag to create an element."]))
+
+(defmethod tool.hierarchy/help [::circle :create]
+  []
+  (i18n.views/t [::release-to-finalize "Release to finalize the element."]))
 
 (defn create-el
   [db]

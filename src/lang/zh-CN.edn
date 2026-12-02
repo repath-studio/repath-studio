@@ -377,8 +377,8 @@
   :select-attribute "选择属性"}
 
  :renderer.tool.impl.element.core
- {:click-and-drag "点击并拖动以创建元素。"
-  :release-to-finalize "松开以完成元素。"
+ {:click-and-drag [:div "点击并拖动以创建元素。按住 %1 可按 15° 步进吸附。"]
+  :release-to-finalize [:div "松开以完成元素。按住 %1 可按 15° 步进吸附。"]
   :edge "边缘"
   :elements "元素"
   :containers "容器"
@@ -386,7 +386,8 @@
 
  :renderer.tool.impl.element.poly
  {:click-to-start "点击开始绘制。"
-  :help-create "点击添加更多点。右键单击或双击以完成形状。"}
+  :help-create [:div "点击添加更多点。按住 %1 可按 15° 步进吸附。
+                      右键单击或双击以完成形状。"]}
 
  :renderer.tool.impl.element.rect
  {:label "矩形"
@@ -401,7 +402,9 @@
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"
-  :create-blob "创建 blob"}
+  :create-blob "创建 blob"
+  :click-and-drag "点击并拖动以创建元素。"
+  :release-to-finalize "松开以完成元素。"}
 
  :renderer.tool.impl.misc.dropper
  {:label "吸管"
@@ -431,7 +434,8 @@
 
  :renderer.tool.impl.element.path
  {:click-to-start "点击添加第一个点。"
-  :help-create "点击添加线段，或点击并拖动以添加曲线。双击或右键单击以完成路径。"
+  :help-create [:div "点击添加线段，或点击并拖动以添加曲线。
+                      按住 %1 可按 15° 步进吸附。双击或右键单击以完成路径。"]
   :create-path "创建路径"
   :label "路径"}
 
@@ -449,7 +453,8 @@
   :polygon-radius "多边形半径"}
 
  :renderer.tool.impl.element.image
- {:label "图像"}
+ {:label "图像"
+  :click-to-place "点击以放置图像。"}
 
  :renderer.attribute.impl.stroke-linecap
  {:description "stroke-linecap 属性是一个表示属性，定义在描边开放子路径末端
@@ -660,7 +665,9 @@
  {:label "圆形"
   :create-circle "创建圆形"
   :circle-radius "圆半径"
-  :circle-center "圆心"}
+  :circle-center "圆心"
+  :click-and-drag "点击并拖动以创建元素。"
+  :release-to-finalize "松开以完成元素。"}
 
  :renderer.tool.impl.element.ellipse
  {:label "椭圆"

@@ -23,8 +23,8 @@
 (defmethod tool.hierarchy/help [::transform/transform :rotate]
   []
   (i18n.views/t [::rotate
-                 [:div "Drag to rotate the selection about the pivot point.\n
-                         Hold %1 to snap to 15° increments."]]
+                 [:div "Drag to rotate the selection about the pivot point.
+                        Hold %1 to snap to 15° increments."]]
                 [[tool.views/primary-mod-key]]))
 
 (m/=> drag-angle [:-> App db/Vec2 number?])

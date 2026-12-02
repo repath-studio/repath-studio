@@ -21,6 +21,7 @@
    [renderer.tool.impl.element.rect]
    [renderer.tool.impl.element.svg]
    [renderer.tool.impl.element.text]
+   [renderer.tool.views :as tool.views]
    [renderer.views :as views]))
 
 (hierarchy/derive! ::tool.hierarchy/element ::tool.hierarchy/tool)
@@ -64,11 +65,17 @@
 
 (defmethod tool.hierarchy/help [::tool.hierarchy/element :idle]
   []
-  (i18n.views/t [::click-and-drag "Click and drag to create an element."]))
+  (i18n.views/t [::click-and-drag
+                 [:div "Click and drag to create an element.
+                        Hold %1 to snap to 15° increments."]]
+                [[tool.views/primary-mod-key]]))
 
 (defmethod tool.hierarchy/help [::tool.hierarchy/element :create]
   []
-  (i18n.views/t [::release-to-finalize "Release to finalize the element."]))
+  (i18n.views/t [::release-to-finalize
+                 [:div "Release to finalize the element.
+                        Hold %1 to snap to 15° increments."]]
+                [[tool.views/primary-mod-key]]))
 
 (defmethod tool.hierarchy/on-activate ::tool.hierarchy/element
   [db]

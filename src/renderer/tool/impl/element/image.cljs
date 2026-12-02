@@ -11,6 +11,7 @@
    [renderer.element.events :as-alias element.events]
    [renderer.element.handlers :as element.handlers]
    [renderer.hierarchy :as hierarchy]
+   [renderer.i18n.views :as i18n.views]
    [renderer.tool.events :as-alias tool.events]
    [renderer.tool.handlers :as tool.handlers]
    [renderer.tool.hierarchy :as tool.hierarchy]
@@ -20,6 +21,10 @@
 (hierarchy/derive! ::image ::tool.hierarchy/element)
 
 (defmethod tool.hierarchy/tool-options ::image [])
+
+(defmethod tool.hierarchy/help [::image :idle]
+  []
+  (i18n.views/t [::click-to-place "Click to place an image."]))
 
 (defmethod tool.hierarchy/on-drag-end [::image :idle]
   [db e]

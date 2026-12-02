@@ -448,9 +448,10 @@
 
  :renderer.tool.impl.element.path
  {:click-to-start "Klicka för att lägga till den första punkten."
-  :help-create "Klicka för att lägga till ett segment, eller klicka och dra
-                för att lägga till en kurva. Dubbelklicka eller högerklicka för
-                att slutföra banan."
+  :help-create [:div "Klicka för att lägga till ett segment, eller klicka
+                      och dra för att lägga till en kurva. Håll %1 för att
+                      stämma in på steg om 15°. Dubbelklicka eller
+                      högerklicka för att slutföra banan."]
   :create-path "Skapa bana"
   :label "Bana"}
 
@@ -468,11 +469,14 @@
   :polygon-radius "månghörningsradie"}
 
  :renderer.tool.impl.element.image
- {:label "Bild"}
+ {:label "Bild"
+  :click-to-place "Klicka för att placera en bild."}
 
  :renderer.tool.impl.element.core
- {:click-and-drag "Klicka och dra för att skapa ett element."
-  :release-to-finalize "Släpp för att slutföra elementet."
+ {:click-and-drag [:div "Klicka och dra för att skapa ett element.
+                         Håll %1 för att stämma in på steg om 15°."]
+  :release-to-finalize [:div "Släpp för att slutföra elementet.
+                              Håll %1 för att stämma in på steg om 15°."]
   :edge "kant"
   :elements "Element"
   :containers "Behållare"
@@ -480,8 +484,10 @@
 
  :renderer.tool.impl.element.poly
  {:click-to-start "Klicka för att börja rita."
-  :help-create "Klicka för att lägga till fler punkter.
-                Högerklicka eller dubbelklicka för att slutföra formen."}
+  :help-create [:div "Klicka för att lägga till fler punkter.
+                      Håll %1 för att stämma in på steg om 15°.
+                      Högerklicka eller dubbelklicka för att slutföra
+                      formen."]}
 
  :renderer.tool.impl.element.rect
  {:label "Rektangel"
@@ -496,7 +502,9 @@
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"
-  :create-blob "Skapa blob"}
+  :create-blob "Skapa blob"
+  :click-and-drag "Klicka och dra för att skapa ett element."
+  :release-to-finalize "Släpp för att slutföra elementet."}
 
  :renderer.tool.impl.misc.dropper
  {:label "Pipett"
@@ -758,7 +766,9 @@
  {:label "Cirkel"
   :create-circle "Skapa cirkel"
   :circle-radius "cirkelradie"
-  :circle-center "cirkelcentrum"}
+  :circle-center "cirkelcentrum"
+  :click-and-drag "Klicka och dra för att skapa ett element."
+  :release-to-finalize "Släpp för att slutföra elementet."}
 
  :renderer.tool.impl.element.ellipse
  {:label "Ellips"

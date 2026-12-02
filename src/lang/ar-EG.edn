@@ -402,8 +402,10 @@
                           ارتفاع مختلفة."}
 
  :renderer.tool.impl.element.core
- {:click-and-drag "انقر واسحب لإنشاء عنصر."
-  :release-to-finalize "أفلت لإنهاء العنصر."
+ {:click-and-drag [:div "انقر واسحب لإنشاء عنصر.
+                          اضغط %1 للتثبيت على زوايا 15°."]
+  :release-to-finalize [:div "أفلت لإنهاء العنصر.
+                              اضغط %1 للتثبيت على زوايا 15°."]
   :edge "حافة"
   :elements "عناصر"
   :containers "حاويات"
@@ -411,8 +413,9 @@
 
  :renderer.tool.impl.element.poly
  {:click-to-start "انقر لبدء الرسم."
-  :help-create "انقر لإضافة المزيد من النقاط.
-                انقر بالزر الأيمن أو انقر مرتين لإنهاء الشكل."}
+  :help-create [:div "انقر لإضافة المزيد من النقاط.
+                       اضغط %1 للتثبيت على زوايا 15°.
+                       انقر بالزر الأيمن أو انقر مرتين لإنهاء الشكل."]}
 
  :renderer.tool.impl.element.rect
  {:label "مستطيل"
@@ -427,7 +430,9 @@
 
  :renderer.tool.impl.extension.blob
  {:label "نقطة"
-  :create-blob "إنشاء نقطة"}
+  :create-blob "إنشاء نقطة"
+  :click-and-drag "انقر واسحب لإنشاء عنصر."
+  :release-to-finalize "أفلت لإنهاء العنصر."}
 
  :renderer.tool.impl.misc.dropper
  {:label "قطارة"
@@ -480,8 +485,9 @@
 
  :renderer.tool.impl.element.path
  {:click-to-start "انقر لإضافة النقطة الأولى."
-  :help-create "انقر لإضافة مقطع، أو انقر واسحب لإضافة منحنى.
-                انقر مرتين أو انقر بالزر الأيمن لإنهاء المسار."
+  :help-create [:div "انقر لإضافة مقطع، أو انقر واسحب لإضافة منحنى.
+                       اضغط %1 للتثبيت على زوايا 15°.
+                       انقر مرتين أو انقر بالزر الأيمن لإنهاء المسار."]
   :create-path "إنشاء مسار"
   :label "مسار"}
 
@@ -499,7 +505,8 @@
   :polygon-radius "نصف قطر المضلع"}
 
  :renderer.tool.impl.element.image
- {:label "صورة"}
+ {:label "صورة"
+  :click-to-place "انقر لوضع صورة."}
 
  :renderer.attribute.impl.stroke-linecap
  {:description "خاصية stroke-linecap هي خاصية عرض تحدد الشكل
@@ -724,7 +731,9 @@
  {:label "دائرة"
   :create-circle "إنشاء دائرة"
   :circle-radius "نصف قطر الدائرة"
-  :circle-center "مركز الدائرة"}
+  :circle-center "مركز الدائرة"
+  :click-and-drag "انقر واسحب لإنشاء عنصر."
+  :release-to-finalize "أفلت لإنهاء العنصر."}
 
  :renderer.tool.impl.element.ellipse
  {:label "قطع ناقص"
