@@ -268,20 +268,20 @@
 
 (def property-data-memo (memoize property-data))
 
-(m/=> mdn-url [:-> keyword? [:maybe map?] [:maybe string?]])
+(m/=> mdn-url [:-> [:maybe keyword?] [:maybe map?] [:maybe string?]])
 (defn mdn-url
   [k data]
   (or (:mdn_url data)
-      (when data
+      (when (and k data)
         (str "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/"
              (name k)))
-      (:mdn_url (property-data-memo k))))
+      (:mdn_url (some-> k property-data-memo))))
 
-(m/=> spec-url [:-> keyword? [:maybe map?] [:maybe string?]])
+(m/=> spec-url [:-> [:maybe keyword?] [:maybe map?] [:maybe string?]])
 (defn spec-url
   [k data]
   (let [url (or (:spec_url data)
-                (:href (property-data-memo k)))]
+                (:href (some-> k property-data-memo)))]
     (cond-> url
       (vector? url)
       (first))))
