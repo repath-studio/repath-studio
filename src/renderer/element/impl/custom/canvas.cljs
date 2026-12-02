@@ -97,6 +97,7 @@
                  :on-pointer-up pointer-handler
                  :on-pointer-down pointer-handler
                  :on-pointer-move pointer-handler
+                 :on-pointer-cancel pointer-handler
                  :on-context-menu (when-not idle? pointer-handler)
                  :on-key-up input.impl.keyboard/handler!
                  :on-key-down input.impl.keyboard/handler!
