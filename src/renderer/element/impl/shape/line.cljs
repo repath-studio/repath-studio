@@ -114,6 +114,15 @@
                                [[x1 y1] [x2 y2]])]
     [(min x1 x2) (min y1 y2) (max x1 x2) (max y1 y2)]))
 
+(defmethod element.hierarchy/self-snapping-points :line
+  [el]
+  (into []
+        (map (fn [{:keys [id position label]}]
+               (with-meta position
+                 {:label label
+                  :handle-id id})))
+        (element.hierarchy/handles el)))
+
 #_(defmethod hierarchy/snapping-points :line
     [el]
     (let [{{:keys [x1 y1 x2 y2]} :attrs} el
