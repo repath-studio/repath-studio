@@ -398,3 +398,11 @@
            (utils.path/acc-endpoints)
            (keep #(with-meta % {:label [::end-point "end point"]}))
            (into [])))
+
+(defmethod element.hierarchy/self-snapping-points :path
+  [el]
+  (map-indexed (fn [index point]
+                 (with-meta point
+                   (assoc (meta point)
+                          :handle-id (attribute.impl.d/segment-id index))))
+               (element.hierarchy/snapping-points el)))

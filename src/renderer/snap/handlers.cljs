@@ -37,14 +37,30 @@
   [point]
   (-> point meta :axis-only))
 
+(m/=> self-points [:-> App [:sequential Vec2]])
+(defn self-points
+  [db]
+  (let [nodes? (contains? (-> db :snap :options) :nodes)]
+    (->> (tool.hierarchy/self-snapping-points db)
+         (filter #(or nodes? (axis-participant %)))
+         (into []))))
+
 (m/=> nearest-neighbors [:-> App [:sequential NearestNeighbor]])
 (defn nearest-neighbors
   [db]
-  (let [{:keys [viewbox-kdtree]} (:snapping db)]
-    (->> (tool.hierarchy/snapping-points db)
-         (remove axis-participant)
-         (keep #(some-> (kdtree/nearest-neighbor viewbox-kdtree %)
-                        (assoc :base-point %))))))
+  (if-let [base-points (seq (remove axis-participant
+                                    (tool.hierarchy/snapping-points db)))]
+    (let [{:keys [viewbox-kdtree]} (:snapping db)
+          trees (remove nil?
+                        [viewbox-kdtree (kdtree/build-tree (self-points db))])
+          nearest (fn [point]
+                    (->> trees
+                         (map #(kdtree/nearest-neighbor % point))
+                         (remove nil?)
+                         (sort-by :dist-squared)
+                         first))]
+      (into [] (keep #(some-> (nearest %) (assoc :base-point %))) base-points))
+    []))
 
 (m/=> axis-match [:->
                   [:enum :x :y] Vec2 [:* any?] number?
@@ -66,21 +82,34 @@
          :id (-> result meta :id)
          :label (-> result meta :label)}))))
 
+(m/=> self-axis-tree [:-> App [:enum :x :y] [:maybe map?]])
+(defn self-axis-tree
+  [db axis]
+  (when (contains? (-> db :snap :options) :alignment)
+    (let [index (case axis :x 0 :y 1)]
+      (->> (self-points db)
+           (mapv #(with-meta [(nth % index)] (assoc (meta %) :point %)))
+           (kdtree/build-tree)))))
+
 (m/=> nearest-axis-match [:->
                           App [:enum :x :y] [:maybe [:sequential Vec2]]
                           number? [:maybe AxisMatch]])
 (defn nearest-axis-match
   [db axis base-points threshold]
-  (when-let [tree ((case axis :x :x-tree :y :y-tree) (:snapping db))]
-    (first
-     (sort-by :dist
-              (remove nil?
-                      (map #(axis-match axis % tree threshold)
-                           (filter (fn [point]
-                                     (let [axis-only (axis-participant point)]
-                                       (or (nil? axis-only)
-                                           (= axis-only axis))))
-                                   base-points)))))))
+  (let [participants (filter (fn [point]
+                               (let [axis-only (axis-participant point)]
+                                 (or (nil? axis-only) (= axis-only axis))))
+                             base-points)]
+    (when (seq participants)
+      (let [trees (remove nil?
+                          [((case axis :x :x-tree :y :y-tree) (:snapping db))
+                           (self-axis-tree db axis)])
+            matches (fn [tree]
+                      (keep #(axis-match axis % tree threshold) participants))]
+        (->> trees
+             (mapcat matches)
+             (sort-by :dist)
+             (first))))))
 
 (m/=> update-nearest-neighbors [:-> App App])
 (defn update-nearest-neighbors
