@@ -441,9 +441,10 @@
 
  :renderer.tool.impl.element.path
  {:click-to-start "İlk noktayı eklemek için tıklayın."
-  :help-create "Bir bölüm eklemek için tıklayın veya bir eğri eklemek için
-                tıklayıp sürükleyin. Yolu sonlandırmak için çift tıklayın veya
-                sağ tıklayın."
+  :help-create [:div "Bir bölüm eklemek için tıklayın veya bir eğri eklemek
+                      için tıklayıp sürükleyin. 15°'lik adımlara oturtmak
+                      için %1 tuşunu basılı tutun. Yolu sonlandırmak için
+                      çift tıklayın veya sağ tıklayın."]
   :create-path "Yol oluştur"
   :label "Yol"}
 
@@ -455,12 +456,22 @@
  {:label "Çokgen"
   :create-polygon "Çokgen oluştur"}
 
+ :renderer.tool.impl.extension.regular-polygon
+ {:label "Düzgün çokgen"
+  :create-regular-polygon "Düzgün çokgen oluştur"
+  :polygon-radius "çokgen yarıçapı"}
+
  :renderer.tool.impl.element.image
- {:label "Resim"}
+ {:label "Resim"
+  :click-to-place "Bir resmi yerleştirmek için tıklayın."}
 
  :renderer.tool.impl.element.core
- {:click-and-drag "Bir öğe oluşturmak için tıklayın ve sürükleyin."
-  :release-to-finalize "Öğeyi tamamlamak için bırakın."
+ {:click-and-drag [:div "Bir öğe oluşturmak için tıklayın ve sürükleyin.
+                         15°'lik adımlara oturtmak için %1 tuşunu basılı
+                         tutun."]
+  :release-to-finalize [:div "Öğeyi tamamlamak için bırakın.
+                              15°'lik adımlara oturtmak için %1 tuşunu
+                              basılı tutun."]
   :edge "kenar"
   :elements "Öğeler"
   :containers "Kapsayıcılar"
@@ -468,8 +479,10 @@
 
  :renderer.tool.impl.element.poly
  {:click-to-start "Çizmeye başlamak için tıklayın."
-  :help-create "Daha fazla nokta eklemek için tıklayın.
-                Şekli sonlandırmak için sağ tıklayın veya çift tıklayın."}
+  :help-create [:div "Daha fazla nokta eklemek için tıklayın.
+                      15°'lik adımlara oturtmak için %1 tuşunu basılı tutun.
+                      Şekli sonlandırmak için sağ tıklayın veya çift
+                      tıklayın."]}
 
  :renderer.tool.impl.element.rect
  {:label "Dikdörtgen"
@@ -484,7 +497,9 @@
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"
-  :create-blob "Blob oluştur"}
+  :create-blob "Blob oluştur"
+  :click-and-drag "Bir öğe oluşturmak için tıklayın ve sürükleyin."
+  :release-to-finalize "Öğeyi tamamlamak için bırakın."}
 
  :renderer.tool.impl.misc.dropper
  {:label "Damlalık"
@@ -659,6 +674,19 @@
  {:vertical "Dikey"
   :horizontal "Yatay"}
 
+ :renderer.element.impl.custom.regular-polygon
+ {:label "Düzgün çokgen"
+  :description "Yapılandırılabilir sayıda eşit kenara sahip, <polygon>
+                olarak gösterilen kapalı bir şekil. Şekil merkezi, çevrel
+                çemberinin yarıçapı ve kenar sayısı ile tanımlanır."
+  :cx "Çokgenin merkezinin yatay koordinatı."
+  :cy "Çokgenin merkezinin dikey koordinatı."
+  :r "Çokgenin çevrel çemberinin yarıçapı."
+  :sides "Kenar sayısı."
+  :rotation "Çokgenin saat yönünde dönüşü, derece cinsinden."
+  :r-handle "yarıçap tutamacı"
+  :vertex "köşe"}
+
  :renderer.tool.impl.base.transform.core
  {:label "Dönüştür"
   :pivot-point "pivot noktası"
@@ -733,7 +761,9 @@
  {:label "Daire"
   :create-circle "Daire oluştur"
   :circle-radius "daire yarıçapı"
-  :circle-center "daire merkezi"}
+  :circle-center "daire merkezi"
+  :click-and-drag "Bir öğe oluşturmak için tıklayın ve sürükleyin."
+  :release-to-finalize "Öğeyi tamamlamak için bırakın."}
 
  :renderer.tool.impl.element.ellipse
  {:label "Elips"

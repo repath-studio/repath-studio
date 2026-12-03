@@ -448,8 +448,10 @@
   :select-attribute "Seleccionar atributo"}
 
  :renderer.tool.impl.element.core
- {:click-and-drag "Haga clic y arrastre para crear un elemento."
-  :release-to-finalize "Suelte para finalizar el elemento."
+ {:click-and-drag [:div "Haga clic y arrastre para crear un elemento.
+                          Mantenga %1 para ajustar en incrementos de 15°."]
+  :release-to-finalize [:div "Suelte para finalizar el elemento.
+                              Mantenga %1 para ajustar en incrementos de 15°."]
   :edge "borde"
   :elements "Elementos"
   :containers "Contenedores"
@@ -457,8 +459,9 @@
 
  :renderer.tool.impl.element.poly
  {:click-to-start "Haga clic para empezar a dibujar."
-  :help-create "Haga clic para agregar más puntos.
-                Clic derecho o doble clic para finalizar la forma."}
+  :help-create [:div "Haga clic para agregar más puntos.
+                      Mantenga %1 para ajustar en incrementos de 15°.
+                      Clic derecho o doble clic para finalizar la forma."]}
 
  :renderer.tool.impl.element.rect
  {:label "Rectángulo"
@@ -473,7 +476,9 @@
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"
-  :create-blob "Crear blob"}
+  :create-blob "Crear blob"
+  :click-and-drag "Haga clic y arrastre para crear un elemento."
+  :release-to-finalize "Suelte para finalizar el elemento."}
 
  :renderer.tool.impl.misc.dropper
  {:label "Gotero"
@@ -503,9 +508,10 @@
 
  :renderer.tool.impl.element.path
  {:click-to-start "Haga clic para añadir el primer punto."
-  :help-create "Haga clic para añadir un segmento, o haga clic y arrastre
-                para añadir una curva. Doble clic o clic derecho para finalizar
-                el trazado."
+  :help-create [:div "Haga clic para añadir un segmento, o haga clic y
+                      arrastre para añadir una curva. Mantenga %1 para
+                      ajustar en incrementos de 15°. Doble clic o clic
+                      derecho para finalizar el trazado."]
   :create-path "Crear trazado"
   :label "Trazado"}
 
@@ -517,8 +523,14 @@
  {:label "Polígono"
   :create-polygon "Crear polígono"}
 
+ :renderer.tool.impl.extension.regular-polygon
+ {:label "Polígono regular"
+  :create-regular-polygon "Crear polígono regular"
+  :polygon-radius "radio del polígono"}
+
  :renderer.tool.impl.element.image
- {:label "Imagen"}
+ {:label "Imagen"
+  :click-to-place "Haga clic para colocar una imagen."}
 
  :renderer.attribute.impl.stroke-linecap
  {:description "El atributo stroke-linecap es un atributo de presentación que
@@ -668,6 +680,20 @@
  {:vertical "Vertical"
   :horizontal "Horizontal"}
 
+ :renderer.element.impl.custom.regular-polygon
+ {:label "Polígono regular"
+  :description "Una forma cerrada con un número configurable de lados
+                iguales, representada como <polygon>. La forma se define por
+                su centro, el radio de su circunferencia circunscrita y el
+                número de lados."
+  :cx "Coordenada horizontal del centro del polígono."
+  :cy "Coordenada vertical del centro del polígono."
+  :r "El radio de la circunferencia circunscrita del polígono."
+  :sides "El número de lados."
+  :rotation "La rotación del polígono en sentido horario, en grados."
+  :r-handle "manija de radio"
+  :vertex "vértice"}
+
  :renderer.tool.impl.base.transform.core
  {:label "Transformar"
   :pivot-point "punto de pivote"
@@ -742,7 +768,9 @@
  {:label "Círculo"
   :create-circle "Crear círculo"
   :circle-radius "radio del círculo"
-  :circle-center "centro del círculo"}
+  :circle-center "centro del círculo"
+  :click-and-drag "Haga clic y arrastre para crear un elemento."
+  :release-to-finalize "Suelte para finalizar el elemento."}
 
  :renderer.tool.impl.element.ellipse
  {:label "Elipse"

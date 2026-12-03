@@ -60,6 +60,17 @@
                      (string/join " ")
                      (string/trim)))))
 
+(defmethod element.hierarchy/rotate ::element.hierarchy/poly
+  [el angle pivot-point]
+  (update-in el
+             [:attrs :points]
+             #(->> (into [] partition-to-px (utils.attribute/str->seq %))
+                   (mapcat (fn [point]
+                             (->> (utils.transform/rotate-point
+                                   point angle pivot-point)
+                                  (mapv utils.attribute/->fixed))))
+                   (string/join " "))))
+
 (defn handle
   [el index point]
   (let [position (mapv utils.length/unit->px point)]

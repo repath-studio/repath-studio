@@ -50,6 +50,12 @@
         (normalize-angle)
         (math/to-degrees))))
 
+(m/=> snap-angle [:-> number? number?])
+(defn snap-angle
+  "Snaps an angle to the nearest multiple of 15, normalized to [0, 360)."
+  [deg]
+  (mod (* 15 (Math/round (/ deg 15))) 360))
+
 (m/=> distance [:-> Vec2 Vec2 number?])
 (defn distance
   [[x1 y1] [x2 y2]]

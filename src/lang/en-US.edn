@@ -275,6 +275,19 @@
  {:vertical "Vertical"
   :horizontal "Horizontal"}
 
+ :renderer.element.impl.custom.regular-polygon
+ {:label "Regular polygon"
+  :description "A closed shape with a configurable number of equal sides,
+                rendered as a <polygon>. The shape is defined by its center,
+                the radius of its circumcircle and the number of sides."
+  :cx "Horizontal coordinate of the polygon's center."
+  :cy "Vertical coordinate of the polygon's center."
+  :r "The radius of the polygon's circumcircle."
+  :sides "The number of sides."
+  :rotation "The clockwise rotation of the polygon, in degrees."
+  :r-handle "radius handle"
+  :vertex "vertex"}
+
  :renderer.element.impl.container.group
  {:label "Group"
   :description "The <g> SVG element is a container used to group other SVG
@@ -449,8 +462,9 @@
 
  :renderer.tool.impl.element.path
  {:click-to-start "Click to add the first point."
-  :help-create "Click to add a segment, or click and drag to add a curve.
-                Double or right click to finalize the path."
+  :help-create [:div "Click to add a segment, or click and drag to add a curve.
+                      Hold %1 to snap to 15° increments.
+                      Double or right click to finalize the path."]
   :create-path "Create path"
   :label "Path"}
 
@@ -462,12 +476,20 @@
  {:label "Polygon"
   :create-polygon "Create polygon"}
 
+ :renderer.tool.impl.extension.regular-polygon
+ {:label "Regular polygon"
+  :create-regular-polygon "Create regular polygon"
+  :polygon-radius "polygon radius"}
+
  :renderer.tool.impl.element.image
- {:label "Image"}
+ {:label "Image"
+  :click-to-place "Click to place an image."}
 
  :renderer.tool.impl.element.core
- {:click-and-drag "Click and drag to create an element."
-  :release-to-finalize "Release to finalize the element."
+ {:click-and-drag [:div "Click and drag to create an element.
+                         Hold %1 to snap to 15° increments."]
+  :release-to-finalize [:div "Release to finalize the element.
+                              Hold %1 to snap to 15° increments."]
   :edge "edge"
   :elements "Elements"
   :containers "Containers"
@@ -475,8 +497,9 @@
 
  :renderer.tool.impl.element.poly
  {:click-to-start "Click to start drawing."
-  :help-create "Click to add more points.
-                Right click or double click to finalize the shape."}
+  :help-create [:div "Click to add more points.
+                      Hold %1 to snap to 15° increments.
+                      Right click or double click to finalize the shape."]}
 
  :renderer.tool.impl.element.rect
  {:label "Rectangle"
@@ -491,7 +514,9 @@
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"
-  :create-blob "Create blob"}
+  :create-blob "Create blob"
+  :click-and-drag "Click and drag to create an element."
+  :release-to-finalize "Release to finalize the element."}
 
  :renderer.tool.impl.misc.dropper
  {:label "Dropper"
@@ -723,7 +748,9 @@
  {:label "Circle"
   :create-circle "Create circle"
   :circle-radius "circle radius"
-  :circle-center "circle center"}
+  :circle-center "circle center"
+  :click-and-drag "Click and drag to create an element."
+  :release-to-finalize "Release to finalize the element."}
 
  :renderer.tool.impl.element.ellipse
  {:label "Ellipse"

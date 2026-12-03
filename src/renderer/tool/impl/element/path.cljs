@@ -20,6 +20,7 @@
    [renderer.tool.handlers :as tool.handlers]
    [renderer.tool.hierarchy :as tool.hierarchy]
    [renderer.tool.subs :as-alias tool.subs]
+   [renderer.tool.views :as tool.views]
    [renderer.utils.attribute :as utils.attribute]
    [renderer.utils.key :as utils.key]
    [renderer.utils.length :as utils.length]
@@ -36,8 +37,10 @@
 (defmethod tool.hierarchy/help [::path :create]
   []
   (i18n.views/t [::help-create
-                 "Click to add a segment, or click and drag to add a curve.
-                  Double or right click to finalize the path."]))
+                 [:div "Click to add a segment, or click and drag to add a
+                        curve. Hold %1 to snap to 15° increments.
+                        Double or right click to finalize the path."]]
+                [[tool.views/primary-mod-key]]))
 
 (m/=> local-pointer-position [:-> App PointerEvent Vec2])
 (defn local-pointer-position

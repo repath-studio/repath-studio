@@ -407,8 +407,9 @@
 
  :renderer.tool.impl.element.path
  {:click-to-start "첫 번째 점을 추가하려면 클릭합니다."
-  :help-create "세그먼트를 추가하려면 클릭하고, 곡선을 추가하려면 클릭하고 드래그합니다.
-                더블 클릭 또는 오른쪽 클릭으로 패스를 완료합니다."
+  :help-create [:div "세그먼트를 추가하려면 클릭하고, 곡선을 추가하려면 클릭하고 드래그합니다.
+                      %1을(를) 누르면 15° 단위로 스냅됩니다.
+                      더블 클릭 또는 오른쪽 클릭으로 패스를 완료합니다."]
   :create-path "패스 생성"
   :label "패스"}
 
@@ -420,12 +421,20 @@
  {:label "다각형"
   :create-polygon "다각형 생성"}
 
+ :renderer.tool.impl.extension.regular-polygon
+ {:label "정다각형"
+  :create-regular-polygon "정다각형 생성"
+  :polygon-radius "다각형 반지름"}
+
  :renderer.tool.impl.element.image
- {:label "이미지"}
+ {:label "이미지"
+  :click-to-place "클릭하여 이미지를 배치합니다."}
 
  :renderer.tool.impl.element.core
- {:click-and-drag "클릭하고 드래그하여 요소를 생성합니다."
-  :release-to-finalize "요소를 완료하려면 놓으세요."
+ {:click-and-drag [:div "클릭하고 드래그하여 요소를 생성합니다.
+                         %1을(를) 누르면 15° 단위로 스냅됩니다."]
+  :release-to-finalize [:div "요소를 완료하려면 놓으세요.
+                              %1을(를) 누르면 15° 단위로 스냅됩니다."]
   :edge "가장자리"
   :elements "요소"
   :containers "컨테이너"
@@ -433,8 +442,9 @@
 
  :renderer.tool.impl.element.poly
  {:click-to-start "클릭하여 그리기를 시작합니다."
-  :help-create "클릭하여 더 많은 점을 추가합니다.
-                오른쪽 클릭 또는 더블 클릭하여 모양을 완료합니다."}
+  :help-create [:div "클릭하여 더 많은 점을 추가합니다.
+                      %1을(를) 누르면 15° 단위로 스냅됩니다.
+                      오른쪽 클릭 또는 더블 클릭하여 모양을 완료합니다."]}
 
  :renderer.tool.impl.element.rect
  {:label "사각형"
@@ -449,7 +459,9 @@
 
  :renderer.tool.impl.extension.blob
  {:label "블롭"
-  :create-blob "블롭 생성"}
+  :create-blob "블롭 생성"
+  :click-and-drag "클릭하고 드래그하여 요소를 생성합니다."
+  :release-to-finalize "요소를 완료하려면 놓으세요."}
 
  :renderer.tool.impl.misc.dropper
  {:label "스포이드"
@@ -619,6 +631,18 @@
  {:vertical "수직"
   :horizontal "수평"}
 
+ :renderer.element.impl.custom.regular-polygon
+ {:label "정다각형"
+  :description "변의 개수를 설정할 수 있고 <polygon>으로 렌더링되는 닫힌 도형입니다.
+                도형은 중심, 외접원 반지름, 변의 개수로 정의됩니다."
+  :cx "다각형 중심의 수평 좌표입니다."
+  :cy "다각형 중심의 수직 좌표입니다."
+  :r "다각형 외접원의 반지름입니다."
+  :sides "변의 개수입니다."
+  :rotation "다각형의 시계 방향 회전(도 단위)."
+  :r-handle "반지름 핸들"
+  :vertex "꼭짓점"}
+
  :renderer.tool.impl.base.transform.core
  {:label "변환"
   :pivot-point "피벗 포인트"
@@ -689,7 +713,9 @@
  {:label "원"
   :create-circle "원 생성"
   :circle-radius "원 반지름"
-  :circle-center "원 중심"}
+  :circle-center "원 중심"
+  :click-and-drag "클릭하고 드래그하여 요소를 생성합니다."
+  :release-to-finalize "요소를 완료하려면 놓으세요."}
 
  :renderer.tool.impl.element.ellipse
  {:label "타원"

@@ -454,8 +454,10 @@
   :select-attribute "Sélectionner un attribut"}
 
  :renderer.tool.impl.element.core
- {:click-and-drag "Cliquez et faites glisser pour créer un élément."
-  :release-to-finalize "Relâchez pour finaliser l'élément."
+ {:click-and-drag [:div "Cliquez et faites glisser pour créer un élément.
+                          Maintenez %1 pour ajuster par pas de 15°."]
+  :release-to-finalize [:div "Relâchez pour finaliser l'élément.
+                              Maintenez %1 pour ajuster par pas de 15°."]
   :edge "bord"
   :elements "Éléments"
   :containers "Conteneurs"
@@ -463,8 +465,9 @@
 
  :renderer.tool.impl.element.poly
  {:click-to-start "Cliquez pour commencer à dessiner."
-  :help-create "Cliquez pour ajouter plus de points.
-                Clic droit ou double-cliquez pour finaliser la forme."}
+  :help-create [:div "Cliquez pour ajouter plus de points.
+                      Maintenez %1 pour ajuster par pas de 15°.
+                      Clic droit ou double-cliquez pour finaliser la forme."]}
 
  :renderer.tool.impl.element.rect
  {:label "Rectangle"
@@ -479,7 +482,9 @@
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"
-  :create-blob "Créer un blob"}
+  :create-blob "Créer un blob"
+  :click-and-drag "Cliquez et faites glisser pour créer un élément."
+  :release-to-finalize "Relâchez pour finaliser l'élément."}
 
  :renderer.tool.impl.misc.dropper
  {:label "Pipette"
@@ -509,9 +514,10 @@
 
  :renderer.tool.impl.element.path
  {:click-to-start "Cliquez pour ajouter le premier point."
-  :help-create "Cliquez pour ajouter un segment, ou cliquez et faites glisser
-                pour ajouter une courbe. Double-cliquez ou clic droit pour
-                finaliser le tracé."
+  :help-create [:div "Cliquez pour ajouter un segment, ou cliquez et faites
+                      glisser pour ajouter une courbe. Maintenez %1 pour
+                      ajuster par pas de 15°. Double-cliquez ou clic droit
+                      pour finaliser le tracé."]
   :create-path "Créer un tracé"
   :label "Tracé"}
 
@@ -523,8 +529,14 @@
  {:label "Polygone"
   :create-polygon "Créer polygone"}
 
+ :renderer.tool.impl.extension.regular-polygon
+ {:label "Polygone régulier"
+  :create-regular-polygon "Créer polygone régulier"
+  :polygon-radius "rayon du polygone"}
+
  :renderer.tool.impl.element.image
- {:label "Image"}
+ {:label "Image"
+  :click-to-place "Cliquez pour placer une image."}
 
  :renderer.attribute.impl.stroke-linecap
  {:description "L'attribut stroke-linecap est un attribut de présentation
@@ -676,6 +688,21 @@
  {:vertical "Verticale"
   :horizontal "Horizontale"}
 
+ :renderer.element.impl.custom.regular-polygon
+ {:label "Polygone régulier"
+  :description "Une forme fermée comportant un nombre configurable de côtés
+                égaux, rendue sous forme de <polygon>. La forme est définie
+                par son centre, le rayon de son cercle circonscrit et le
+                nombre de côtés."
+  :cx "Coordonnée horizontale du centre du polygone."
+  :cy "Coordonnée verticale du centre du polygone."
+  :r "Le rayon du cercle circonscrit du polygone."
+  :sides "Le nombre de côtés."
+  :rotation "La rotation du polygone dans le sens des aiguilles
+              d'une montre, en degrés."
+  :r-handle "poignée de rayon"
+  :vertex "sommet"}
+
  :renderer.tool.impl.base.transform.core
  {:label "Transformer"
   :pivot-point "point de pivot"
@@ -751,7 +778,9 @@
  {:label "Cercle"
   :create-circle "Créer un cercle"
   :circle-radius "rayon du cercle"
-  :circle-center "centre du cercle"}
+  :circle-center "centre du cercle"
+  :click-and-drag "Cliquez et faites glisser pour créer un élément."
+  :release-to-finalize "Relâchez pour finaliser l'élément."}
 
  :renderer.tool.impl.element.ellipse
  {:label "Ellipse"

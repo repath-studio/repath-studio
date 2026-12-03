@@ -43,17 +43,11 @@
        (or (primary-mod? db e)
            (multi-touch? db))))
 
-(m/=> snap-angle [:-> number? number?])
-(defn snap-angle
-  [angle]
-  (let [snap-step 15]
-    (* snap-step (Math/round (/ angle snap-step)))))
-
 (m/=> snap-point-to-angle [:-> Vec2 Vec2 Vec2])
 (defn snap-point-to-angle
   "Snaps the end position to the nearest 15 degree angle."
   [start end]
-  (let [angle (snap-angle (utils.math/angle start end))
+  (let [angle (utils.math/snap-angle (utils.math/angle start end))
         r (utils.math/distance start end)
         [x1 y1] start]
     [(+ x1 (utils.math/angle-dx angle r))

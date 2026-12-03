@@ -1013,11 +1013,13 @@
               :anchor-offset new-anchor))))
   ([db id angle pivot]
    (cond-> db
-     pivot
-     (update-transform id pivot
-                       (fn [p] (utils.transform/rotate angle
-                                                       (first p)
-                                                       (second p)))))))
+     (and pivot (utils.element/transformable? (entity db id)))
+     (update-el id (fn [e]
+                     (element.hierarchy/rotate e angle
+                                               (utils.element/untransform-point
+                                                (transform db (or (:parent e)
+                                                                  (:id e)))
+                                                pivot)))))))
 
 (m/=> flip [:function
             [:-> App Orientation App]

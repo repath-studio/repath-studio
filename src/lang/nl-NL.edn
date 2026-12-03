@@ -460,9 +460,10 @@
 
  :renderer.tool.impl.element.path
  {:click-to-start "Klik om het eerste punt toe te voegen."
-  :help-create "Klik om een segment toe te voegen, of klik en sleep om een
-                curve toe te voegen. Dubbelklikken of rechtsklikken om het pad
-                te voltooien."
+  :help-create [:div "Klik om een segment toe te voegen, of klik en sleep om
+                      een curve toe te voegen. Houd %1 ingedrukt om vast te
+                      zetten in stappen van 15°. Dubbelklikken of
+                      rechtsklikken om het pad te voltooien."]
   :create-path "Pad maken"
   :label "Pad"}
 
@@ -474,12 +475,22 @@
  {:label "Polygoon"
   :create-polygon "Polygoon maken"}
 
+ :renderer.tool.impl.extension.regular-polygon
+ {:label "Regelmatige polygoon"
+  :create-regular-polygon "Regelmatige polygoon maken"
+  :polygon-radius "polygoonstraal"}
+
  :renderer.tool.impl.element.image
- {:label "Afbeelding"}
+ {:label "Afbeelding"
+  :click-to-place "Klik om een afbeelding te plaatsen."}
 
  :renderer.tool.impl.element.core
- {:click-and-drag "Klik en sleep om een element te maken."
-  :release-to-finalize "Loslaten om het element te voltooien."
+ {:click-and-drag [:div "Klik en sleep om een element te maken.
+                         Houd %1 ingedrukt om vast te zetten in stappen
+                         van 15°."]
+  :release-to-finalize [:div "Loslaten om het element te voltooien.
+                              Houd %1 ingedrukt om vast te zetten in
+                              stappen van 15°."]
   :edge "rand"
   :elements "Elementen"
   :containers "Containers"
@@ -487,8 +498,10 @@
 
  :renderer.tool.impl.element.poly
  {:click-to-start "Klik om te beginnen met tekenen."
-  :help-create "Klik om meer punten toe te voegen.
-                Rechtsklikken of dubbelklikken om de vorm te voltooien."}
+  :help-create [:div "Klik om meer punten toe te voegen.
+                      Houd %1 ingedrukt om vast te zetten in stappen van
+                      15°. Rechtsklikken of dubbelklikken om de vorm te
+                      voltooien."]}
 
  :renderer.tool.impl.element.rect
  {:label "Rechthoek"
@@ -503,7 +516,9 @@
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"
-  :create-blob "Blob maken"}
+  :create-blob "Blob maken"
+  :click-and-drag "Klik en sleep om een element te maken."
+  :release-to-finalize "Loslaten om het element te voltooien."}
 
  :renderer.tool.impl.misc.dropper
  {:label "Pipet"
@@ -682,6 +697,20 @@
  {:vertical "Verticaal"
   :horizontal "Horizontaal"}
 
+ :renderer.element.impl.custom.regular-polygon
+ {:label "Regelmatige polygoon"
+  :description "Een gesloten vorm met een configureerbaar aantal gelijke
+                zijden, weergegeven als <polygon>. De vorm wordt bepaald door
+                het middelpunt, de straal van de omgeschreven cirkel en het
+                aantal zijden."
+  :cx "Horizontale coördinaat van het middelpunt van de polygoon."
+  :cy "Verticale coördinaat van het middelpunt van de polygoon."
+  :r "De straal van de omgeschreven cirkel van de polygoon."
+  :sides "Het aantal zijden."
+  :rotation "De draaiing van de polygoon met de klok mee, in graden."
+  :r-handle "straalgreep"
+  :vertex "hoekpunt"}
+
  :renderer.tool.impl.base.transform.core
  {:label "Transformeren"
   :pivot-point "draaipunt"
@@ -756,7 +785,9 @@
  {:label "Cirkel"
   :create-circle "Cirkel maken"
   :circle-radius "cirkelstraal"
-  :circle-center "cirkelmiddelpunt"}
+  :circle-center "cirkelmiddelpunt"
+  :click-and-drag "Klik en sleep om een element te maken."
+  :release-to-finalize "Loslaten om het element te voltooien."}
 
  :renderer.tool.impl.element.ellipse
  {:label "Ellips"

@@ -38,6 +38,13 @@
       (attribute.hierarchy/update-attr :cx + x)
       (attribute.hierarchy/update-attr :cy + y)))
 
+(defmethod element.hierarchy/rotate :circle
+  [el angle pivot-point]
+  (let [{{:keys [cx cy]} :attrs} el
+        [cx cy] (mapv utils.length/unit->px [cx cy])
+        [ncx ncy] (utils.transform/rotate-point [cx cy] angle pivot-point)]
+    (element.hierarchy/translate el [(- ncx cx) (- ncy cy)])))
+
 (defmethod element.hierarchy/scale :circle
   [el ratio pivot-point]
   (let [{{:keys [stroke-width]} :attrs} el

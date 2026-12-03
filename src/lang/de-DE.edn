@@ -460,8 +460,11 @@
   :select-attribute "Attribut auswählen"}
 
  :renderer.tool.impl.element.core
- {:click-and-drag "Klicken und ziehen, um ein Element zu erstellen."
-  :release-to-finalize "Loslassen, um das Element abzuschließen."
+ {:click-and-drag [:div "Klicken und ziehen, um ein Element zu erstellen.
+                         Halten Sie %1, um in 15°-Schritten einzuklinken."]
+  :release-to-finalize [:div "Loslassen, um das Element abzuschließen.
+                              Halten Sie %1, um in 15°-Schritten
+                              einzuklinken."]
   :edge "Kante"
   :elements "Elemente"
   :containers "Container"
@@ -469,8 +472,10 @@
 
  :renderer.tool.impl.element.poly
  {:click-to-start "Klicken, um mit dem Zeichnen zu beginnen."
-  :help-create "Klicken, um weitere Punkte hinzuzufügen.
-                Rechtsklicken oder doppelklicken, um die Form zu finalisieren."}
+  :help-create [:div "Klicken, um weitere Punkte hinzuzufügen.
+                      Halten Sie %1, um in 15°-Schritten einzuklinken.
+                      Rechtsklicken oder doppelklicken, um die Form zu
+                      finalisieren."]}
 
  :renderer.tool.impl.element.rect
  {:label "Rechteck"
@@ -485,7 +490,9 @@
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"
-  :create-blob "Blob erstellen"}
+  :create-blob "Blob erstellen"
+  :click-and-drag "Klicken und ziehen, um ein Element zu erstellen."
+  :release-to-finalize "Loslassen, um das Element abzuschließen."}
 
  :renderer.tool.impl.misc.dropper
  {:label "Pipette"
@@ -516,9 +523,10 @@
 
  :renderer.tool.impl.element.path
  {:click-to-start "Klicken, um den ersten Punkt hinzuzufügen."
-  :help-create "Klicken, um ein Segment hinzuzufügen, oder klicken und ziehen,
-                um eine Kurve hinzuzufügen. Doppelklicken oder rechtsklicken, um
-                den Pfad zu finalisieren."
+  :help-create [:div "Klicken, um ein Segment hinzuzufügen, oder klicken und
+                      ziehen, um eine Kurve hinzuzufügen. Halten Sie %1, um
+                      in 15°-Schritten einzuklinken. Doppelklicken oder
+                      rechtsklicken, um den Pfad zu finalisieren."]
   :create-path "Pfad erstellen"
   :label "Pfad"}
 
@@ -530,8 +538,14 @@
  {:label "Polygon"
   :create-polygon "Polygon erstellen"}
 
+ :renderer.tool.impl.extension.regular-polygon
+ {:label "Regelmäßiges Polygon"
+  :create-regular-polygon "Regelmäßiges Polygon erstellen"
+  :polygon-radius "Polygonradius"}
+
  :renderer.tool.impl.element.image
- {:label "Bild"}
+ {:label "Bild"
+  :click-to-place "Klicken, um ein Bild zu platzieren."}
 
  :renderer.attribute.impl.stroke-linecap
  {:description "Das stroke-linecap-Attribut ist ein Präsentationsattribut, das
@@ -684,6 +698,20 @@
  {:vertical "Vertikal"
   :horizontal "Horizontal"}
 
+ :renderer.element.impl.custom.regular-polygon
+ {:label "Regelmäßiges Polygon"
+  :description "Eine geschlossene Form mit einer konfigurierbaren Anzahl
+                gleicher Seiten, dargestellt als <polygon>. Die Form wird
+                durch ihren Mittelpunkt, den Radius ihres Umkreises und die
+                Anzahl der Seiten definiert."
+  :cx "Horizontale Koordinate des Polygon-Zentrums."
+  :cy "Vertikale Koordinate des Polygon-Zentrums."
+  :r "Der Radius des Umkreises des Polygons."
+  :sides "Die Anzahl der Seiten."
+  :rotation "Die Drehung des Polygons im Uhrzeigersinn in Grad."
+  :r-handle "Radiusgriff"
+  :vertex "Ecke"}
+
  :renderer.tool.impl.base.transform.core
  {:label "Transformieren"
   :pivot-point "Drehpunkt"
@@ -758,7 +786,9 @@
  {:label "Kreis"
   :create-circle "Kreis erstellen"
   :circle-radius "Kreisradius"
-  :circle-center "Kreismittelpunkt"}
+  :circle-center "Kreismittelpunkt"
+  :click-and-drag "Klicken und ziehen, um ein Element zu erstellen."
+  :release-to-finalize "Loslassen, um das Element abzuschließen."}
 
  :renderer.tool.impl.element.ellipse
  {:label "Ellipse"

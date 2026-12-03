@@ -8,6 +8,7 @@
    [renderer.input.handlers :as input.handlers]
    [renderer.tool.handlers :as tool.handlers]
    [renderer.tool.hierarchy :as tool.hierarchy]
+   [renderer.tool.views :as tool.views]
    [renderer.utils.attribute :as utils.attribute]
    [renderer.utils.length :as utils.length]))
 
@@ -20,8 +21,10 @@
 (defmethod tool.hierarchy/help [::tool.hierarchy/poly :create]
   []
   (i18n.views/t [::help-create
-                 "Click to add more points.
-                  Right click or double click to finalize the shape."]))
+                 [:div "Click to add more points.
+                        Hold %1 to snap to 15° increments.
+                        Right click or double click to finalize the shape."]]
+                [[tool.views/primary-mod-key]]))
 
 (defn update-points
   [db f]

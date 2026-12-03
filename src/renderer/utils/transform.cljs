@@ -98,6 +98,11 @@
       (+ cx (- (* cos cx)) (* sin cy))
       (+ cy (- (* sin cx)) (- (* cos cy)))])))
 
+(m/=> rotate-point [:-> Vec2 number? Vec2 Vec2])
+(defn rotate-point
+  [pt angle [cx cy]]
+  (point (rotate angle cx cy) pt))
+
 (m/=> skew-x [:-> number? TransformationMatrix])
 (defn skew-x
   [deg]

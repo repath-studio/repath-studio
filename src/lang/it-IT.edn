@@ -459,9 +459,10 @@
 
  :renderer.tool.impl.element.path
  {:click-to-start "Clicca per aggiungere il primo punto."
-  :help-create "Clicca per aggiungere un segmento, o clicca e trascina per
-                aggiungere una curva. Doppio clic o clic destro per finalizzare
-                il tracciato."
+  :help-create [:div "Clicca per aggiungere un segmento, o clicca e trascina
+                      per aggiungere una curva. Tieni premuto %1 per
+                      agganciare a incrementi di 15°. Doppio clic o clic
+                      destro per finalizzare il tracciato."]
   :create-path "Crea tracciato"
   :label "Tracciato"}
 
@@ -473,12 +474,21 @@
  {:label "Poligono"
   :create-polygon "Crea poligono"}
 
+ :renderer.tool.impl.extension.regular-polygon
+ {:label "Poligono regolare"
+  :create-regular-polygon "Crea poligono regolare"
+  :polygon-radius "raggio del poligono"}
+
  :renderer.tool.impl.element.image
- {:label "Immagine"}
+ {:label "Immagine"
+  :click-to-place "Clicca per posizionare un'immagine."}
 
  :renderer.tool.impl.element.core
- {:click-and-drag "Clicca e trascina per creare un elemento."
-  :release-to-finalize "Rilascia per finalizzare l'elemento."
+ {:click-and-drag [:div "Clicca e trascina per creare un elemento.
+                         Tieni premuto %1 per agganciare a incrementi di 15°."]
+  :release-to-finalize [:div "Rilascia per finalizzare l'elemento.
+                              Tieni premuto %1 per agganciare a incrementi
+                              di 15°."]
   :edge "bordo"
   :elements "Elementi"
   :containers "Contenitori"
@@ -486,8 +496,9 @@
 
  :renderer.tool.impl.element.poly
  {:click-to-start "Clicca per iniziare a disegnare."
-  :help-create "Clicca per aggiungere più punti.
-                Clic destro o doppio clic per finalizzare la forma."}
+  :help-create [:div "Clicca per aggiungere più punti.
+                      Tieni premuto %1 per agganciare a incrementi di 15°.
+                      Clic destro o doppio clic per finalizzare la forma."]}
 
  :renderer.tool.impl.element.rect
  {:label "Rettangolo"
@@ -502,7 +513,9 @@
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"
-  :create-blob "Crea blob"}
+  :create-blob "Crea blob"
+  :click-and-drag "Clicca e trascina per creare un elemento."
+  :release-to-finalize "Rilascia per finalizzare l'elemento."}
 
  :renderer.tool.impl.misc.dropper
  {:label "Contagocce"
@@ -681,6 +694,20 @@
  {:vertical "Verticale"
   :horizontal "Orizzontale"}
 
+ :renderer.element.impl.custom.regular-polygon
+ {:label "Poligono regolare"
+  :description "Una forma chiusa con un numero configurabile di lati uguali,
+                resa come <polygon>. La forma è definita dal suo centro, dal
+                raggio della sua circonferenza circoscritta e dal numero di
+                lati."
+  :cx "Coordinata orizzontale del centro del poligono."
+  :cy "Coordinata verticale del centro del poligono."
+  :r "Il raggio della circonferenza circoscritta del poligono."
+  :sides "Il numero di lati."
+  :rotation "La rotazione del poligono in senso orario, in gradi."
+  :r-handle "maniglia di raggio"
+  :vertex "vertice"}
+
  :renderer.tool.impl.base.transform.core
  {:label "Trasforma"
   :pivot-point "punto di pivot"
@@ -756,7 +783,9 @@
  {:label "Cerchio"
   :create-circle "Crea cerchio"
   :circle-radius "raggio del cerchio"
-  :circle-center "centro del cerchio"}
+  :circle-center "centro del cerchio"
+  :click-and-drag "Clicca e trascina per creare un elemento."
+  :release-to-finalize "Rilascia per finalizzare l'elemento."}
 
  :renderer.tool.impl.element.ellipse
  {:label "Ellisse"

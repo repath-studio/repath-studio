@@ -233,6 +233,7 @@
   [:tools/transform
    :tools/containers
    :tools/elements
+   :tools/extensions
    :tools/draw
    :tools/misc])
 
@@ -250,7 +251,8 @@
                            :actions)
                    (dropdown-button))])
        (into (->> [:tools/draw
-                   :tools/misc]
+                   :tools/misc
+                   :tools/extensions]
                   (keep action.views/deref-action-group)
                   (map dropdown-button)))
        (into [views/toolbar
