@@ -12,10 +12,6 @@
    [renderer.utils.math :as utils.math]
    [renderer.views :as views]))
 
-(defn snap-angle
-  [deg]
-  (mod (* 15 (js/Math.round (/ deg 15))) 360))
-
 (defn pointer->angle
   [e]
   (when-let [rect (.getBoundingClientRect (.-currentTarget e))]
@@ -53,7 +49,7 @@
 (defn event-angle
   [e]
   (when-let [deg (pointer->angle e)]
-    (if (.-ctrlKey e) (snap-angle deg) deg)))
+    (if (.-ctrlKey e) (utils.math/snap-angle deg) deg)))
 
 (defn slider-props
   [deg]

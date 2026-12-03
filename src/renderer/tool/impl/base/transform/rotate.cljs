@@ -18,6 +18,7 @@
    [renderer.tool.subs :as-alias tool.subs]
    [renderer.tool.views :as tool.views]
    [renderer.utils.bounds :as utils.bounds]
+   [renderer.utils.math :as utils.math]
    [renderer.utils.svg :as utils.svg]))
 
 (defmethod tool.hierarchy/help [::transform/transform :rotate]
@@ -43,7 +44,7 @@
         pivot-point (:pivot-point db)
         angle (drag-angle db pivot-point)
         angle (if (input.handlers/snap-to-angle? db e)
-                (input.handlers/snap-angle angle) angle)]
+                (utils.math/snap-angle angle) angle)]
     (cond-> db
       (and pivot-point (number? angle))
       (-> (element.handlers/rotate angle pivot-point)

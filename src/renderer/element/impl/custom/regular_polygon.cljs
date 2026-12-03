@@ -10,7 +10,6 @@
    [renderer.element.hierarchy :as element.hierarchy]
    [renderer.element.subs :as-alias element.subs]
    [renderer.hierarchy :as hierarchy]
-   [renderer.input.handlers :as input.handlers]
    [renderer.input.impl.pointer :as input.impl.pointer]
    [renderer.utils.attribute :as utils.attribute]
    [renderer.utils.element :as utils.element]
@@ -202,7 +201,7 @@
            :rotation
            #(utils.attribute/->fixed
              (mod (+ 90 (cond-> angle
-                          lock? input.handlers/snap-angle))
+                          lock? utils.math/snap-angle))
                   360)))))
     el))
 
