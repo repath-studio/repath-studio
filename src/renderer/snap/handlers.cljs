@@ -7,13 +7,15 @@
    [renderer.db :refer [Vec2]]
    [renderer.element.db :refer [Element ElementId]]
    [renderer.element.handlers :as element.handlers]
+   [renderer.element.hierarchy :as element.hierarchy]
    [renderer.frame.handlers :as frame.handlers]
    [renderer.ruler.handlers :as ruler.handlers]
    [renderer.snap.db :refer [AxisMatch NearestNeighbor SnapOption
                              SnapOptions]]
    [renderer.tool.hierarchy :as tool.hierarchy]
    [renderer.utils.element :as utils.element]
-   [renderer.utils.math :as utils.math]))
+   [renderer.utils.math :as utils.math]
+   [renderer.utils.transform :as utils.transform]))
 
 (m/=> active? [:-> App boolean?])
 (defn active?
@@ -44,6 +46,24 @@
     (->> (tool.hierarchy/self-snapping-points db)
          (filter #(or nodes? (axis-participant %)))
          (into []))))
+
+(m/=> element-self-points [:-> App Element [:maybe [:set any?]]
+                           [:sequential Vec2]])
+(defn element-self-points
+  "Self-snapping points of an element in absolute coordinates, excluding the
+   given handle ids."
+  [db {:keys [id]
+       :as el} excluded-handle-ids]
+  (let [transform (element.handlers/transform db id)
+        excluded? (fn [point]
+                    (contains? excluded-handle-ids
+                               (:handle-id (meta point))))]
+    (into []
+          (comp (remove excluded?)
+                (map (fn [point]
+                       (with-meta (utils.transform/point transform point)
+                         (assoc (meta point) :id id)))))
+          (element.hierarchy/self-snapping-points el))))
 
 (m/=> nearest-neighbors [:-> App [:sequential NearestNeighbor]])
 (defn nearest-neighbors

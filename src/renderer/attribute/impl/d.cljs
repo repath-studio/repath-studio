@@ -65,25 +65,17 @@
   [c]
   (get path-commands (string/upper-case c)))
 
-(defn segment-id
-  [index]
-  (keyword (str index) "end-point"))
-
-(defn segment-index
-  [id]
-  (some-> id namespace js/parseInt))
-
 (defn segment-active?
   [ids index]
   (some #(and (keyword? %)
-              (= (segment-index %) index)) ids))
+              (= (utils.path/segment-index %) index)) ids))
 
 (rf/reg-event-db
  ::drop-segment
  (fn [db [_ el-id index timestamp]]
    (-> db
        (element.handlers/clear-selected-handles el-id)
-       (element.handlers/select-handle (segment-id index) el-id)
+       (element.handlers/select-handle (utils.path/segment-id index) el-id)
        (element.handlers/delete-segments)
        (history.handlers/finalize timestamp
                                   [::remove-segment "Remove segment"]))))
@@ -274,7 +266,7 @@
   [{:keys [el-id index segment d selected-handles]}]
   (let [command (first segment)
         {:keys [url]} (->command command)
-        id (segment-id index)
+        id (utils.path/segment-id index)
         hovered? @(rf/subscribe [::element.subs/hovered? [el-id id]])
         selected? (segment-active? selected-handles index)]
     [:div.flex.flex-col.gap-px.overflow-hidden

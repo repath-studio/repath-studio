@@ -16,6 +16,7 @@
    [renderer.input.db :refer [PointerEvent]]
    [renderer.input.handlers :as input.handlers]
    [renderer.input.subs :as-alias input.subs]
+   [renderer.snap.handlers :as snap.handlers]
    [renderer.tool.events :as-alias tool.events]
    [renderer.tool.handlers :as tool.handlers]
    [renderer.tool.hierarchy :as tool.hierarchy]
@@ -176,6 +177,14 @@
         drag? @(rf/subscribe [::input.subs/drag?])]
     (when drag?
       [utils.svg/arm starting-point ending-point])))
+
+(defmethod tool.hierarchy/self-snapping-points [::path :create]
+  [db]
+  (when-let [{:keys [attrs]
+              :as el} (first (element.handlers/selected db))]
+    (let [segments (utils.path/string->segments (:d attrs))
+          moving-id (utils.path/segment-id (dec (count segments)))]
+      (snap.handlers/element-self-points db el #{moving-id}))))
 
 (rf/dispatch [::action.events/register-action
               {:id :tool/path

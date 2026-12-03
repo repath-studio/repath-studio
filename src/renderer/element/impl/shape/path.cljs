@@ -404,5 +404,5 @@
   (map-indexed (fn [index point]
                  (with-meta point
                    (assoc (meta point)
-                          :handle-id (attribute.impl.d/segment-id index))))
+                          :handle-id (utils.path/segment-id index))))
                (element.hierarchy/snapping-points el)))

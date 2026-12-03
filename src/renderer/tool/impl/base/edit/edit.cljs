@@ -11,8 +11,7 @@
    [renderer.tool.impl.base.edit.core :as-alias edit]
    [renderer.tool.views :as tool.views]
    [renderer.utils.extra :refer [rpartial]]
-   [renderer.utils.math :as utils.math]
-   [renderer.utils.transform :as utils.transform]))
+   [renderer.utils.math :as utils.math]))
 
 (defmethod tool.hierarchy/help [::edit/edit :edit]
   []
@@ -65,24 +64,9 @@
   [db]
   (element.handlers/non-selected-visible db))
 
-(defn self-points
-  "Self-snapping points of a selected element in absolute coordinates, excluding
-   dragged handle ids."
-  [db el]
-  (let [{:keys [id selected-handles]} el
-        transform (element.handlers/transform db id)
-        dragged? (fn [point]
-                   (contains? selected-handles
-                              (:handle-id (meta point))))]
-    (into []
-          (comp (remove dragged?)
-                (map (fn [point]
-                       (with-meta (utils.transform/point transform point)
-                         (assoc (meta point) :id id)))))
-          (element.hierarchy/self-snapping-points el))))
-
 (defmethod tool.hierarchy/self-snapping-points [::edit/edit :edit]
   [db]
   (->> (element.handlers/selected db)
-       (mapcat #(self-points db %))
+       (mapcat #(snap.handlers/element-self-points
+                 db % (:selected-handles %)))
        (into [])))

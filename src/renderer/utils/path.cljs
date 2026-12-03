@@ -240,3 +240,13 @@
     (when-let [loc (.getNearestLocation path (Point. x y))]
       (when (.divide loc)
         [(get-d path) (.getIndex (.getSegment loc))]))))
+
+(m/=> segment-id [:-> int? keyword?])
+(defn segment-id
+  [index]
+  (keyword (str index) "end-point"))
+
+(m/=> segment-index [:-> keyword? [:maybe int?]])
+(defn segment-index
+  [id]
+  (some-> id namespace js/parseInt))
