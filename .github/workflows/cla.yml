@@ -15,8 +15,6 @@ jobs:
         uses: cla-assistant/github-action@v2.6.1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # the below token should have repo scope and must be manually added by you in the repository's secret
-          PERSONAL_ACCESS_TOKEN : ${{ secrets.PERSONAL_ACCESS_TOKEN }}
         with:
           path-to-signatures: 'cla.json'
           path-to-document: 'https://github.com/repath-studio/repath-studio/blob/main/CLA.md' # e.g. a CLA or a DCO document
