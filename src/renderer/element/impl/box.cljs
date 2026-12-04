@@ -13,26 +13,6 @@
 
 (hierarchy/derive! ::element.hierarchy/box ::element.hierarchy/renderable)
 
-(defmethod element.hierarchy/translate ::element.hierarchy/box
-  [el [x y]]
-  (-> el
-      (attribute.hierarchy/update-attr :x + x)
-      (attribute.hierarchy/update-attr :y + y)))
-
-(defmethod element.hierarchy/scale ::element.hierarchy/box
-  [el ratio pivot-point]
-  (let [[rx ry] ratio
-        {{:keys [width height]} :attrs} el
-        w (utils.length/unit->px width)
-        h (utils.length/unit->px height)
-        [offset-x offset-y] (utils.element/scale-offset ratio pivot-point)
-        offset [(+ offset-x (min 0 (* w rx)))
-                (+ offset-y (min 0 (* h ry)))]]
-    (-> el
-        (attribute.hierarchy/update-attr :width #(abs (* % rx)))
-        (attribute.hierarchy/update-attr :height #(abs (* % ry)))
-        (element.hierarchy/translate offset))))
-
 (defmethod element.hierarchy/handle-drag ::element.hierarchy/box
   [el offset handle lock?]
   (let [[x y] (cond-> offset
@@ -44,7 +24,8 @@
       (-> el
           (attribute.hierarchy/update-attr :width (comp clamp -) x)
           (attribute.hierarchy/update-attr :height (comp clamp -) y)
-          (element.hierarchy/translate [x y]))
+          (attribute.hierarchy/update-attr :x + x)
+          (attribute.hierarchy/update-attr :y + y))
 
       :size
       (-> el
@@ -90,3 +71,16 @@
            [(+ x w) y]
            [(+ x w) (+ y h)]
            [x (+ y h)]])))
+
+(defmethod element.hierarchy/transform ::element.hierarchy/box
+  [el matrix]
+  (let [[sx _ _ sy tx ty] matrix]
+    (if-not (and (utils.transform/axis-aligned? matrix)
+                 (pos? sx)
+                 (pos? sy))
+      (attribute.hierarchy/update-attr el :transform matrix)
+      (-> el
+          (attribute.hierarchy/update-attr :x #(+ (* % sx) tx))
+          (attribute.hierarchy/update-attr :y #(+ (* % sy) ty))
+          (attribute.hierarchy/update-attr :width * sx)
+          (attribute.hierarchy/update-attr :height * sy)))))

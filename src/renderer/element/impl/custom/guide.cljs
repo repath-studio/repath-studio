@@ -9,7 +9,8 @@
    [renderer.frame.subs :as-alias frame.subs]
    [renderer.hierarchy :as hierarchy]
    [renderer.input.handlers :as input.handlers]
-   [renderer.input.impl.pointer :as input.impl.pointer]))
+   [renderer.input.impl.pointer :as input.impl.pointer]
+   [renderer.utils.transform :as utils.transform]))
 
 (hierarchy/derive! :guide ::element.hierarchy/custom)
 
@@ -25,12 +26,6 @@
    :attrs [:x
            :y
            :orientation]})
-
-(defmethod element.hierarchy/translate :guide
-  [el [x y]]
-  (if (= (-> el :attrs :orientation) "vertical")
-    (attribute.hierarchy/update-attr el :x + x)
-    (attribute.hierarchy/update-attr el :y + y)))
 
 (defn default-attrs
   [attrs viewbox-bounds]
@@ -127,3 +122,12 @@
     [(with-meta [(parse (:x attrs)) (parse (:y attrs))]
        {:label [::position "position"]
         :axis-only axis})]))
+
+(defmethod element.hierarchy/transform :guide
+  [el matrix]
+  (if-not (utils.transform/translation? matrix)
+    el
+    (let [[_ _ _ _ x y] matrix]
+      (if (= (-> el :attrs :orientation) "vertical")
+        (attribute.hierarchy/update-attr el :x + x)
+        (attribute.hierarchy/update-attr el :y + y)))))

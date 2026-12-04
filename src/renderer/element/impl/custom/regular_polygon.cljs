@@ -12,7 +12,6 @@
    [renderer.hierarchy :as hierarchy]
    [renderer.input.impl.pointer :as input.impl.pointer]
    [renderer.utils.attribute :as utils.attribute]
-   [renderer.utils.element :as utils.element]
    [renderer.utils.length :as utils.length]
    [renderer.utils.math :as utils.math]
    [renderer.utils.svg :as utils.svg]
@@ -127,34 +126,6 @@
   [el]
   (str "M" (points el) "z"))
 
-(defmethod element.hierarchy/translate :regular-polygon
-  [el [x y]]
-  (-> el
-      (attribute.hierarchy/update-attr :cx + x)
-      (attribute.hierarchy/update-attr :cy + y)))
-
-(defmethod element.hierarchy/scale :regular-polygon
-  [el ratio pivot-point]
-  (let [bbox-min (vec (take 2 (utils.element/local-bbox el)))
-        center-offset (utils.math/v-sub (element.hierarchy/centroid el)
-                                        bbox-min)
-        pivot-point (utils.math/v-sub pivot-point center-offset)
-        ratio (apply min ratio)
-        offset (utils.element/scale-offset [ratio ratio] pivot-point)]
-    (-> el
-        (attribute.hierarchy/update-attr :r #(abs (* % ratio)))
-        (element.hierarchy/translate offset))))
-
-(defmethod element.hierarchy/rotate :regular-polygon
-  [el angle pivot-point]
-  (let [[cx cy] (element.hierarchy/centroid el)
-        [ncx ncy] (utils.transform/rotate-point [cx cy] angle pivot-point)]
-    (-> el
-        (element.hierarchy/translate [(- ncx cx) (- ncy cy)])
-        (attribute.hierarchy/update-attr
-         :rotation
-         #(utils.attribute/->fixed (mod (+ (rotation el) angle) 360))))))
-
 (defmethod element.hierarchy/bbox :regular-polygon
   [el transform]
   (let [vs (vertices el)
@@ -226,3 +197,19 @@
   [el]
   (mapv #(with-meta % {:label [::vertex "vertex"]})
         (vertices el)))
+
+(defmethod element.hierarchy/transform :regular-polygon
+  [el matrix]
+  (if-not (and (utils.transform/uniform? matrix)
+               (pos? (utils.transform/determinant matrix)))
+    (attribute.hierarchy/update-attr el :transform matrix)
+    (let [[cx cy] (element.hierarchy/centroid el)
+          [ncx ncy] (utils.transform/point matrix [cx cy])
+          [angle scale] (utils.transform/scale-rotation matrix)]
+      (-> el
+          (attribute.hierarchy/update-attr :cx + (- ncx cx))
+          (attribute.hierarchy/update-attr :cy + (- ncy cy))
+          (attribute.hierarchy/update-attr :r * scale)
+          (attribute.hierarchy/update-attr
+           :rotation
+           #(utils.attribute/->fixed (mod (+ (rotation el) angle) 360)))))))

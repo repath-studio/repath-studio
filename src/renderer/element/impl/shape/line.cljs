@@ -8,10 +8,7 @@
    [renderer.hierarchy :as hierarchy]
    [renderer.input.handlers :as input.handlers]
    [renderer.utils.attribute :as utils.attribute]
-   [renderer.utils.bounds :as utils.bounds]
-   [renderer.utils.element :as utils.element]
    [renderer.utils.length :as utils.length]
-   [renderer.utils.math :as utils.math]
    [renderer.utils.transform :as utils.transform]))
 
 (hierarchy/derive! :line ::element.hierarchy/shape)
@@ -28,39 +25,6 @@
            :stroke-linecap
            :stroke-dasharray
            :opacity]})
-
-(defmethod element.hierarchy/translate :line
-  [el [x y]]
-  (-> el
-      (attribute.hierarchy/update-attr :x1 + x)
-      (attribute.hierarchy/update-attr :y1 + y)
-      (attribute.hierarchy/update-attr :x2 + x)
-      (attribute.hierarchy/update-attr :y2 + y)))
-
-(defmethod element.hierarchy/rotate :line
-  [el angle pivot-point]
-  (let [{{:keys [x1 y1 x2 y2]} :attrs} el
-        [x1 y1 x2 y2] (mapv utils.length/unit->px [x1 y1 x2 y2])
-        [x1 y1] (utils.transform/rotate-point [x1 y1] angle pivot-point)
-        [x2 y2] (utils.transform/rotate-point [x2 y2] angle pivot-point)]
-    (-> el
-        (attribute.hierarchy/update-attr :x1 (constantly x1))
-        (attribute.hierarchy/update-attr :y1 (constantly y1))
-        (attribute.hierarchy/update-attr :x2 (constantly x2))
-        (attribute.hierarchy/update-attr :y2 (constantly y2)))))
-
-(defmethod element.hierarchy/scale :line
-  [el ratio pivot-point]
-  (let [{:keys [x1 y1 x2 y2]} (:attrs el)
-        [x1 y1 x2 y2] (mapv utils.length/unit->px [x1 y1 x2 y2])
-        dimensions (utils.bounds/->dimensions (utils.element/local-bbox el))
-        [x y] (utils.math/v-sub dimensions (utils.math/v-mul dimensions ratio))
-        pivot-diff (utils.math/v-sub pivot-point dimensions)
-        offset (utils.element/scale-offset ratio pivot-diff)]
-    (-> el
-        (attribute.hierarchy/update-attr (if (< x1 x2) :x1 :x2) + x)
-        (attribute.hierarchy/update-attr (if (< y1 y2) :y1 :y2) + y)
-        (element.hierarchy/translate offset))))
 
 (defmethod element.hierarchy/path :line
   [el]
@@ -123,9 +87,21 @@
                   :handle-id id})))
         (element.hierarchy/handles el)))
 
-#_(defmethod hierarchy/snapping-points :line
-    [el]
-    (let [{{:keys [x1 y1 x2 y2]} :attrs} el
-          [x1 y1 x2 y2] (mapv utils.length/unit->px [x1 y1 x2 y2])]
-      [(with-meta [x1 y1] {:label [::line-start "line start"]})
-       (with-meta [x2 y2] {:label [::line-end "line end"]})]))
+(defmethod element.hierarchy/snapping-points :line
+  [el]
+  (let [{{:keys [x1 y1 x2 y2]} :attrs} el
+        [x1 y1 x2 y2] (mapv utils.length/unit->px [x1 y1 x2 y2])]
+    [(with-meta [x1 y1] {:label [::line-start "line start"]})
+     (with-meta [x2 y2] {:label [::line-end "line end"]})]))
+
+(defmethod element.hierarchy/transform :line
+  [el matrix]
+  (let [{:keys [x1 y1 x2 y2]} (:attrs el)
+        px (partial mapv utils.length/unit->px)
+        [x1 y1] (utils.transform/point matrix (px [x1 y1]))
+        [x2 y2] (utils.transform/point matrix (px [x2 y2]))]
+    (-> el
+        (attribute.hierarchy/update-attr :x1 (constantly x1))
+        (attribute.hierarchy/update-attr :y1 (constantly y1))
+        (attribute.hierarchy/update-attr :x2 (constantly x2))
+        (attribute.hierarchy/update-attr :y2 (constantly y2)))))

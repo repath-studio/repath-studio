@@ -14,7 +14,6 @@
    [renderer.i18n.views :as i18n.views]
    [renderer.input.impl.pointer :as input.impl.pointer]
    [renderer.utils.attribute :as utils.attribute]
-   [renderer.utils.element :as utils.element]
    [renderer.utils.length :as utils.length]
    [renderer.utils.math :as utils.math]
    [renderer.utils.svg :as utils.svg]
@@ -99,14 +98,6 @@
            :id
            :class]})
 
-(defmethod element.hierarchy/scale :blob
-  [el ratio pivot-point]
-  (let [offset (utils.element/scale-offset ratio pivot-point)
-        ratio (apply min ratio)]
-    (-> el
-        (attribute.hierarchy/update-attr :size #(abs (* % ratio)))
-        (element.hierarchy/translate offset))))
-
 (defmethod element.hierarchy/render :blob
   [el]
   (let [pointer-handler (partial input.impl.pointer/handler! el)]
@@ -114,18 +105,13 @@
                    :on-pointer-up pointer-handler
                    :on-pointer-down pointer-handler
                    :on-pointer-move pointer-handler}
-                  (select-keys (:attrs el) [:stroke
+                  (select-keys (:attrs el) [:transform
+                                            :stroke
                                             :fill
                                             :stroke-width
                                             :id
                                             :class
                                             :opacity]))]))
-
-(defmethod element.hierarchy/translate :blob
-  [el [x y]]
-  (-> el
-      (attribute.hierarchy/update-attr :x + x)
-      (attribute.hierarchy/update-attr :y + y)))
 
 (defmethod element.hierarchy/bbox :blob
   [el transform]
@@ -185,3 +171,19 @@
     [:<>
      [utils.svg/line start end]
      [utils.svg/times start]]))
+
+(defmethod element.hierarchy/transform :blob
+  [el matrix]
+  (let [[sx _ _ sy _tx _ty] matrix]
+    (if-not (and (utils.transform/axis-aligned? matrix)
+                 (pos? sx)
+                 (= sx sy))
+      (attribute.hierarchy/update-attr el :transform matrix)
+      (let [{:keys [x y]} (:attrs el)
+            [x y] (utils.transform/point matrix
+                                         (mapv utils.length/unit->px
+                                               [x y]))]
+        (-> el
+            (attribute.hierarchy/update-attr :x (constantly x))
+            (attribute.hierarchy/update-attr :y (constantly y))
+            (attribute.hierarchy/update-attr :size * sx))))))

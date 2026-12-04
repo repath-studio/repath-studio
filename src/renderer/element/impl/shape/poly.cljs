@@ -26,55 +26,6 @@
   [points]
   (into [] partition-to-px (utils.attribute/str->seq points)))
 
-(defn translate
-  [[offset-x offset-y] points [point-x point-y]]
-  (conj points
-        (some-> point-x (utils.length/transform + offset-x))
-        (some-> point-y (utils.length/transform + offset-y))))
-
-(defmethod element.hierarchy/translate ::element.hierarchy/poly
-  [el offset]
-  (update-in el
-             [:attrs :points]
-             #(->> (utils.attribute/str->seq %)
-                   (transduce (partition-all 2)
-                              (completing (partial translate offset))
-                              [])
-                   (string/join " ")
-                   (string/trim))))
-
-(defmethod element.hierarchy/scale ::element.hierarchy/poly
-  [el ratio pivot-point]
-  (let [bounds-min (into [] (take 2 (utils.element/local-bbox el)))
-        offset (utils.element/scale-offset ratio pivot-point)]
-    (update-in el
-               [:attrs :points]
-               #(->> (utils.attribute/str->seq %)
-                     (transduce
-                      partition-to-px
-                      (completing
-                       (fn [points point]
-                         (let [rel-point (utils.math/v-sub bounds-min point)
-                               offset (->> ratio
-                                           (utils.math/v-mul rel-point)
-                                           (utils.math/v-sub rel-point)
-                                           (utils.math/v-add offset))]
-                           (translate offset points point))))
-                      [])
-                     (string/join " ")
-                     (string/trim)))))
-
-(defmethod element.hierarchy/rotate ::element.hierarchy/poly
-  [el angle pivot-point]
-  (update-in el
-             [:attrs :points]
-             #(->> (into [] partition-to-px (utils.attribute/str->seq %))
-                   (mapcat (fn [point]
-                             (->> (utils.transform/rotate-point
-                                   point angle pivot-point)
-                                  (mapv utils.attribute/->fixed))))
-                   (string/join " "))))
-
 (defn handle
   [el index point]
   (let [position (mapv utils.length/unit->px point)]
@@ -244,3 +195,13 @@
                  (with-meta point
                    (assoc (meta point) :handle-id (point-id index))))
                (element.hierarchy/snapping-points el)))
+
+(defmethod element.hierarchy/transform ::element.hierarchy/poly
+  [el matrix]
+  (update-in el
+             [:attrs :points]
+             #(->> (into [] partition-to-px (utils.attribute/str->seq %))
+                   (mapcat (fn [point]
+                             (->> (utils.transform/point matrix point)
+                                  (mapv utils.attribute/->fixed))))
+                   (string/join " "))))

@@ -43,27 +43,6 @@
                                      (.round 3)
                                      (.toString))))
 
-(defmethod element.hierarchy/translate :path
-  [el [x y]]
-  (update-path el #(.translate % x y)))
-
-(defmethod element.hierarchy/scale :path
-  [el ratio pivot-point]
-  (let [[scale-x scale-y] ratio
-        offset (utils.element/scale-offset ratio pivot-point)
-        [x y] (utils.element/local-bbox el)
-        [x y] (-> (utils.math/v-add [x y] offset)
-                  (utils.math/v-sub (utils.math/v-mul ratio [x y])))]
-    (update-path el #(-> %
-                         (.scale scale-x scale-y)
-                         (.translate x y)))))
-
-(defmethod element.hierarchy/rotate :path
-  [el angle [cx cy]]
-  (update-path el #(->> (utils.transform/rotate angle cx cy)
-                        (clj->js)
-                        (.matrix %))))
-
 (defmethod element.hierarchy/bbox :path
   [el transform]
   (some-> el :attrs :d
@@ -414,3 +393,7 @@
                (with-meta point
                  (assoc (meta point) :handle-id id))))
         (end-points el)))
+
+(defmethod element.hierarchy/transform :path
+  [el matrix]
+  (update-path el #(.matrix % (clj->js matrix))))

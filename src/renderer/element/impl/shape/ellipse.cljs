@@ -10,8 +10,6 @@
    [renderer.hierarchy :as hierarchy]
    [renderer.tool.impl.element.core :as-alias element.core]
    [renderer.utils.attribute :as utils.attribute]
-   [renderer.utils.bounds :as utils.bounds]
-   [renderer.utils.element :as utils.element]
    [renderer.utils.length :as utils.length]
    [renderer.utils.math :as utils.math]
    [renderer.utils.svg :as utils.svg]
@@ -31,29 +29,6 @@
            :opacity
            :stroke
            :stroke-dasharray]})
-
-(defmethod element.hierarchy/translate :ellipse
-  [el [x y]]
-  (-> el
-      (attribute.hierarchy/update-attr :cx + x)
-      (attribute.hierarchy/update-attr :cy + y)))
-
-(defmethod element.hierarchy/scale :ellipse
-  [el ratio pivot-point]
-  (let [[x y] ratio
-        {{:keys [stroke-width]} :attrs} el
-        padding (/ (utils.length/unit->px stroke-width) 2)
-        dimensions (utils.bounds/->dimensions
-                    (utils.element/local-bbox el))
-        update-size (fn [ratio size]
-                      (- (* (+ size padding) (abs ratio)) padding))
-        pivot-point (->> (utils.math/v-div dimensions 2)
-                         (utils.math/v-sub pivot-point))
-        offset (utils.element/scale-offset ratio pivot-point)]
-    (-> el
-        (attribute.hierarchy/update-attr :rx (partial update-size x))
-        (attribute.hierarchy/update-attr :ry (partial update-size y))
-        (element.hierarchy/translate offset))))
 
 (defmethod element.hierarchy/bbox :ellipse
   [el transform]
@@ -157,3 +132,26 @@
            [(+ cx rx) cy]
            [cx (- cy ry)]
            [cx (+ cy ry)]])))
+
+(defmethod element.hierarchy/transform :ellipse
+  [el matrix]
+  (if-not (or (utils.transform/axis-aligned? matrix)
+              (utils.transform/antidiagonal? matrix))
+    (attribute.hierarchy/update-attr el :transform matrix)
+    (let [[a b c d _e _f] matrix
+          swapped? (utils.transform/antidiagonal? matrix)
+          {:keys [cx cy rx ry stroke-width]} (:attrs el)
+          [cx cy rx ry] (mapv utils.length/unit->px [cx cy rx ry])
+          [cx cy] (utils.transform/point matrix [cx cy])
+          padding (/ (utils.length/unit->px stroke-width) 2)
+          update-size (fn [ratio size]
+                        (- (* (+ size padding) (abs ratio)) padding))
+          [rx-ratio ry-ratio] (if swapped? [c b] [a d])
+          [rx-src ry-src] (if swapped? [ry rx] [rx ry])]
+      (-> el
+          (attribute.hierarchy/update-attr :cx (constantly cx))
+          (attribute.hierarchy/update-attr :cy (constantly cy))
+          (attribute.hierarchy/update-attr
+           :rx (constantly (update-size rx-ratio rx-src)))
+          (attribute.hierarchy/update-attr
+           :ry (constantly (update-size ry-ratio ry-src)))))))
