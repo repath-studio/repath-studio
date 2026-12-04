@@ -438,3 +438,9 @@
 (defn scale-rotation
   [[a b _c _d _e _f]]
   [(math/to-degrees (Math/atan2 b a)) (Math/hypot a b)])
+
+(m/=> antidiagonal? [:-> TransformationMatrix boolean?])
+(defn antidiagonal?
+  [[a _b _c d _e _f]]
+  (and (< (Math/abs a) EPSILON)
+       (< (Math/abs d) EPSILON)))

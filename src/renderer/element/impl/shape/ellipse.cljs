@@ -135,18 +135,23 @@
 
 (defmethod element.hierarchy/transform :ellipse
   [el matrix]
-  (if-not (utils.transform/axis-aligned? matrix)
+  (if-not (or (utils.transform/axis-aligned? matrix)
+              (utils.transform/antidiagonal? matrix))
     (attribute.hierarchy/update-attr el :transform matrix)
-    (let [[sx _ _ sy] matrix
+    (let [[a b c d _e _f] matrix
+          swapped? (utils.transform/antidiagonal? matrix)
           {:keys [cx cy rx ry stroke-width]} (:attrs el)
           [cx cy rx ry] (mapv utils.length/unit->px [cx cy rx ry])
           [cx cy] (utils.transform/point matrix [cx cy])
           padding (/ (utils.length/unit->px stroke-width) 2)
           update-size (fn [ratio size]
-                        (- (* (+ size padding) (abs ratio)) padding))]
+                        (- (* (+ size padding) (abs ratio)) padding))
+          [rx-ratio ry-ratio] (if swapped? [c b] [a d])
+          [rx-src ry-src] (if swapped? [ry rx] [rx ry])]
       (-> el
           (attribute.hierarchy/update-attr :cx (constantly cx))
           (attribute.hierarchy/update-attr :cy (constantly cy))
-          (attribute.hierarchy/update-attr :rx (constantly (update-size sx rx)))
           (attribute.hierarchy/update-attr
-           :ry (constantly (update-size sy ry)))))))
+           :rx (constantly (update-size rx-ratio rx-src)))
+          (attribute.hierarchy/update-attr
+           :ry (constantly (update-size ry-ratio ry-src)))))))

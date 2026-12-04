@@ -155,12 +155,15 @@
 
 (defmethod element.hierarchy/transform :rect
   [el matrix]
-  (if-not (utils.transform/axis-aligned? matrix)
+  (if-not (or (utils.transform/axis-aligned? matrix)
+              (utils.transform/antidiagonal? matrix))
     (attribute.hierarchy/update-attr el :transform matrix)
-    (let [[sx _ _ sy] matrix
+    (let [[a b c d _e _f] matrix
+          swapped? (utils.transform/antidiagonal? matrix)
           {:keys [x y width height rx ry stroke-width]} (:attrs el)
           [x y w h stroke-width] (mapv utils.length/unit->px
                                        [x y width height stroke-width])
+          [rx-px ry-px] (mapv #(some-> % utils.length/unit->px) [rx ry])
           padding (if stroke-width
                     (/ (utils.length/unit->px stroke-width) 2)
                     0)
@@ -168,7 +171,10 @@
                         (- (* (+ size stroke-width) (abs ratio)) stroke-width))
           [ax ay] (utils.transform/point matrix [(- x padding) (- y padding)])
           [bx by] (utils.transform/point matrix
-                                         [(+ x w padding) (+ y h padding)])]
+                                         [(+ x w padding) (+ y h padding)])
+          [w-ratio h-ratio] (if swapped? [c b] [a d])
+          [w-src h-src] (if swapped? [h w] [w h])
+          [rx-src ry-src] (if swapped? [ry-px rx-px] [rx-px ry-px])]
       (cond-> el
         :always
         (-> (attribute.hierarchy/update-attr
@@ -176,8 +182,10 @@
             (attribute.hierarchy/update-attr
              :y (constantly (+ (min ay by) padding)))
             (attribute.hierarchy/update-attr
-             :width (constantly (update-size sx w)))
+             :width (constantly (update-size w-ratio w-src)))
             (attribute.hierarchy/update-attr
-             :height (constantly (update-size sy h))))
-        rx (attribute.hierarchy/update-attr :rx #(abs (* % sx)))
-        ry (attribute.hierarchy/update-attr :ry #(abs (* % sy)))))))
+             :height (constantly (update-size h-ratio h-src))))
+        rx (attribute.hierarchy/update-attr
+            :rx (constantly (abs (* w-ratio rx-src))))
+        ry (attribute.hierarchy/update-attr
+            :ry (constantly (abs (* h-ratio ry-src))))))))
