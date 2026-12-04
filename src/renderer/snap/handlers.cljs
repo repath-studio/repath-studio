@@ -65,20 +65,21 @@
                          (assoc (meta point) :id id)))))
           (element.hierarchy/self-snapping-points el))))
 
-(m/=> nearest-neighbors [:-> App [:sequential NearestNeighbor]])
+(m/=> nearest-neighbors [:-> App [:sequential Vec2]
+                         [:sequential NearestNeighbor]])
 (defn nearest-neighbors
-  [db]
+  [db self-pts]
   (if-let [base-points (seq (remove axis-participant
                                     (tool.hierarchy/snapping-points db)))]
     (let [{:keys [viewbox-kdtree]} (:snapping db)
-          trees (remove nil?
-                        [viewbox-kdtree (kdtree/build-tree (self-points db))])
+          node-pts (remove axis-participant self-pts)
+          trees (remove nil? [viewbox-kdtree (kdtree/build-tree node-pts)])
           nearest (fn [point]
                     (->> trees
                          (map #(kdtree/nearest-neighbor % point))
                          (remove nil?)
                          (sort-by :dist-squared)
-                         first))]
+                         (first)))]
       (into [] (keep #(some-> (nearest %) (assoc :base-point %))) base-points))
     []))
 
@@ -102,34 +103,30 @@
          :id (-> result meta :id)
          :label (-> result meta :label)}))))
 
-(m/=> self-axis-tree [:-> App [:enum :x :y] [:maybe map?]])
+(m/=> self-axis-tree [:-> App [:enum :x :y] [:sequential Vec2] [:maybe map?]])
 (defn self-axis-tree
-  [db axis]
+  [db axis self-pts]
   (when (contains? (-> db :snap :options) :alignment)
     (let [index (case axis :x 0 :y 1)]
-      (->> (self-points db)
+      (->> self-pts
            (mapv #(with-meta [(nth % index)] (assoc (meta %) :point %)))
            (kdtree/build-tree)))))
 
 (m/=> nearest-axis-match [:->
-                          App [:enum :x :y] [:maybe [:sequential Vec2]]
-                          number? [:maybe AxisMatch]])
+                          [:enum :x :y] [:maybe [:sequential Vec2]]
+                          number? [:sequential map?] [:maybe AxisMatch]])
 (defn nearest-axis-match
-  [db axis base-points threshold]
+  [axis base-points threshold trees]
   (let [participants (filter (fn [point]
                                (let [axis-only (axis-participant point)]
                                  (or (nil? axis-only) (= axis-only axis))))
                              base-points)]
     (when (seq participants)
-      (let [trees (remove nil?
-                          [((case axis :x :x-tree :y :y-tree) (:snapping db))
-                           (self-axis-tree db axis)])
-            matches (fn [tree]
-                      (keep #(axis-match axis % tree threshold) participants))]
-        (->> trees
-             (mapcat matches)
-             (sort-by :dist)
-             (first))))))
+      (->> trees
+           (mapcat (fn [tree]
+                     (keep #(axis-match axis % tree threshold) participants)))
+           (sort-by :dist)
+           (first)))))
 
 (m/=> update-nearest-neighbors [:-> App App])
 (defn update-nearest-neighbors
@@ -138,7 +135,8 @@
     db
     (let [zoom (get-in db [:documents (:active-document db) :zoom])
           threshold (Math/pow (/ config/snap-threshold zoom) 2)
-          nneighbors (nearest-neighbors db)
+          self-pts (self-points db)
+          nneighbors (nearest-neighbors db self-pts)
           nneighbors (filter #(< (:dist-squared %) threshold) nneighbors)]
       (if-let [nearest (first (sort-by :dist-squared nneighbors))]
         (update-snapping db
@@ -146,17 +144,21 @@
                               (assoc :nearest-neighbors nneighbors
                                      :nearest-neighbor nearest)
                               (dissoc :nearest-x :nearest-y)))
-        (let [base-points (tool.hierarchy/snapping-points db)]
+        (let [base-points (tool.hierarchy/snapping-points db)
+              trees (fn [axis]
+                      (let [{:keys [x-tree y-tree]} (:snapping db)
+                            external (case axis :x x-tree :y y-tree)]
+                        (remove nil?
+                                [external (self-axis-tree db axis self-pts)])))
+              match (fn [axis]
+                      (nearest-axis-match axis base-points
+                                          threshold (trees axis)))]
           (update-snapping db
                            #(-> %
                                 (dissoc :nearest-neighbor)
                                 (assoc :nearest-neighbors nneighbors
-                                       :nearest-x
-                                       (nearest-axis-match db :x base-points
-                                                           threshold)
-                                       :nearest-y
-                                       (nearest-axis-match db :y base-points
-                                                           threshold)))))))))
+                                       :nearest-x (match :x)
+                                       :nearest-y (match :y)))))))))
 
 (m/=> add-to-cache [:-> App SnapOptions map? Element map?])
 (defn add-to-cache
