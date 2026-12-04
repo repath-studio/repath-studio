@@ -871,9 +871,10 @@
          center (utils.bounds/center bounds)]
      (translate db (utils.math/v-sub position center)))))
 
-(m/=> local-matrix [:-> App Element TransformationMatrix TransformationMatrix])
+(m/=> local-matrix [:-> App ElementId TransformationMatrix
+                    TransformationMatrix])
 (defn local-matrix
-  [db {:keys [id]} matrix]
+  [db id matrix]
   (let [p (transform db id)]
     (utils.transform/compose (utils.transform/inverse p)
                              (utils.transform/compose matrix p))))
@@ -883,12 +884,10 @@
   [db {:keys [id]
        :as el} matrix]
   (if (utils.element/transformed? el)
-    (let [p (transform db (or (:parent el) id))
-          m (utils.transform/compose
-             (utils.transform/inverse p)
-             (utils.transform/compose matrix p))]
-      (attribute.hierarchy/update-attr el :transform m))
-    (element.hierarchy/transform el (local-matrix db el matrix))))
+    (attribute.hierarchy/update-attr
+     el :transform
+     (local-matrix db (or (:parent el) id) matrix))
+    (element.hierarchy/transform el (local-matrix db id matrix))))
 
 (m/=> scale-by-transform [:-> App ElementId Vec2 Vec2 App])
 (defn scale-by-transform
@@ -910,21 +909,22 @@
 (m/=> scale-leaf-raw [:-> App ElementId Vec2 Vec2 App])
 (defn scale-leaf-raw
   [db id ratio pivot-point]
+  ;; Tspans can't be scaled: they don't support transform, and resizing
+  ;; their font-size would only cover their own run, not position or
+  ;; nested content.
   (let [el (entity db id)]
-    ;; Tspans can't be scaled: they don't support transform, and resizing
-    ;; their font-size would only cover their own run, not position or
-    ;; nested content.
-    (if (= (:tag el) :tspan)
-      db
-      (if (local-bbox db id)
-        (if (transform-scale? db el id ratio)
-          (scale-by-transform db id ratio pivot-point)
-          (update-el-raw db id
-                         (fn [e]
-                           (->> (utils.transform/scale-about ratio pivot-point)
-                                (local-matrix db e)
-                                (element.hierarchy/transform e)))))
-        db))))
+    (cond
+      (= (:tag el) :tspan) db
+      (not (local-bbox db id)) db
+
+      (transform-scale? db el id ratio)
+      (scale-by-transform db id ratio pivot-point)
+
+      :else
+      (update-el-raw db id
+                     #(apply-transform
+                       db % (utils.transform/scale-about ratio
+                                                         pivot-point))))))
 
 (m/=> scale-leaf [:-> App ElementId Vec2 Vec2 App])
 (defn scale-leaf
@@ -949,7 +949,7 @@
 (m/=> scale-reduce [:-> App Vec2 Vec2 boolean? App])
 (defn scale-reduce
   [db ratio pivot-point recursive]
-  (let [ids-to-scale (cond->> (selected-ids db)
+  (let [ids-to-scale (cond->> (selected-non-virtual-ids db)
                        recursive (set/union (descendant-ids db)))
         ;; A transformed element also scales the subtree, so its descendants
         ;; don't have to be scaled.
