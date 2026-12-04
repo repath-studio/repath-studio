@@ -161,7 +161,6 @@
           (assoc action :icon (if repl-history? "chevron-down" "chevron-up"))
           {:class "form-control-button bg-transparent!"}]])]]))
 
-
 (defn- url
   [s]
   [:button.text-info.cursor-pointer.underline
