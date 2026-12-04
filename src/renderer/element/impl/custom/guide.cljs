@@ -126,7 +126,7 @@
 (defmethod element.hierarchy/transform :guide
   [el matrix]
   (if-not (utils.transform/translation? matrix)
-    (attribute.hierarchy/update-attr el :transform matrix)
+    el
     (let [[_ _ _ _ x y] matrix]
       (if (= (-> el :attrs :orientation) "vertical")
         (attribute.hierarchy/update-attr el :x + x)
