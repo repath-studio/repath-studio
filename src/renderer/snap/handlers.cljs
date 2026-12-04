@@ -42,10 +42,9 @@
 (m/=> self-points [:-> App [:sequential Vec2]])
 (defn self-points
   [db]
-  (let [nodes? (contains? (-> db :snap :options) :nodes)]
-    (->> (tool.hierarchy/self-snapping-points db)
-         (filter #(or nodes? (axis-participant %)))
-         (into []))))
+  (if (contains? (-> db :snap :options) :nodes)
+    (into [] (tool.hierarchy/self-snapping-points db))
+    []))
 
 (m/=> element-self-points [:-> App Element [:maybe [:set any?]]
                            [:sequential Vec2]])
@@ -72,8 +71,8 @@
   (if-let [base-points (seq (remove axis-participant
                                     (tool.hierarchy/snapping-points db)))]
     (let [{:keys [viewbox-kdtree]} (:snapping db)
-          node-pts (remove axis-participant self-pts)
-          trees (remove nil? [viewbox-kdtree (kdtree/build-tree node-pts)])
+          self-tree (when (seq self-pts) (kdtree/build-tree self-pts))
+          trees (remove nil? [viewbox-kdtree self-tree])
           nearest (fn [point]
                     (->> trees
                          (map #(kdtree/nearest-neighbor % point))
