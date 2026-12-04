@@ -230,3 +230,80 @@
           :when snapping-points]
     (testing label
       (is (= (element.hierarchy/snapping-points el) snapping-points)))))
+
+(def rotation-cases
+  [{:label "rect rotated a quarter turn"
+    :el {:type :element
+         :tag :rect
+         :attrs {:x "0"
+                 :y "0"
+                 :width "100"
+                 :height "50"}}
+    :rotate [{:matrix (utils.transform/rotate 90 50 25)
+              :result {:x "25"
+                       :y "-25"
+                       :width "50"
+                       :height "100"}}]}
+
+   {:label "ellipse rotated a quarter turn"
+    :el {:type :element
+         :tag :ellipse
+         :attrs {:cx "0"
+                 :cy "0"
+                 :rx "100"
+                 :ry "50"}}
+    :rotate [{:matrix (utils.transform/rotate 90 0 0)
+              :result {:cx "0"
+                       :cy "0"
+                       :rx "50"
+                       :ry "100"}}
+             {:matrix (utils.transform/rotate 180 0 0)
+              :result {:cx "0"
+                       :cy "0"
+                       :rx "100"
+                       :ry "50"}}]}
+
+   {:label "circle rotated around an off-center pivot"
+    :el {:type :element
+         :tag :circle
+         :attrs {:cx "0"
+                 :cy "0"
+                 :r "50"}}
+    :rotate [{:matrix (utils.transform/rotate 90 10 10)
+              :result {:cx "20"
+                       :cy "0"
+                       :r "50"}}]}])
+
+(defn matrix-near?
+  [a b]
+  (every? (fn [[x y]] (< (Math/abs (- x y)) 1e-3))
+          (map vector a b)))
+
+(deftest rotating
+  (doseq [{:keys [label el rotate]} rotation-cases
+          {:keys [matrix result]} rotate]
+    (testing label
+      (is (= (:attrs (element.hierarchy/transform el matrix))
+             result)))))
+
+(deftest transform-fallback
+  (testing "a non-bakeable transform modifies the `:transform` attribute only."
+    (let [el {:type :element
+              :tag :rect
+              :attrs {:x "0"
+                      :y "0"
+                      :width "100"
+                      :height "50"}}
+          matrix (utils.transform/rotate 45 50 25)
+          attrs (:attrs (element.hierarchy/transform el matrix))]
+      (is (= (select-keys attrs [:x :y :width :height])
+             {:x "0"
+              :y "0"
+              :width "100"
+              :height "50"}))
+      (is (string? (:transform attrs)))
+      (is (matrix-near?
+           (-> (:transform attrs)
+               utils.transform/parse
+               utils.transform/ops->matrix)
+           matrix)))))

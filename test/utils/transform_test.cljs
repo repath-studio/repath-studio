@@ -90,3 +90,111 @@
                              s2 (utils.transform/scale [(/ 1 sx) (/ 1 sy)])]
                          (vec-near? (utils.transform/compose s1 s2)
                                     identity-transform)))))))
+
+(defn near?
+  ([a b]
+   (near? a b 1e-9))
+  ([a b tol]
+   (< (Math/abs (- a b)) tol)))
+
+(def matrix-cases
+  [{:label "identity"
+    :matrix identity-transform
+    :translation? true
+    :antidiagonal? false
+    :uniform? true
+    :det 1
+    :scale-rotation [0 1]}
+
+   {:label "pure translation"
+    :matrix (utils.transform/translate 5 -3)
+    :translation? true
+    :antidiagonal? false
+    :uniform? true
+    :det 1
+    :scale-rotation [0 1]}
+
+   {:label "uniform scale"
+    :matrix (utils.transform/scale [3 3])
+    :translation? false
+    :antidiagonal? false
+    :uniform? true
+    :det 9
+    :scale-rotation [0 3]}
+
+   {:label "non-uniform scale"
+    :matrix (utils.transform/scale [3 5])
+    :translation? false
+    :antidiagonal? false
+    :uniform? false
+    :det 15
+    :scale-rotation [0 3]}
+
+   {:label "reflection (negative determinant)"
+    :matrix [-1 0 0 1 0 0]
+    :translation? false
+    :antidiagonal? false
+    :uniform? true
+    :det -1
+    :scale-rotation [180 1]}
+
+   {:label "skew (det 1 but not uniform)"
+    :matrix (utils.transform/skew-x 30)
+    :translation? false
+    :antidiagonal? false
+    :uniform? false
+    :det 1
+    :scale-rotation [0 1]}
+
+   {:label "quarter turn (antidiagonal)"
+    :matrix (utils.transform/rotate 90)
+    :translation? false
+    :antidiagonal? true
+    :uniform? true
+    :det 1
+    :scale-rotation [90 1]}
+
+   {:label "antidiagonal reflection"
+    :matrix [0 1 1 0 0 0]
+    :translation? false
+    :antidiagonal? true
+    :uniform? true
+    :det -1
+    :scale-rotation [90 1]}
+
+   {:label "singular (zero determinant)"
+    :matrix [1 2 3 6 0 0]
+    :translation? false
+    :antidiagonal? false
+    :uniform? false
+    :det 0
+    :scale-rotation [63.43494882292201 2.23606797749979]}
+
+   {:label "uniform, column gap just under EPSILON"
+    :matrix [2 0 0 2.0000001 0 0]
+    :translation? false
+    :antidiagonal? false
+    :uniform? true
+    :det 4.0000002
+    :scale-rotation [0 2]}
+
+   {:label "uniform, column gap just over EPSILON"
+    :matrix [2 0 0 2.00001 0 0]
+    :translation? false
+    :antidiagonal? false
+    :uniform? false
+    :det 4.00002
+    :scale-rotation [0 2]}])
+
+(deftest predicates-and-decomposition
+  (doseq [{:keys [label matrix translation? antidiagonal? uniform?
+                  det scale-rotation]}
+          matrix-cases
+          :let [[deg mag] (utils.transform/scale-rotation matrix)]]
+    (testing label
+      (is (= translation? (utils.transform/translation? matrix)))
+      (is (= antidiagonal? (utils.transform/antidiagonal? matrix)))
+      (is (= uniform? (utils.transform/uniform? matrix)))
+      (is (near? det (utils.transform/determinant matrix) 1e-6))
+      (is (near? (first scale-rotation) deg 1e-6))
+      (is (near? (second scale-rotation) mag)))))
