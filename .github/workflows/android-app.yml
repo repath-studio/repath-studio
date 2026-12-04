@@ -44,7 +44,7 @@ jobs:
       - name: Install clojure tools
         uses: DeLaGuardo/setup-clojure@13.7.0
         with:
-          cli: 1.12.7.1681
+          cli: 1.12.8.1686
 
       - name: Cache npm dependencies
         uses: actions/cache@v6
