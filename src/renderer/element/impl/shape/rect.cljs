@@ -8,7 +8,6 @@
    [renderer.hierarchy :as hierarchy]
    [renderer.input.handlers :as input.handlers]
    [renderer.utils.attribute :as utils.attribute]
-   [renderer.utils.element :as utils.element]
    [renderer.utils.length :as utils.length]
    [renderer.utils.math :as utils.math]
    [renderer.utils.transform :as utils.transform]))
@@ -29,30 +28,6 @@
            :stroke
            :stroke-dasharray
            :stroke-linejoin]})
-
-(defmethod element.hierarchy/scale :rect
-  [el ratio pivot-point]
-  (let [[x-ratio y-ratio] ratio
-        {{:keys [width height rx ry stroke-width]} :attrs} el
-        [w h stroke-width] (->> [width height stroke-width]
-                                (mapv utils.length/unit->px))
-        [offset-x offset-y] (utils.element/scale-offset ratio pivot-point)
-        update-size (fn [ratio size]
-                      (- (* (+ size stroke-width) (abs ratio)) stroke-width))
-        offset [(+ offset-x (min 0 (* (+ w stroke-width) x-ratio)))
-                (+ offset-y (min 0 (* (+ h stroke-width) y-ratio)))]]
-    (cond-> el
-      :always
-      (-> (attribute.hierarchy/update-attr :width (partial update-size x-ratio))
-          (attribute.hierarchy/update-attr :height (partial update-size
-                                                            y-ratio))
-          (element.hierarchy/translate offset))
-
-      rx
-      (attribute.hierarchy/update-attr :rx #(abs (* % x-ratio)))
-
-      ry
-      (attribute.hierarchy/update-attr :ry #(abs (* % y-ratio))))))
 
 (defn clamp-radius-to-size
   [el]
@@ -80,7 +55,8 @@
       (-> el
           (attribute.hierarchy/update-attr :width (comp (partial max 0) -) x)
           (attribute.hierarchy/update-attr :height (comp (partial max 0) -) y)
-          (element.hierarchy/translate [x y])
+          (attribute.hierarchy/update-attr :x + x)
+          (attribute.hierarchy/update-attr :y + y)
           (clamp-radius-to-size))
 
       :size
@@ -176,3 +152,32 @@
         padding (if stroke (/ stroke-width 2) 0)]
     (->> [(- x padding) (- y padding) (+ x width padding) (+ y height padding)]
          (utils.transform/aabb transform))))
+
+(defmethod element.hierarchy/transform :rect
+  [el matrix]
+  (if-not (utils.transform/axis-aligned? matrix)
+    (attribute.hierarchy/update-attr el :transform matrix)
+    (let [[sx _ _ sy] matrix
+          {:keys [x y width height rx ry stroke-width]} (:attrs el)
+          [x y w h stroke-width] (mapv utils.length/unit->px
+                                       [x y width height stroke-width])
+          padding (if stroke-width
+                    (/ (utils.length/unit->px stroke-width) 2)
+                    0)
+          update-size (fn [ratio size]
+                        (- (* (+ size stroke-width) (abs ratio)) stroke-width))
+          [ax ay] (utils.transform/point matrix [(- x padding) (- y padding)])
+          [bx by] (utils.transform/point matrix
+                                         [(+ x w padding) (+ y h padding)])]
+      (cond-> el
+        :always
+        (-> (attribute.hierarchy/update-attr
+             :x (constantly (+ (min ax bx) padding)))
+            (attribute.hierarchy/update-attr
+             :y (constantly (+ (min ay by) padding)))
+            (attribute.hierarchy/update-attr
+             :width (constantly (update-size sx w)))
+            (attribute.hierarchy/update-attr
+             :height (constantly (update-size sy h))))
+        rx (attribute.hierarchy/update-attr :rx #(abs (* % sx)))
+        ry (attribute.hierarchy/update-attr :ry #(abs (* % sy)))))))

@@ -22,7 +22,6 @@
    [renderer.utils.dom :as utils.dom]
    [renderer.utils.length :as utils.length]
    [renderer.utils.map :as utils.map]
-   [renderer.utils.math :as utils.math]
    [renderer.utils.transform :as utils.transform]))
 
 (m/=> root? [:-> Element boolean?])
@@ -342,13 +341,6 @@
   [s]
   (try (into {} (map (fn [[k v]] [(keyword k) v])) (js->clj (parse s)))
        (catch :default _err {})))
-
-(m/=> scale-offset [:-> Vec2 Vec2 Vec2])
-(defn scale-offset
-  [ratio pivot-point]
-  (->> ratio
-       (utils.math/v-mul pivot-point)
-       (utils.math/v-sub pivot-point)))
 
 (m/=> ->dom-element [:-> Element JS_Element])
 (defn ->dom-element

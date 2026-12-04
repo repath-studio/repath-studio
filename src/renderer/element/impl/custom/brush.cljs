@@ -11,7 +11,6 @@
    [renderer.input.handlers :as input.handlers]
    [renderer.input.impl.pointer :as input.impl.pointer]
    [renderer.utils.attribute :as utils.attribute]
-   [renderer.utils.element :as utils.element]
    [renderer.utils.length :as utils.length]
    [renderer.utils.math :as utils.math]
    [renderer.utils.path :as utils.path]
@@ -148,57 +147,6 @@
         ys (map second pts)]
     [(apply min xs) (apply min ys) (apply max xs) (apply max ys)]))
 
-(defn translate
-  [[offset-x offset-y] points point]
-  (let [[point-x point-y pressure] point]
-    (cond-> points
-      point
-      (conj (utils.length/transform point-x + offset-x)
-            (utils.length/transform point-y + offset-y)
-            pressure))))
-
-(defmethod element.hierarchy/translate :brush
-  [el offset]
-  (update-in el
-             [:attrs :points]
-             #(->> (utils.attribute/str->seq %)
-                   (transduce (partition-all 3) (partial translate offset) [])
-                   (string/join " "))))
-
-(defn- scale-el
-  [ratio bbox-min offset el]
-  (->> (utils.attribute/str->seq el)
-       (into [] partition-to-px)
-       (reduce (fn [points point]
-                 (let [rel-point (->> (into [] (take 2 point))
-                                      (utils.math/v-sub bbox-min))
-                       rel-offset (utils.element/scale-offset ratio rel-point)
-                       offset (utils.math/v-add offset rel-offset)]
-                   (translate offset points point))) [])
-       (string/join " ")))
-
-(defmethod element.hierarchy/scale :brush
-  [el ratio pivot-point]
-  (let [bbox-min (take 2 (utils.element/local-bbox el))
-        offset (utils.element/scale-offset ratio pivot-point)]
-    (update-in el [:attrs :points] (partial scale-el ratio bbox-min offset))))
-
-(defmethod element.hierarchy/rotate :brush
-  [el angle pivot-point]
-  (update-in el
-             [:attrs :points]
-             #(->> (points->vec %)
-                   (reduce (fn [points [x y pressure]]
-                             (let [[x y] (mapv utils.length/unit->px [x y])
-                                   [nx ny] (utils.transform/rotate-point
-                                            [x y] angle pivot-point)]
-                               (conj points
-                                     (utils.attribute/->fixed nx)
-                                     (utils.attribute/->fixed ny)
-                                     pressure)))
-                           [])
-                   (string/join " "))))
-
 (defmethod element.hierarchy/path :brush
   [el]
   (let [options (select-keys (:attrs el) option-keys)]
@@ -235,3 +183,18 @@
                                         (flatten)
                                         (->> (string/join " ")
                                              (string/trim))))))
+
+(defmethod element.hierarchy/transform :brush
+  [el matrix]
+  (update-in el
+             [:attrs :points]
+             #(->> (points->vec %)
+                   (reduce (fn [points [x y pressure]]
+                             (let [[x y] (mapv utils.length/unit->px [x y])
+                                   [x y] (utils.transform/point matrix [x y])]
+                               (conj points
+                                     (utils.attribute/->fixed x)
+                                     (utils.attribute/->fixed y)
+                                     pressure)))
+                           [])
+                   (string/join " "))))

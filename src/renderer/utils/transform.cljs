@@ -98,11 +98,6 @@
       (+ cx (- (* cos cx)) (* sin cy))
       (+ cy (- (* sin cx)) (- (* cos cy)))])))
 
-(m/=> rotate-point [:-> Vec2 number? Vec2 Vec2])
-(defn rotate-point
-  [pt angle [cx cy]]
-  (point (rotate angle cx cy) pt))
-
 (m/=> skew-x [:-> number? TransformationMatrix])
 (defn skew-x
   [deg]
@@ -422,3 +417,24 @@
 (defn scale-factor
   [[a b c d _e _f]]
   (Math/sqrt (* (Math/hypot a b) (Math/hypot c d))))
+
+(m/=> translation? [:-> TransformationMatrix boolean?])
+(defn translation?
+  [[a b c d _e _f]]
+  (every? #(< (Math/abs %) EPSILON) [(dec a) b c (dec d)]))
+
+(m/=> determinant [:-> TransformationMatrix number?])
+(defn determinant
+  [[a b c d _e _f]]
+  (- (* a d) (* b c)))
+
+(m/=> uniform? [:-> TransformationMatrix boolean?])
+(defn uniform?
+  [[a b c d _e _f]]
+  (every? #(< (Math/abs %) EPSILON) [(+ (* a c) (* b d))
+                                     (- (Math/hypot a b) (Math/hypot c d))]))
+
+(m/=> scale-rotation [:-> TransformationMatrix Vec2])
+(defn scale-rotation
+  [[a b _c _d _e _f]]
+  [(math/to-degrees (Math/atan2 b a)) (Math/hypot a b)])

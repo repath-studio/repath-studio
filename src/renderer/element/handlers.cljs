@@ -520,19 +520,6 @@
      (apply update-el db id attribute.hierarchy/update-attr k f arg more)
      db)))
 
-(m/=> update-transform [:-> App ElementId Vec2 ifn? App])
-(defn update-transform
-  [db id pivot f]
-  (cond-> db
-    (utils.element/transformable? (entity db id))
-    (update-el id
-               (fn [e]
-                 (attribute.hierarchy/update-attr
-                  e :transform
-                  (f (utils.element/untransform-point
-                      (transform db (or (:parent e) (:id e)))
-                      pivot)))))))
-
 (m/=> deselect [:function
                 [:-> App App]
                 [:-> App ElementId App]])
@@ -848,17 +835,13 @@
       (reduce (rpartial translate-raw offset) db (:children el))
       (update-el-raw db id
                      (fn [e]
-                       (if (and (utils.element/transformed? e)
-                                (not (utils.element/virtual? e)))
-                         (attribute.hierarchy/update-attr
-                          e :transform
-                          (utils.transform/translate
-                           (container-scale-offset
-                            db (or (:parent e) (:id e)) offset)))
-                         (element.hierarchy/translate
-                          e
-                          (container-scale-offset
-                           db (or (:parent e) (:id e)) offset))))))))
+                       (let [m (utils.transform/translate
+                                (container-scale-offset
+                                 db (or (:parent e) (:id e)) offset))]
+                         (if (and (utils.element/transformed? e)
+                                  (not (utils.element/virtual? e)))
+                           (attribute.hierarchy/update-attr e :transform m)
+                           (element.hierarchy/transform e m))))))))
 
 (m/=> translate [:function
                  [:-> App Vec2 App]
@@ -887,6 +870,13 @@
                       (utils.transform/aabb (utils.element/transform-attr el))))
          center (utils.bounds/center bounds)]
      (translate db (utils.math/v-sub position center)))))
+
+(m/=> local-matrix [:-> App Element TransformationMatrix TransformationMatrix])
+(defn local-matrix
+  [db {:keys [id]} matrix]
+  (let [p (transform db id)]
+    (utils.transform/compose (utils.transform/inverse p)
+                             (utils.transform/compose matrix p))))
 
 (m/=> scale-by-transform [:-> App ElementId Vec2 Vec2 App])
 (defn scale-by-transform
@@ -920,12 +910,15 @@
     ;; nested content.
     (if (= (:tag el) :tspan)
       db
-      (if-let [el-bbox (local-bbox db id)]
+      (if (local-bbox db id)
         (if (transform-scale? db el id ratio)
           (scale-by-transform db id ratio pivot-point)
-          (update-el-raw db id element.hierarchy/scale ratio
-                         (utils.math/v-sub (local-point db id pivot-point)
-                                           (vec (take 2 el-bbox)))))
+          (update-el-raw db id (fn [e]
+                                 (element.hierarchy/transform
+                                  e
+                                  (local-matrix db e
+                                                (utils.transform/scale-about
+                                                 ratio pivot-point))))))
         db))))
 
 (m/=> scale-leaf [:-> App ElementId Vec2 Vec2 App])
@@ -1014,12 +1007,11 @@
   ([db id angle pivot]
    (cond-> db
      (and pivot (utils.element/transformable? (entity db id)))
-     (update-el id (fn [e]
-                     (element.hierarchy/rotate e angle
-                                               (utils.element/untransform-point
-                                                (transform db (or (:parent e)
-                                                                  (:id e)))
-                                                pivot)))))))
+     (update-el id
+                (fn [e]
+                  (let [[cx cy] pivot
+                        m (utils.transform/rotate angle cx cy)]
+                    (element.hierarchy/transform e (local-matrix db e m))))))))
 
 (m/=> flip [:function
             [:-> App Orientation App]
@@ -1035,11 +1027,16 @@
          (assoc :anchor-point new-anchor
                 :anchor-offset new-anchor))))
   ([db id axis pivot]
-   (let [ratio (if (= :horizontal axis) [-1 1] [1 -1])]
-     (cond-> db
-       pivot
-       (update-transform id pivot
-                         (fn [p] (utils.transform/scale-about ratio p)))))))
+   (cond-> db
+     (and pivot (utils.element/transformable? (entity db id)))
+     (update-el id (fn [e]
+                     (element.hierarchy/transform
+                      e
+                      (local-matrix db e (utils.transform/scale-about
+                                          (if (= :horizontal axis)
+                                            [-1 1]
+                                            [1 -1])
+                                          pivot))))))))
 
 (m/=> align [:function
              [:-> App Direction App]

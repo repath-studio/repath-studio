@@ -9,8 +9,7 @@
    See the :default definitions for the additional arguments."
   (:require
    [renderer.attribute.hierarchy :as attribute.hierarchy]
-   [renderer.hierarchy :as hierarchy]
-   [renderer.utils.transform :as utils.transform]))
+   [renderer.hierarchy :as hierarchy]))
 
 (defn dispatch
   [el & _more]
@@ -27,9 +26,7 @@
 (defmulti self-snapping-points dispatch :hierarchy hierarchy/hierarchy)
 (defmulti bbox dispatch :hierarchy hierarchy/hierarchy)
 (defmulti delete-segments dispatch :hierarchy hierarchy/hierarchy)
-(defmulti translate dispatch :hierarchy hierarchy/hierarchy)
-(defmulti scale dispatch :hierarchy hierarchy/hierarchy)
-(defmulti rotate dispatch :hierarchy hierarchy/hierarchy)
+(defmulti transform dispatch :hierarchy hierarchy/hierarchy)
 (defmulti handle-drag dispatch :hierarchy hierarchy/hierarchy)
 (defmulti handle-click dispatch :hierarchy hierarchy/hierarchy)
 (defmulti closest-point dispatch :hierarchy hierarchy/hierarchy)
@@ -47,15 +44,12 @@
 (defmethod centroid :default [_el])
 (defmethod snapping-points :default [_el] [])
 (defmethod self-snapping-points :default [_el] [])
-(defmethod translate :default [el _offset] el)
-(defmethod scale :default [el _ratio _pivot-point] el)
 (defmethod handle-drag :default [el _offset _handle _lock?] el)
 (defmethod handle-click :default [el _handle] el)
 (defmethod closest-point :default [_el _position])
 (defmethod insert-point :default [el _position] [el nil])
 (defmethod permitted-content :default [_el])
 (defmethod properties :default [_tag])
-(defmethod rotate :default
-  [el angle [cx cy]]
-  (attribute.hierarchy/update-attr el :transform
-                                   (utils.transform/rotate angle cx cy)))
+(defmethod transform :default
+  [el matrix]
+  (attribute.hierarchy/update-attr el :transform matrix))

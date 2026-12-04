@@ -10,8 +10,6 @@
    [renderer.hierarchy :as hierarchy]
    [renderer.tool.impl.element.core :as-alias element.core]
    [renderer.utils.attribute :as utils.attribute]
-   [renderer.utils.bounds :as utils.bounds]
-   [renderer.utils.element :as utils.element]
    [renderer.utils.length :as utils.length]
    [renderer.utils.math :as utils.math]
    [renderer.utils.svg :as utils.svg]
@@ -31,33 +29,6 @@
            :opacity
            :stroke
            :stroke-dasharray]})
-
-(defmethod element.hierarchy/translate :circle
-  [el [x y]]
-  (-> el
-      (attribute.hierarchy/update-attr :cx + x)
-      (attribute.hierarchy/update-attr :cy + y)))
-
-(defmethod element.hierarchy/rotate :circle
-  [el angle pivot-point]
-  (let [{{:keys [cx cy]} :attrs} el
-        [cx cy] (mapv utils.length/unit->px [cx cy])
-        [ncx ncy] (utils.transform/rotate-point [cx cy] angle pivot-point)]
-    (element.hierarchy/translate el [(- ncx cx) (- ncy cy)])))
-
-(defmethod element.hierarchy/scale :circle
-  [el ratio pivot-point]
-  (let [{{:keys [stroke-width]} :attrs} el
-        padding (/ (utils.length/unit->px stroke-width) 2)
-        dimensions (utils.bounds/->dimensions (utils.element/local-bbox el))
-        pivot-point (->> (utils.math/v-div dimensions 2)
-                         (utils.math/v-sub pivot-point))
-        offset (utils.element/scale-offset ratio pivot-point)
-        ratio (apply min ratio)]
-    (-> el
-        (attribute.hierarchy/update-attr :r #(- (* (+ % padding) (abs ratio))
-                                                padding))
-        (element.hierarchy/translate offset))))
 
 (defmethod element.hierarchy/bbox :circle
   [el transform]
@@ -135,3 +106,19 @@
            [(+ cx r) cy]
            [cx (- cy r)]
            [cx (+ cy r)]])))
+
+(defmethod element.hierarchy/transform :circle
+  [el matrix]
+  (if-not (utils.transform/uniform? matrix)
+    (attribute.hierarchy/update-attr el :transform matrix)
+    (let [{:keys [cx cy r stroke-width]} (:attrs el)
+          [cx cy r] (mapv utils.length/unit->px [cx cy r])
+          [cx cy] (utils.transform/point matrix [cx cy])
+          padding (/ (utils.length/unit->px stroke-width) 2)
+          [_ scale] (utils.transform/scale-rotation matrix)]
+      (-> el
+          (attribute.hierarchy/update-attr :cx (constantly cx))
+          (attribute.hierarchy/update-attr :cy (constantly cy))
+          (attribute.hierarchy/update-attr
+           :r
+           (constantly (- (* (+ r padding) scale) padding)))))))

@@ -1,6 +1,6 @@
 (ns utils.element-test
   (:require
-   [cljs.test :refer-macros [deftest testing are is]]
+   [cljs.test :refer-macros [deftest testing is]]
    [renderer.utils.element :as utils.element]))
 
 (deftest test-root?
@@ -25,9 +25,3 @@
             :selected-handles #{}
             :attrs {:x "10"
                     :y "20"}}))))
-
-(deftest test-scale-offset
-  (testing "scale offset"
-    (are [x y] (= x y)
-      [-10 -40] (utils.element/scale-offset [2 3] [10 20])
-      [0 0] (utils.element/scale-offset [1 1] [1 1]))))

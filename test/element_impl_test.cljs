@@ -3,7 +3,8 @@
    [cljs.test :refer-macros [deftest is testing]]
    [clojure.string :as string]
    [renderer.element.hierarchy :as element.hierarchy]
-   [renderer.utils.element :as utils.element]))
+   [renderer.utils.element :as utils.element]
+   [renderer.utils.transform :as utils.transform]))
 
 (def test-cases
   [{:label "circle"
@@ -193,15 +194,21 @@
 (deftest translating
   (doseq [{:keys [label el translate]} test-cases]
     (testing label
-      (is (= (:attrs (element.hierarchy/translate el (:offset translate)))
+      (is (= (:attrs (element.hierarchy/transform
+                      el
+                      (utils.transform/translate (:offset translate))))
              (:result translate))))))
 
 (deftest scaling
-  (doseq [{:keys [label el scale]} test-cases
+  (doseq [{:keys [label el bbox scale]} test-cases
           :when scale
-          {:keys [pivot result]} scale]
+          {:keys [pivot result]} scale
+          :let [[min-x min-y] bbox
+                pivot [(+ min-x (first pivot)) (+ min-y (second pivot))]]]
     (testing (str label " at " pivot)
-      (is (= (:attrs (element.hierarchy/scale el [2 2] pivot))
+      (is (= (:attrs (element.hierarchy/transform
+                      el
+                      (utils.transform/scale-about [2 2] pivot)))
              result)))))
 
 (deftest bounding-box
