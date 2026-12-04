@@ -3,9 +3,11 @@
   (:require
    [clojure.string :as string]
    [renderer.element.handlers :as element.handlers]
+   [renderer.element.impl.shape.poly :as element.impl.shape.poly]
    [renderer.hierarchy :as hierarchy]
    [renderer.i18n.views :as i18n.views]
    [renderer.input.handlers :as input.handlers]
+   [renderer.snap.handlers :as snap.handlers]
    [renderer.tool.handlers :as tool.handlers]
    [renderer.tool.hierarchy :as tool.hierarchy]
    [renderer.tool.views :as tool.views]
@@ -89,3 +91,12 @@
 (defmethod tool.hierarchy/on-drag [::tool.hierarchy/poly :create]
   [db e]
   (tool.hierarchy/on-pointer-move db e))
+
+(defmethod tool.hierarchy/self-snapping-points [::tool.hierarchy/poly :create]
+  [db]
+  (when-let [{:keys [attrs]
+              :as el} (first (element.handlers/selected db))]
+    (let [points (utils.attribute/points->vec (:points attrs))
+          moving-id (element.impl.shape.poly/point-id
+                     (dec (count points)))]
+      (snap.handlers/element-self-points db el #{moving-id}))))

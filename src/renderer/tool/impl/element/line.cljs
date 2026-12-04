@@ -8,6 +8,7 @@
    [renderer.hierarchy :as hierarchy]
    [renderer.history.handlers :as history.handlers]
    [renderer.input.handlers :as input.handlers]
+   [renderer.snap.handlers :as snap.handlers]
    [renderer.tool.events :as-alias tool.events]
    [renderer.tool.handlers :as tool.handlers]
    [renderer.tool.hierarchy :as tool.hierarchy]
@@ -84,6 +85,11 @@
 (defmethod tool.hierarchy/on-pointer-up [::line :create]
   [db e]
   (finalize db e))
+
+(defmethod tool.hierarchy/self-snapping-points [::line :create]
+  [db]
+  (when-let [el (first (element.handlers/selected db))]
+    (snap.handlers/element-self-points db el #{:ending-point})))
 
 (rf/dispatch [::action.events/register-action
               {:id :tool/line

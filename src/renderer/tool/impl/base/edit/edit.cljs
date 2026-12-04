@@ -63,3 +63,10 @@
 (defmethod tool.hierarchy/snapping-elements [::edit/edit :edit]
   [db]
   (element.handlers/non-selected-visible db))
+
+(defmethod tool.hierarchy/self-snapping-points [::edit/edit :edit]
+  [db]
+  (->> (element.handlers/selected db)
+       (mapcat #(snap.handlers/element-self-points
+                 db % (:selected-handles %)))
+       (into [])))

@@ -14,6 +14,10 @@
 
 (hierarchy/derive! ::element.hierarchy/poly ::element.hierarchy/shape)
 
+(defn point-id
+  [index]
+  (keyword (str index)))
+
 (def partition-to-px
   (comp (map utils.length/unit->px)
         (partition-all 2)))
@@ -74,7 +78,7 @@
 (defn handle
   [el index point]
   (let [position (mapv utils.length/unit->px point)]
-    {:id (keyword (str index))
+    {:id (point-id index)
      :position position
      :label [::point "point"]
      :type :handle
@@ -231,5 +235,12 @@
                         (string/join " "))]
     (if inserted?
       [(assoc-in el [:attrs :points] new-points)
-       (keyword (str index))]
+       (point-id index)]
       [el nil])))
+
+(defmethod element.hierarchy/self-snapping-points ::element.hierarchy/poly
+  [el]
+  (map-indexed (fn [index point]
+                 (with-meta point
+                   (assoc (meta point) :handle-id (point-id index))))
+               (element.hierarchy/snapping-points el)))

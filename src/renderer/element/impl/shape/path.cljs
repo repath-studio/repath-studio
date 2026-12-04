@@ -391,10 +391,26 @@
   [el]
   (-> el :attrs :d))
 
+(defn end-points
+  [el]
+  (into []
+        (keep-indexed (fn [index point]
+                        (when point
+                          [(utils.path/segment-id index)
+                           (with-meta point
+                             {:label [::end-point "end point"]})])))
+        (some-> el :attrs :d
+                (utils.path/string->segments)
+                (utils.path/acc-endpoints))))
+
 (defmethod element.hierarchy/snapping-points :path
   [el]
-  (some->> el :attrs :d
-           (utils.path/string->segments)
-           (utils.path/acc-endpoints)
-           (keep #(with-meta % {:label [::end-point "end point"]}))
-           (into [])))
+  (mapv second (end-points el)))
+
+(defmethod element.hierarchy/self-snapping-points :path
+  [el]
+  (into []
+        (map (fn [[id point]]
+               (with-meta point
+                 (assoc (meta point) :handle-id id))))
+        (end-points el)))
