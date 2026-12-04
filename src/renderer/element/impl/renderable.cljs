@@ -2,6 +2,7 @@
   "https://www.w3.org/TR/SVG/render.html#TermRenderableElement"
   (:require
    [re-frame.core :as rf]
+   [renderer.attribute.hierarchy :as attribute.hierarchy]
    [renderer.element.hierarchy :as element.hierarchy]
    [renderer.element.subs :as-alias element.subs]
    [renderer.hierarchy :as hierarchy]
@@ -32,3 +33,7 @@
   [el transform & more]
   (some->> (:bbox (utils.element/get-computed-styles el (first more)))
            (utils.transform/aabb transform)))
+
+(defmethod element.hierarchy/transform ::element.hierarchy/renderable
+  [el matrix]
+  (attribute.hierarchy/update-attr el :transform matrix))

@@ -8,7 +8,6 @@
 
    See the :default definitions for the additional arguments."
   (:require
-   [renderer.attribute.hierarchy :as attribute.hierarchy]
    [renderer.hierarchy :as hierarchy]))
 
 (defn dispatch
@@ -50,6 +49,4 @@
 (defmethod insert-point :default [el _position] [el nil])
 (defmethod permitted-content :default [_el])
 (defmethod properties :default [_tag])
-(defmethod transform :default
-  [el matrix]
-  (attribute.hierarchy/update-attr el :transform matrix))
+(defmethod transform :default [el _matrix] el)
