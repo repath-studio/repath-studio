@@ -156,6 +156,7 @@
   :stroke-to-path "描边转路径"
   :ungroup "取消成组"
   :unlock "解锁"
+  :explode "分解"
   :add-motion-path "添加运动路径"}
 
  :renderer.element.impl.animation.animate

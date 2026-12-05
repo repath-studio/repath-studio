@@ -161,6 +161,7 @@
   :stroke-to-path "Kontur zu Pfad"
   :ungroup "Gruppierung aufheben"
   :unlock "Entsperren"
+  :explode "Zerlegen"
   :add-motion-path "Bewegungspfad hinzufügen"}
 
  :renderer.element.impl.animation.animate

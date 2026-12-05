@@ -159,6 +159,7 @@
   :stroke-to-path "Contorno a trazado"
   :ungroup "Desagrupar"
   :unlock "Desbloquear"
+  :explode "Descomponer"
   :add-motion-path "Añadir trayectoria de movimiento"}
 
  :renderer.element.impl.animation.animate

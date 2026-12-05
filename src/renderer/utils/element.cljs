@@ -54,6 +54,16 @@
   [el]
   (hierarchy/gisa? (:tag el) :renderer.element.hierarchy/animation))
 
+(m/=> custom? [:-> Element boolean?])
+(defn custom?
+  [el]
+  (hierarchy/gisa? (:tag el) ::element.hierarchy/custom))
+
+(m/=> pathable? [:-> Element boolean?])
+(defn pathable?
+  [el]
+  (boolean (get-method element.hierarchy/path (:tag el))))
+
 (m/=> transform-attr [:-> Element TransformationMatrix])
 (defn transform-attr
   [el]
@@ -159,9 +169,8 @@
 (m/=> united-bbox [:-> [:sequential Element] [:maybe BBox]])
 (defn united-bbox
   [els]
-  (let [el-bbox (keep :bbox els)]
-    (when (seq el-bbox)
-      (apply utils.bounds/union el-bbox))))
+  (when-let [el-bbox (seq (keep :bbox els))]
+    (apply utils.bounds/union el-bbox)))
 
 (m/=> area [:-> [:sequential Element] number?])
 (defn area
@@ -202,9 +211,8 @@
 (m/=> sorted-attributes [:-> Element [:sequential [:tuple keyword? string?]]])
 (defn sorted-attributes
   [el]
-  (let [props (properties el)]
-    (->> (attributes el)
-         (sort-by (fn [[id _]] (some-> props :attrs (.indexOf id)))))))
+  (let [attrs (:attrs (properties el))]
+    (sort-by (fn [[id _]] (when attrs (.indexOf attrs id))) (attributes el))))
 
 (m/=> common-attributes [:-> [:sequential Element] ElementAttrs])
 (defn common-attributes
@@ -232,9 +240,7 @@
 (m/=> base-attr? [:-> ElementTag keyword? boolean?])
 (defn base-attr?
   [tag k]
-  (-> (utils.attribute/defaults-memo tag)
-      (get k)
-      (boolean)))
+  (boolean (get (utils.attribute/defaults-memo tag) k)))
 
 (m/=> normalize-attr-key [:-> map? keyword? keyword?])
 (defn normalize-attr-key
@@ -272,7 +278,7 @@
   ([el]
    (->path el nil))
   ([el resolve-child]
-   (if (get-method element.hierarchy/path (:tag el))
+   (if (pathable? el)
      (->path-with-data el
                        (if (text-content? el)
                          (element.hierarchy/path el resolve-child)
@@ -418,9 +424,8 @@
   [props]
   (-> props
       (utils.map/remove-nils)
-      (dissoc :content)
+      (dissoc :content :locked)
       (normalize-attrs)
-      (dissoc :locked)
       (merge element.db/default)))
 
 (defn find-svg

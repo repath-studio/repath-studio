@@ -118,6 +118,7 @@
   :toggle-handle-selection "Toggle handle selection"
   :combine "Combine"
   :break-apart "Break apart"
+  :explode "Explode"
   :align-bottom "Align bottom"
   :align-left "Align left"
   :align-right "Align right"
