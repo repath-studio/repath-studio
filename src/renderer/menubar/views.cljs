@@ -79,6 +79,7 @@
    :type :root
    :enabled [::document.subs/some-entities?]
    :actions (->> [(:actions (action.views/deref-action-group :object/convert))
+                  [:object/explode]
                   (:actions (action.views/deref-action-group :object/grouping))
                   (:actions (action.views/deref-action-group :object/locking))
                   [{:id :align

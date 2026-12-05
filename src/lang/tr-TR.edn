@@ -159,6 +159,7 @@
   :stroke-to-path "Çizgiyi yola dönüştür"
   :ungroup "Grubu çöz"
   :unlock "Kilidi aç"
+  :explode "Ayrıştır"
   :add-motion-path "Hareket yolu ekle"}
 
  :renderer.element.impl.animation.animate

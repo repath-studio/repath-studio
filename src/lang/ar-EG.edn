@@ -158,6 +158,7 @@
   :stroke-to-path "خط إلى مسار"
   :ungroup "إلغاء التجميع"
   :unlock "إلغاء القفل"
+  :explode "تفكيك"
   :add-motion-path "إضافة مسار الحركة"}
 
  :renderer.element.impl.animation.animate

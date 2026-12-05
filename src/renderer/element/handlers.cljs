@@ -89,6 +89,15 @@
   ([db]
    (into [] (visible) (entities db))))
 
+(m/=> pathable [:function
+                [:-> fn?]
+                [:-> App [:sequential Element]]])
+(defn pathable
+  ([]
+   (filter utils.element/pathable?))
+  ([db]
+   (into [] (pathable) (selected db))))
+
 (m/=> selected-ids [:function
                     [:-> fn?]
                     [:-> App [:set ElementId]]])
@@ -1071,7 +1080,7 @@
                     [:-> App ElementId App]])
 (defn stroke->path
   ([db]
-   (reduce stroke->path db (selected-ids db)))
+   (reduce stroke->path db (map :id (pathable db))))
   ([db id]
    (update-el db id utils.element/stroke->path)))
 
@@ -1518,3 +1527,51 @@
    (-> db
        (update-in (path db el-id) element.hierarchy/delete-segments)
        (refresh-bbox el-id))))
+
+(m/=> ->nodes [:-> Element [:sequential map?]])
+(defn ->nodes
+  [el]
+  (let [markup (utils.element/->string [el])
+        document (hickory/as-hickory (hickory/parse markup))
+        body (some #(when (= (:tag %) :body) %)
+                   (-> document :content first :content))]
+    (filterv #(= :element (:type %)) (:content body))))
+
+(m/=> explode-el [:-> App Element App])
+(defn explode-el
+  [db {:keys [id]
+       :as el}]
+  (let [nodes (->nodes el)]
+    (if (empty? nodes)
+      db
+      (let [parent-id (:parent el)
+            index (children-index db id)
+            before (set (children-ids db parent-id))
+            db (reduce (fn [db node]
+                         (create db (assoc node
+                                           :parent parent-id
+                                           :selected true)))
+                       (delete db id)
+                       nodes)
+            new-ids (->> (children-ids db parent-id)
+                         (remove before)
+                         (into []))]
+        (reduce (fn [db [i new-id]]
+                  (update-prop db parent-id :children
+                               #(utils.vec/move % (.indexOf % new-id)
+                                                (+ index i))))
+                db
+                (map-indexed vector new-ids))))))
+
+(m/=> explode [:-> App App])
+(defn explode
+  [db]
+  (let [targets (->> (entities db)
+                     (filter (fn [el]
+                               (and (:selected el)
+                                    (not (:locked el))
+                                    (not (utils.element/virtual? el))
+                                    (utils.element/custom? el))))
+                     (sort-by-index db)
+                     (reverse))]
+    (reduce explode-el db targets)))

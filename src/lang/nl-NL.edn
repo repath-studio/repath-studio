@@ -159,6 +159,7 @@
   :stroke-to-path "Lijn naar pad"
   :ungroup "Groepering opheffen"
   :unlock "Ontgrendelen"
+  :explode "Ontleden"
   :add-motion-path "Bewegingspad toevoegen"}
 
  :renderer.element.impl.animation.animate

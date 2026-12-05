@@ -159,6 +159,7 @@
   :stroke-to-path "Обводка в контур"
   :ungroup "Разгруппировать"
   :unlock "Разблокировать"
+  :explode "Разобрать"
   :add-motion-path "Добавить траекторию движения"}
 
  :renderer.element.impl.animation.animate

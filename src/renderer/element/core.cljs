@@ -131,7 +131,7 @@
                            "Mac" [{:keyCode (utils.key/codes "P")
                                    :metaKey true
                                    :shiftKey true}]}
-               :enabled [::element.subs/some-non-root-selected?]}])
+               :enabled [::element.subs/some-selected-pathable?]}])
 
 (rf/dispatch [::action.events/register-action
               {:id :object/stroke-to-path
@@ -143,7 +143,7 @@
                            "Mac" [{:keyCode (utils.key/codes "P")
                                    :metaKey true
                                    :altKey true}]}
-               :enabled [::element.subs/some-non-root-selected?]}])
+               :enabled [::element.subs/some-selected-pathable?]}])
 
 (rf/dispatch [::action.events/register-action
               {:id :object/group
@@ -155,6 +155,18 @@
                            "Mac" [{:keyCode (utils.key/codes "G")
                                    :metaKey true}]}
                :enabled [::element.subs/some-non-root-selected?]}])
+
+(rf/dispatch [::action.events/register-action
+              {:id :object/explode
+               :label [::element.events/explode]
+               :event [::element.events/explode]
+               :shortcuts {"All" [{:keyCode (utils.key/codes "E")
+                                   :ctrlKey true
+                                   :shiftKey true}]
+                           "Mac" [{:keyCode (utils.key/codes "E")
+                                   :metaKey true
+                                   :shiftKey true}]}
+               :enabled [::element.subs/some-selected-custom-unlocked?]}])
 
 (rf/dispatch [::action.events/register-action
               {:id :object/ungroup

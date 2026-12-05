@@ -159,6 +159,7 @@
   :stroke-to-path "Linje till bana"
   :ungroup "Dela upp grupp"
   :unlock "Lås upp"
+  :explode "Sönderdela"
   :add-motion-path "Lägg till rörelsebana"}
 
  :renderer.element.impl.animation.animate

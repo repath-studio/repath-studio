@@ -159,6 +159,7 @@
   :stroke-to-path "획을 패스로"
   :ungroup "그룹 해제"
   :unlock "잠금 해제"
+  :explode "분해"
   :add-motion-path "모션 패스 추가"}
 
  :renderer.element.impl.animation.animate
