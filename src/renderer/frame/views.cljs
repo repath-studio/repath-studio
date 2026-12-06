@@ -91,11 +91,11 @@
   [_orientation _options]
   (reagent/create-class
    {:component-did-mount
-    #(doseq [event-type #js ["pointerdown" "pointermove" "pointerup"]]
+    #(doseq [event-type #js ["pointerdown" "pointermove"]]
        (.addEventListener js/window event-type prevent-resize true))
 
     :component-will-unmount
-    #(doseq [event-type #js ["pointerdown" "pointermove" "pointerup"]]
+    #(doseq [event-type #js ["pointerdown" "pointermove"]]
        (.removeEventListener js/window event-type prevent-resize true))
 
     :reagent-render
