@@ -89,6 +89,15 @@
   ([db]
    (into [] (visible) (entities db))))
 
+(m/=> pathable [:function
+                [:-> fn?]
+                [:-> App [:sequential Element]]])
+(defn pathable
+  ([]
+   (filter utils.element/pathable?))
+  ([db]
+   (into [] (pathable) (selected db))))
+
 (m/=> selected-ids [:function
                     [:-> fn?]
                     [:-> App [:set ElementId]]])
@@ -1071,7 +1080,7 @@
                     [:-> App ElementId App]])
 (defn stroke->path
   ([db]
-   (reduce stroke->path db (selected-ids db)))
+   (reduce stroke->path db (map :id (pathable db))))
   ([db id]
    (update-el db id utils.element/stroke->path)))
 
@@ -1518,3 +1527,44 @@
    (-> db
        (update-in (path db el-id) element.hierarchy/delete-segments)
        (refresh-bbox el-id))))
+
+(m/=> ->nodes [:-> Element [:sequential map?]])
+(defn ->nodes
+  [el]
+  (let [markup (utils.element/->string [el])
+        document (hickory/as-hickory (hickory/parse markup))
+        body (some #(when (= (:tag %) :body) %)
+                   (-> document :content first :content))]
+    (filterv #(= :element (:type %)) (:content body))))
+
+(m/=> explode [:function
+               [:-> App App]
+               [:-> App Element App]])
+(defn explode
+  ([db]
+   (->> (entities db)
+        (into [] (comp (selected)
+                       (remove :locked)
+                       (remove utils.element/virtual?)
+                       (filter utils.element/custom?)))
+        (sort-by-index db)
+        (reverse)
+        (reduce explode db)))
+  ([db {:keys [id]
+        :as el}]
+   (let [nodes (->nodes el)]
+     (if (empty? nodes)
+       db
+       (let [parent-id (:parent el)
+             index (children-index db id)
+             db (reduce (fn [db node]
+                          (create db (assoc node
+                                            :parent parent-id
+                                            :selected true)))
+                        (delete db id)
+                        nodes)
+             children (children-ids db parent-id)
+             new-els (entities db (subvec children
+                                          (- (count children) (count nodes))))]
+         (-> (reduce remove-from-parent db new-els)
+             (insert-at-index parent-id index new-els)))))))

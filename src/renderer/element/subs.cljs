@@ -200,3 +200,18 @@
  (fn [elements [_ el-id handle-id]]
    (-> (get-in elements [el-id :selected-handles])
        (contains? handle-id))))
+
+(rf/reg-sub
+ ::some-selected-pathable?
+ :<- [::selected]
+ :-> (comp boolean (partial some utils.element/pathable?)))
+
+(rf/reg-sub
+ ::some-selected-custom-unlocked?
+ :<- [::selected]
+ (fn [selected-elements _]
+   (->> selected-elements
+        (some #(and (utils.element/custom? %)
+                    (not (:locked %))
+                    (not (utils.element/virtual? %))))
+        (boolean))))

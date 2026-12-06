@@ -269,16 +269,20 @@
  (fn [db _]
    (element.handlers/flip db :vertical)))
 
+(defn path-fx
+  [db on-success]
+  (when (= (:state db) :idle)
+    {:db (tool.handlers/deactivate db)
+     ::element.effects/->path
+     {:data (element.handlers/pathable db)
+      :entities (element.handlers/entities db)
+      :on-success on-success
+      :on-error [::app.events/toast-error]}}))
+
 (rf/reg-event-fx
  ::->path
  (fn [{:keys [db]}]
-   (when (= (:state db) :idle)
-     {:db (tool.handlers/deactivate db)
-      ::element.effects/->path
-      {:data (element.handlers/selected db)
-       :entities (element.handlers/entities db)
-       :on-success [::finalize->path]
-       :on-error [::app.events/toast-error]}})))
+   (path-fx db [::finalize->path])))
 
 (rf/reg-event-db
  ::finalize->path
@@ -291,13 +295,7 @@
 (rf/reg-event-fx
  ::stroke->path
  (fn [{:keys [db]}]
-   (when (= (:state db) :idle)
-     {:db (tool.handlers/deactivate db)
-      ::element.effects/->path
-      {:data (element.handlers/selected db)
-       :entities (element.handlers/entities db)
-       :on-success [::finalize-stroke->path]
-       :on-error [::app.events/toast-error]}})))
+   (path-fx db [::finalize-stroke->path])))
 
 (rf/reg-event-db
  ::finalize-stroke->path
@@ -365,6 +363,12 @@
  [(finalize [::combine "Combine"])]
  (fn [db _]
    (element.handlers/combine db)))
+
+(rf/reg-event-db
+ ::explode
+ [(finalize [::explode "Explode"])]
+ (fn [db _]
+   (element.handlers/explode db)))
 
 (rf/reg-event-db
  ::break-apart

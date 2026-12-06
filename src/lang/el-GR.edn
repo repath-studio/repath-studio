@@ -160,6 +160,7 @@
   :stroke-to-path "Μετατροπή περιγράμματος σε διαδρομή"
   :ungroup "Αποομαδοποίηση"
   :unlock "Ξεκλείδωμα"
+  :explode "Ανάλυση"
   :add-motion-path "Προσθήκη διαδρομής κίνησης"}
 
  :renderer.element.impl.animation.animate
