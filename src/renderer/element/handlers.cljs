@@ -1537,41 +1537,34 @@
                    (-> document :content first :content))]
     (filterv #(= :element (:type %)) (:content body))))
 
-(m/=> explode-el [:-> App Element App])
-(defn explode-el
-  [db {:keys [id]
-       :as el}]
-  (let [nodes (->nodes el)]
-    (if (empty? nodes)
-      db
-      (let [parent-id (:parent el)
-            index (children-index db id)
-            before (set (children-ids db parent-id))
-            db (reduce (fn [db node]
-                         (create db (assoc node
-                                           :parent parent-id
-                                           :selected true)))
-                       (delete db id)
-                       nodes)
-            new-ids (->> (children-ids db parent-id)
-                         (remove before)
-                         (into []))]
-        (reduce (fn [db [i new-id]]
-                  (update-prop db parent-id :children
-                               #(utils.vec/move % (.indexOf % new-id)
-                                                (+ index i))))
-                db
-                (map-indexed vector new-ids))))))
-
-(m/=> explode [:-> App App])
+(m/=> explode [:function
+               [:-> App App]
+               [:-> App Element App]])
 (defn explode
-  [db]
-  (let [targets (->> (entities db)
-                     (filter (fn [el]
-                               (and (:selected el)
-                                    (not (:locked el))
-                                    (not (utils.element/virtual? el))
-                                    (utils.element/custom? el))))
-                     (sort-by-index db)
-                     (reverse))]
-    (reduce explode-el db targets)))
+  ([db]
+   (->> (entities db)
+        (into [] (comp (selected)
+                       (remove :locked)
+                       (remove utils.element/virtual?)
+                       (filter utils.element/custom?)))
+        (sort-by-index db)
+        (reverse)
+        (reduce explode db)))
+  ([db {:keys [id]
+        :as el}]
+   (let [nodes (->nodes el)]
+     (if (empty? nodes)
+       db
+       (let [parent-id (:parent el)
+             index (children-index db id)
+             db (reduce (fn [db node]
+                          (create db (assoc node
+                                            :parent parent-id
+                                            :selected true)))
+                        (delete db id)
+                        nodes)
+             children (children-ids db parent-id)
+             new-els (entities db (subvec children
+                                          (- (count children) (count nodes))))]
+         (-> (reduce remove-from-parent db new-els)
+             (insert-at-index parent-id index new-els)))))))
