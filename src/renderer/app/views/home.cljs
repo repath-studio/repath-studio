@@ -1,4 +1,4 @@
-(ns renderer.app.home-view
+(ns renderer.app.views.home
   (:require
    ["@radix-ui/react-select" :as Select]
    ["path-browserify" :as path-browserify]

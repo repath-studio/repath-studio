@@ -1,4 +1,4 @@
-(ns renderer.app.status-view
+(ns renderer.app.views.status
   (:require
    ["@radix-ui/react-dropdown-menu" :as DropdownMenu]
    ["@radix-ui/react-popover" :as Popover]

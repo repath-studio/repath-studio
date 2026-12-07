@@ -10,9 +10,9 @@
    [re-frame.core :as rf]
    [renderer.action.views :as action.views]
    [renderer.app.events :as-alias app.events]
-   [renderer.app.home-view :as app.home-view]
-   [renderer.app.status-view :as app.status-view]
    [renderer.app.subs :as-alias app.subs]
+   [renderer.app.views.home :as app.views.home]
+   [renderer.app.views.status :as app.views.status]
    [renderer.dialog.views :as dialog.views]
    [renderer.document.events :as-alias document.events]
    [renderer.document.subs :as-alias document.subs]
@@ -326,7 +326,7 @@
          [timeline.views/root]]])
      (when shell-output?
        [panel.views/separator])
-     [app.status-view/root]
+     [app.views.status/root]
      (when md?
        [:<>
         (when shell-output?
@@ -457,7 +457,7 @@
            [:div])
          (if documents?
            [main-panel-group]
-           [app.home-view/root recent-documents])
+           [app.views.home/root recent-documents])
          [:div]]
         [dialog.views/root]
         [views/toaster theme]]])))
