@@ -65,20 +65,23 @@
         (element.handlers/update-selected #(assoc-in % [:attrs :x] (str x)))
         (element.handlers/update-selected #(assoc-in % [:attrs :y] (str y))))))
 
-(defmethod tool.hierarchy/on-pointer-down [::guide :create]
+(defmethod tool.hierarchy/on-drag [::guide :create]
   [db _e]
   (let [[x y] (tool.handlers/snapped-position db)]
-    (element.handlers/add db {:type :element
-                              :tag :guide
-                              :attrs {:x x
-                                      :y y
-                                      :orientation (name @orient)}})))
+    (-> db
+        (element.handlers/update-selected #(assoc-in % [:attrs :x] (str x)))
+        (element.handlers/update-selected #(assoc-in % [:attrs :y] (str y))))))
 
 (defmethod tool.hierarchy/on-drag-start [::guide :idle]
-  [db e]
-  (-> db
-      (tool.handlers/set-state :create)
-      (tool.hierarchy/on-pointer-down e)))
+  [db _e]
+  (let [[x y] (tool.handlers/snapped-position db)]
+    (-> db
+        (tool.handlers/set-state :create)
+        (element.handlers/add {:type :element
+                               :tag :guide
+                               :attrs {:x x
+                                       :y y
+                                       :orientation (name @orient)}}))))
 
 (defn finalize
   [db e]
