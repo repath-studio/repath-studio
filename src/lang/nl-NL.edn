@@ -10,7 +10,7 @@
   :history "Geschiedenis"
   :attributes "Attributen"}
 
- :renderer.app.home-view
+ :renderer.app.views.home
  {:svg-description "Vector Graphics Editor"
   :start "Start"
   :or "of"
@@ -858,7 +858,7 @@
   :exit-fullscreen "Volledig scherm verlaten"
   :install "Installeren"}
 
- :renderer.app.status-view
+ :renderer.app.views.status
  {:select-zoom "Zoomniveau selecteren"
   :zoom "Zoom"
   :fill-color "Vulkleur kiezen"

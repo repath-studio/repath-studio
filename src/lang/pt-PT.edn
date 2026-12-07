@@ -10,7 +10,7 @@
   :history "Histórico"
   :attributes "Atributos"}
 
- :renderer.app.home-view
+ :renderer.app.views.home
  {:svg-description "Editor de Gráficos Vetoriais"
   :start "Iniciar"
   :or "ou"
@@ -836,7 +836,7 @@
   :exit-fullscreen "Sair do ecrã inteiro"
   :install "Instalar"}
 
- :renderer.app.status-view
+ :renderer.app.views.status
  {:select-zoom "Selecionar nível de zoom"
   :zoom "Zoom"
   :fill-color "Escolher cor de preenchimento"

@@ -10,7 +10,7 @@
   :history "Ιστορία"
   :attributes "Χαρακτηριστικά"}
 
- :renderer.app.home-view
+ :renderer.app.views.home
  {:svg-description "Επεξεργαστής Διανυσματικών Γραφικών"
   :start "Έναρξη"
   :or "ή"
@@ -865,7 +865,7 @@
   :exit-fullscreen "Έξοδος από πλήρη οθόνη"
   :install "Εγκατάσταση"}
 
- :renderer.app.status-view
+ :renderer.app.views.status
  {:select-zoom "Επιλέξτε επίπεδο μεγέθυνσης"
   :zoom "Μεγέθυνση"
   :fill-color "Επιλέξτε χρώμα γεμίσματος"

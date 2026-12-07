@@ -10,7 +10,7 @@
   :history "السجل"
   :attributes "الخصائص"}
 
- :renderer.app.home-view
+ :renderer.app.views.home
  {:svg-description "محرر الرسوميات المتجهة"
   :start "ابدأ"
   :or "أو"
@@ -802,7 +802,7 @@
   :exit-fullscreen "خروج من الشاشة الكاملة"
   :install "تثبيت"}
 
- :renderer.app.status-view
+ :renderer.app.views.status
  {:select-zoom "اختيار مستوى التكبير"
   :zoom "تكبير"
   :fill-color "اختيار لون الملء"

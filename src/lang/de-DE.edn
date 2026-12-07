@@ -10,7 +10,7 @@
   :history "Geschichte"
   :attributes "Attribute"}
 
- :renderer.app.home-view
+ :renderer.app.views.home
  {:svg-description "Vektorgrafik-Editor"
   :start "Starten"
   :or "oder"
@@ -860,7 +860,7 @@
   :exit-fullscreen "Vollbild verlassen"
   :install "Installieren"}
 
- :renderer.app.status-view
+ :renderer.app.views.status
  {:select-zoom "Zoom-Ebene auswählen"
   :zoom "Zoom"
   :fill-color "Füllfarbe wählen"

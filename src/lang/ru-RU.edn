@@ -10,7 +10,7 @@
   :history "История"
   :attributes "Атрибуты"}
 
- :renderer.app.home-view
+ :renderer.app.views.home
  {:svg-description "Редактор Векторной Графики"
   :start "Начать"
   :or "или"
@@ -837,7 +837,7 @@
   :exit-fullscreen "Выйти из полноэкранного режима"
   :install "Установить"}
 
- :renderer.app.status-view
+ :renderer.app.views.status
  {:select-zoom "Выбрать уровень масштаба"
   :zoom "Масштаб"
   :fill-color "Выбрать цвет заливки"

@@ -10,7 +10,7 @@
   :history "Geçmiş"
   :attributes "Özellikler"}
 
- :renderer.app.home-view
+ :renderer.app.views.home
  {:svg-description "Vektör Grafik Editörü"
   :start "Başla"
   :or "veya"
@@ -834,7 +834,7 @@
   :exit-fullscreen "Tam ekrandan çık"
   :install "Kur"}
 
- :renderer.app.status-view
+ :renderer.app.views.status
  {:select-zoom "Yakınlaştırma seviyesi seç"
   :zoom "Yakınlaştır"
   :fill-color "Dolgu rengi seç"

@@ -10,7 +10,7 @@
   :history "History"
   :attributes "Attributes"}
 
- :renderer.app.home-view
+ :renderer.app.views.home
  {:svg-description "Vector Graphics Editor"
   :start "Start"
   :or "or"
@@ -820,7 +820,7 @@
   :download-complete "Download complete"
   :restart-to-update "The app will be updated when it is restarted."}
 
- :renderer.app.status-view
+ :renderer.app.views.status
  {:select-zoom "Select zoom level"
   :zoom "Zoom"
   :fill-color "Pick fill color"
