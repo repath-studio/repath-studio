@@ -262,6 +262,29 @@
   :rx-handle "x-straalgreep"
   :ry-handle "y-straalgreep"}
 
+ :renderer.element.impl.custom.arc
+ {:label "Boog"
+  :description "Een segment van een ellips, weergegeven als een <path>. De vorm
+                wordt gedefinieerd door het middelpunt, een straal per as en de
+                start- en eindhoeken van de sweep."
+  :cx "Horizontale coördinaat van het midden van de boog."
+  :cy "Verticale coördinaat van het midden van de boog."
+  :rx "Horizontale straal van de boog."
+  :ry "Verticale straal van de boog."
+  :start "Hoek waar de boog begint, in graden."
+  :end "Hoek waar de boog eindigt, in graden."
+  :start-handle "greep starthoek"
+  :end-handle "greep eindhoek"
+  :rx-handle "greep x-straal"
+  :ry-handle "greep y-straal"
+  :endpoint "eindpunt"
+  :shape "Of en hoe het pad van de boog gesloten is: open, gesloten
+          door een koorde tussen de eindpunten, of gesloten met
+          twee stralen naar het middelpunt."
+  :shape-open "Open"
+  :shape-closed "Gesloten"
+  :shape-closed-with-radii "Gesloten met twee stralen"}
+
  :renderer.element.impl.custom.blob
  {:x "Horizontale coördinaat van het middelpunt van de blob."
   :y "Verticale coördinaat van het middelpunt van de blob."
@@ -515,6 +538,10 @@
  :renderer.tool.impl.extension.core
  {:extensions "Extensies"}
 
+ :renderer.tool.impl.extension.arc
+ {:label "Boog"
+  :create-arc "Boog maken"}
+
  :renderer.tool.impl.extension.blob
  {:label "Blob"
   :create-blob "Blob maken"
@@ -688,7 +715,8 @@
  {:grid-line "rasterlijn"}
 
  :renderer.tool.impl.base.edit.edit
- {:help-edit [:div "Houd %1 ingedrukt om richting te beperken."]
+ {:help-edit [:div "Houd %1 ingedrukt om richting te beperken of vast te
+                    zetten in stappen van 15°."]
   :handle "handvat"}
 
  :renderer.tool.impl.base.edit.type

@@ -240,6 +240,27 @@
   :rx-handle "x 半径手柄"
   :ry-handle "y 半径手柄"}
 
+ :renderer.element.impl.custom.arc
+ {:label "圆弧"
+  :description "椭圆的一段，以 <path> 渲染。该形状由中心、每个轴的半径以及扫描的起始
+                和终止角度定义。"
+  :cx "圆弧中心的水平坐标。"
+  :cy "圆弧中心的垂直坐标。"
+  :rx "圆弧的水平半径。"
+  :ry "圆弧的垂直半径。"
+  :start "圆弧开始的角度，以度为单位。"
+  :end "圆弧结束的角度，以度为单位。"
+  :start-handle "起始角度手柄"
+  :end-handle "结束角度手柄"
+  :rx-handle "x 半径手柄"
+  :ry-handle "y 半径手柄"
+  :endpoint "端点"
+  :shape "圆弧路径是否闭合以及如何闭合：开放、由两端点之间的
+          弦闭合，或由两条通往圆心的半径闭合。"
+  :shape-open "开放"
+  :shape-closed "闭合"
+  :shape-closed-with-radii "以两条半径闭合"}
+
  :renderer.element.impl.custom.blob
  {:x "blob 中心的水平坐标。"
   :y "blob 中心的垂直坐标。"
@@ -400,6 +421,10 @@
 
  :renderer.tool.impl.extension.core
  {:extensions "扩展"}
+
+ :renderer.tool.impl.extension.arc
+ {:label "圆弧"
+  :create-arc "创建圆弧"}
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"
@@ -579,7 +604,7 @@
  {:grid-line "网格线"}
 
  :renderer.tool.impl.base.edit.edit
- {:help-edit [:div "按住 %1 限制方向。"]
+ {:help-edit [:div "按住 %1 可限制方向，或按 15° 步进吸附。"]
   :handle "句柄"}
 
  :renderer.tool.impl.base.edit.type

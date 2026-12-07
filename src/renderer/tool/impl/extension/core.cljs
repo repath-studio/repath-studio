@@ -2,6 +2,7 @@
   (:require
    [re-frame.core :as rf]
    [renderer.action.events :as-alias action.events]
+   [renderer.tool.impl.extension.arc]
    [renderer.tool.impl.extension.blob]
    [renderer.tool.impl.extension.regular-polygon]))
 
@@ -9,5 +10,6 @@
               {:id :tools/extensions
                :icon "extension"
                :label [::extensions "Extensions"]
-               :actions [:tool/regular-polygon
+               :actions [:tool/arc
+                         :tool/regular-polygon
                          :tool/blob]}])

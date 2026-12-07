@@ -261,6 +261,29 @@
   :rx-handle "poignée de rayon x"
   :ry-handle "poignée de rayon y"}
 
+ :renderer.element.impl.custom.arc
+ {:label "Arc"
+  :description "Un segment d'ellipse, rendu comme un <path>. La forme
+                est définie par son centre, un rayon par axe et les angles
+                de début et de fin du balayage."
+  :cx "Coordonnée horizontale du centre de l'arc."
+  :cy "Coordonnée verticale du centre de l'arc."
+  :rx "Rayon horizontal de l'arc."
+  :ry "Rayon vertical de l'arc."
+  :start "Angle de début de l'arc, en degrés."
+  :end "Angle de fin de l'arc, en degrés."
+  :start-handle "poignée d'angle de début"
+  :end-handle "poignée d'angle de fin"
+  :rx-handle "poignée de rayon x"
+  :ry-handle "poignée de rayon y"
+  :endpoint "point final"
+  :shape "Si et comment le tracé de l'arc est fermé : ouvert, fermé
+          par une corde entre ses extrémités, ou fermé par deux
+          rayons jusqu'au centre."
+  :shape-open "Ouvert"
+  :shape-closed "Fermé"
+  :shape-closed-with-radii "Fermé avec deux rayons"}
+
  :renderer.element.impl.custom.blob
  {:x "Coordonnée horizontale du centre du blob."
   :y "Coordonnée verticale du centre du blob."
@@ -481,6 +504,10 @@
  :renderer.tool.impl.extension.core
  {:extensions "Extensions"}
 
+ :renderer.tool.impl.extension.arc
+ {:label "Arc"
+  :create-arc "Créer un arc"}
+
  :renderer.tool.impl.extension.blob
  {:label "Blob"
   :create-blob "Créer un blob"
@@ -679,7 +706,8 @@
  {:grid-line "ligne de grille"}
 
  :renderer.tool.impl.base.edit.edit
- {:help-edit [:div "Maintenez %1 pour restreindre la direction."]
+ {:help-edit [:div "Maintenez %1 pour restreindre la direction ou
+                    ajuster par pas de 15°."]
   :handle "poignée"}
 
  :renderer.tool.impl.base.edit.type

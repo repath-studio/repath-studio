@@ -12,7 +12,7 @@
 
 (defmethod attribute.hierarchy/initial ::clock-value [_tag _attr] 0)
 
-(defmethod attribute.hierarchy/update-attr [::element.hierarchy/element
+(defmethod attribute.hierarchy/update-attr [::element.hierarchy/animation
                                             ::clock-value]
   ([el k f]
    (update-in el [:attrs k] #(-> utils.clock/->ms % f)))

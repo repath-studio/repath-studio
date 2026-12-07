@@ -259,6 +259,29 @@
   :rx-handle "manija de radio x"
   :ry-handle "manija de radio y"}
 
+ :renderer.element.impl.custom.arc
+ {:label "Arco"
+  :description "Un segmento de elipse, representado como un <path>. La forma se
+                define por su centro, un radio por eje y los ángulos de inicio
+                y fin del barrido."
+  :cx "Coordenada horizontal del centro del arco."
+  :cy "Coordenada vertical del centro del arco."
+  :rx "Radio horizontal del arco."
+  :ry "Radio vertical del arco."
+  :start "Ángulo donde comienza el arco, en grados."
+  :end "Ángulo donde termina el arco, en grados."
+  :start-handle "asa de ángulo inicial"
+  :end-handle "asa de ángulo final"
+  :rx-handle "asa de radio x"
+  :ry-handle "asa de radio y"
+  :endpoint "punto final"
+  :shape "Si el trazado del arco está cerrado y cómo: abierto,
+          cerrado por una cuerda entre sus extremos, o cerrado con
+          dos radios hasta el centro."
+  :shape-open "Abierto"
+  :shape-closed "Cerrado"
+  :shape-closed-with-radii "Cerrado con dos radios"}
+
  :renderer.element.impl.custom.blob
  {:x "Coordenada horizontal del centro del blob."
   :y "Coordenada vertical del centro del blob."
@@ -475,6 +498,10 @@
  :renderer.tool.impl.extension.core
  {:extensions "Extensiones"}
 
+ :renderer.tool.impl.extension.arc
+ {:label "Arco"
+  :create-arc "Crear arco"}
+
  :renderer.tool.impl.extension.blob
  {:label "Blob"
   :create-blob "Crear blob"
@@ -671,7 +698,8 @@
  {:grid-line "línea de cuadrícula"}
 
  :renderer.tool.impl.base.edit.edit
- {:help-edit [:div "Mantenga %1 para restringir la dirección."]
+ {:help-edit [:div "Mantenga %1 para restringir la dirección o ajustar
+                    en incrementos de 15°."]
   :handle "asa"}
 
  :renderer.tool.impl.base.edit.type

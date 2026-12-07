@@ -258,6 +258,29 @@
   :rx-handle "маркер радиуса x"
   :ry-handle "маркер радиуса y"}
 
+ :renderer.element.impl.custom.arc
+ {:label "Дуга"
+  :description "Сегмент эллипса, отображаемый как <path>. Форма определяется
+                центром, радиусом по каждой оси, а также начальным и конечным
+                углами дуги."
+  :cx "Горизонтальная координата центра дуги."
+  :cy "Вертикальная координата центра дуги."
+  :rx "Горизонтальный радиус дуги."
+  :ry "Вертикальный радиус дуги."
+  :start "Угол начала дуги в градусах."
+  :end "Угол окончания дуги в градусах."
+  :start-handle "маркер начального угла"
+  :end-handle "маркер конечного угла"
+  :rx-handle "маркер радиуса x"
+  :ry-handle "маркер радиуса y"
+  :endpoint "конечная точка"
+  :shape "Замкнут ли контур дуги и каким образом: открытый,
+          замкнутый хордой между концами, или замкнутый двумя
+          радиусами к центру."
+  :shape-open "Открыто"
+  :shape-closed "Закрыто"
+  :shape-closed-with-radii "Закрыто с двумя радиусами"}
+
  :renderer.element.impl.custom.blob
  {:x "Горизонтальная координата центра blob."
   :y "Вертикальная координата центра blob."
@@ -470,6 +493,10 @@
  :renderer.tool.impl.extension.core
  {:extensions "Расширения"}
 
+ :renderer.tool.impl.extension.arc
+ {:label "Дуга"
+  :create-arc "Создать дугу"}
+
  :renderer.tool.impl.extension.blob
  {:label "Blob"
   :create-blob "Создать blob"
@@ -667,7 +694,8 @@
  {:grid-line "линия сетки"}
 
  :renderer.tool.impl.base.edit.edit
- {:help-edit [:div "Удерживайте %1 для ограничения направления."]
+ {:help-edit [:div "Удерживайте %1, чтобы ограничивать направление
+                    или привязываться к шагам 15°."]
   :handle "ручка"}
 
  :renderer.tool.impl.base.edit.type

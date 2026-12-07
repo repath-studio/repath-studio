@@ -254,7 +254,6 @@
 
 (rf/dispatch [::action.events/register-action-group
               {:id :document/view
-               :icon "toggles"
                :label [::document-view "Document view"]
                :actions [:document-view/toggle-grid
                          :document-view/toggle-rulers

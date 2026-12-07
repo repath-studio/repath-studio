@@ -69,6 +69,20 @@
     :stroke "var(--foreground-muted)"
     :stroke-dasharray 4]])
 
+(m/=> dashed-path [:-> string? map? any?])
+(defn dashed-path
+  [d attrs]
+  (let [zoom @(rf/subscribe [::document.subs/zoom])
+        attrs (merge {:d d
+                      :fill "transparent"
+                      :stroke-width (/ 1 zoom)}
+                     attrs)]
+    [:g {:pointer-events "none"}
+     [:path (merge {:stroke "var(--accent-foreground)"} attrs)]
+     [:path (merge {:stroke "var(--accent)"
+                    :stroke-dasharray (/ 5 zoom)}
+                   attrs)]]))
+
 (m/=> arc [:-> Vec2 number? number? number? any?])
 (defn arc
   [[x y] radius start-degrees size-degrees]
@@ -80,14 +94,8 @@
         x2 (+ x (utils.math/angle-dx end-degrees radius))
         y2 (+ y (utils.math/angle-dy end-degrees radius))
         d (str "M" x1 "," y1 " "
-               "A" radius "," radius " 0 0,1 " x2 "," y2)
-        attrs {:d d
-               :fill "transparent"
-               :stroke-width (/ 1 zoom)}]
-    [:g {:pointer-events "none"}
-     [:path (merge {:stroke "var(--accent-foreground)"} attrs)]
-     [:path (merge {:stroke "var(--accent)"
-                    :stroke-dasharray (/ 5 zoom)} attrs)]]))
+               "A" radius "," radius " 0 0,1 " x2 "," y2)]
+    (dashed-path d {})))
 
 (m/=> times [:-> Vec2 any?])
 (defn times

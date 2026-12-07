@@ -262,6 +262,29 @@
   :rx-handle "maniglia di raggio x"
   :ry-handle "maniglia di raggio y"}
 
+ :renderer.element.impl.custom.arc
+ {:label "Arco"
+  :description "Un segmento di un'ellisse, renderizzato come <path>. La forma è
+                definita dal suo centro, un raggio per asse e gli angoli di
+                inizio e fine della scansione."
+  :cx "Coordinata orizzontale del centro dell'arco."
+  :cy "Coordinata verticale del centro dell'arco."
+  :rx "Raggio orizzontale dell'arco."
+  :ry "Raggio verticale dell'arco."
+  :start "Angolo in cui l'arco inizia, in gradi."
+  :end "Angolo in cui l'arco termina, in gradi."
+  :start-handle "maniglia angolo iniziale"
+  :end-handle "maniglia angolo finale"
+  :rx-handle "maniglia raggio x"
+  :ry-handle "maniglia raggio y"
+  :endpoint "punto finale"
+  :shape "Se e come il percorso dell'arco è chiuso: aperto, chiuso
+          da una corda tra i suoi estremi, o chiuso con due raggi
+          fino al centro."
+  :shape-open "Aperto"
+  :shape-closed "Chiuso"
+  :shape-closed-with-radii "Chiuso con due raggi"}
+
  :renderer.element.impl.custom.blob
  {:x "Coordinata orizzontale del centro del blob."
   :y "Coordinata verticale del centro del blob."
@@ -512,6 +535,10 @@
  :renderer.tool.impl.extension.core
  {:extensions "Estensioni"}
 
+ :renderer.tool.impl.extension.arc
+ {:label "Arco"
+  :create-arc "Crea arco"}
+
  :renderer.tool.impl.extension.blob
  {:label "Blob"
   :create-blob "Crea blob"
@@ -685,7 +712,8 @@
  {:grid-line "linea della griglia"}
 
  :renderer.tool.impl.base.edit.edit
- {:help-edit [:div "Tieni premuto %1 per limitare la direzione."]
+ {:help-edit [:div "Tieni premuto %1 per limitare la direzione
+                    o agganciare a incrementi di 15°."]
   :handle "maniglia"}
 
  :renderer.tool.impl.base.edit.type
