@@ -262,6 +262,29 @@
   :rx-handle "x-Radiusgriff"
   :ry-handle "y-Radiusgriff"}
 
+ :renderer.element.impl.custom.arc
+ {:label "Kreisbogen"
+  :description "Ein Segment einer Ellipse, dargestellt als <path>. Die Form wird
+                durch ihren Mittelpunkt, einen Radius je Achse sowie den Start-
+                und Endwinkel des Bogens definiert."
+  :cx "Horizontale Koordinate des Bogenzentrums."
+  :cy "Vertikale Koordinate des Bogenzentrums."
+  :rx "Horizontaler Radius des Bogens."
+  :ry "Vertikaler Radius des Bogens."
+  :start "Winkel, an dem der Bogen beginnt, in Grad."
+  :end "Winkel, an dem der Bogen endet, in Grad."
+  :start-handle "Griff für Startwinkel"
+  :end-handle "Griff für Endwinkel"
+  :rx-handle "Griff für x-Radius"
+  :ry-handle "Griff für y-Radius"
+  :endpoint "Endpunkt"
+  :shape "Ob und wie der Pfad des Bogens geschlossen ist: offen,
+          durch eine Sehne zwischen seinen Endpunkten geschlossen
+          oder mit zwei Radien zum Mittelpunkt geschlossen."
+  :shape-open "Offen"
+  :shape-closed "Geschlossen"
+  :shape-closed-with-radii "Geschlossen mit zwei Radien"}
+
  :renderer.element.impl.custom.blob
  {:x "Horizontale Koordinate des Blob-Zentrums."
   :y "Vertikale Koordinate des Blob-Zentrums."
@@ -489,6 +512,11 @@
  :renderer.tool.impl.extension.core
  {:extensions "Erweiterungen"}
 
+ :renderer.tool.impl.extension.arc
+ {:label "Kreisbogen"
+  :create-arc "Bogen erstellen"
+  :arc-radius "Bogenradius"}
+
  :renderer.tool.impl.extension.blob
  {:label "Blob"
   :create-blob "Blob erstellen"
@@ -689,7 +717,8 @@
  {:grid-line "Rasterlinie"}
 
  :renderer.tool.impl.base.edit.edit
- {:help-edit [:div "Halten Sie %1, um die Richtung zu beschränken."]
+ {:help-edit [:div "Halten Sie %1, um die Richtung zu beschränken,
+                    oder um in 15°-Schritten einzurasten."]
   :handle "Griff"}
 
  :renderer.tool.impl.base.edit.type

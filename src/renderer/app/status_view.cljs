@@ -213,7 +213,7 @@
      (->> [[color-selectors]
            (when sm?
              (when-let [options (tool.hierarchy/tool-options active-tool)]
-               [:div.hidden {:class "@lg/toolbar:flex"}
+               [:div.hidden {:class "@lg/toolbar:flex gap-1"}
                 options]))
            (when (and help-bar (seq help-message))
              [help help-message])]

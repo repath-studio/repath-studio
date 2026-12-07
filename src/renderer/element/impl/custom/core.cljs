@@ -1,6 +1,7 @@
 (ns renderer.element.impl.custom.core
   (:require
    [renderer.element.hierarchy :as element.hierarchy]
+   [renderer.element.impl.custom.arc]
    [renderer.element.impl.custom.blob]
    [renderer.element.impl.custom.brush]
    [renderer.element.impl.custom.canvas]

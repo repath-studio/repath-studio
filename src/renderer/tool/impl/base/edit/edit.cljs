@@ -15,7 +15,8 @@
 
 (defmethod tool.hierarchy/help [::edit/edit :edit]
   []
-  (i18n.views/t [::help-edit "Hold %1 to restrict direction."]
+  (i18n.views/t [::help-edit "Hold %1 to restrict direction, or to snap to 15°
+                              increments."]
                 [[tool.views/primary-mod-key]]))
 
 (defn update-element

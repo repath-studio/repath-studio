@@ -252,6 +252,28 @@
   :rx-handle "مقبض نصف القطر x"
   :ry-handle "مقبض نصف القطر y"}
 
+ :renderer.element.impl.custom.arc
+ {:label "قوس"
+  :description "A segment of an ellipse, rendered as a <path>. The shape is
+                defined by its center, a radius per axis, and the start and
+                end angles of the sweep."
+  :cx "الإحداثي الأفقي لمركز القوس."
+  :cy "الإحداثي الرأسي لمركز القوس."
+  :rx "نصف القطر الأفقي للقوس."
+  :ry "نصف القطر الرأسي للقوس."
+  :start "الزاوية التي يبدأ عندها القوس بالدرجات."
+  :end "الزاوية التي ينتهي عندها القوس بالدرجات."
+  :start-handle "مقبض زاوية البداية"
+  :end-handle "مقبض زاوية النهاية"
+  :rx-handle "مقبض نصف القطر الأفقي"
+  :ry-handle "مقبض نصف القطر الرأسي"
+  :endpoint "نقطة النهاية"
+  :shape "ما إذا كان مسار القوس مغلقًا وكيف: مفتوح، أو مغلق بوتر
+          بين نقطتَي الطرفين، أو مغلق بنصفي قطر إلى المركز."
+  :shape-open "مفتوح"
+  :shape-closed "مغلق"
+  :shape-closed-with-radii "مغلق بنصفي قطر"}
+
  :renderer.element.impl.custom.blob
  {:x "الإحداثي الأفقي لمركز النقطة."
   :y "الإحداثي العمودي لمركز النقطة."
@@ -428,6 +450,11 @@
 
  :renderer.tool.impl.extension.core
  {:extensions "امتدادات"}
+
+ :renderer.tool.impl.extension.arc
+ {:label "قوس"
+  :create-arc "إنشاء قوس"
+  :arc-radius "نصف قطر القوس"}
 
  :renderer.tool.impl.extension.blob
  {:label "نقطة"
@@ -639,7 +666,7 @@
  {:grid-line "خط الشبكة"}
 
  :renderer.tool.impl.base.edit.edit
- {:help-edit [:div "اضغط %1 لتقييد الاتجاه."]
+ {:help-edit [:div "اضغط %1 لتقييد الاتجاه، أو للتثبيت على زوايا 15°."]
   :handle "مقبض"}
 
  :renderer.tool.impl.base.edit.type

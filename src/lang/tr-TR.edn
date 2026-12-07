@@ -259,6 +259,29 @@
   :rx-handle "x yarıçap tutamacı"
   :ry-handle "y yarıçap tutamacı"}
 
+ :renderer.element.impl.custom.arc
+ {:label "Yay"
+  :description "Bir elipsin bir parçası; bir <path> olarak çizilir.
+                Şekil; merkezi, eksen başına bir yarıçap ve taramanın
+                başlangıç ve bitiş açılarıyla tanımlanır."
+  :cx "Yayın merkezinin yatay koordinatı."
+  :cy "Yayın merkezinin düşey koordinatı."
+  :rx "Yayın yatay yarıçapı."
+  :ry "Yayın düşey yarıçapı."
+  :start "Yayın başladığı açı, derece cinsinden."
+  :end "Yayın bittiği açı, derece cinsinden."
+  :start-handle "başlangıç açısı tutamacı"
+  :end-handle "bitiş açısı tutamacı"
+  :rx-handle "x yarıçap tutamacı"
+  :ry-handle "y yarıçap tutamacı"
+  :endpoint "uç nokta"
+  :shape "Yayın yolunun kapalı olup olmadığı ve nasıl kapandığı:
+          açık, uç noktaları arasındaki bir kirişle kapalı veya
+          merkeze iki yarıçapla kapalı."
+  :shape-open "Açık"
+  :shape-closed "Kapalı"
+  :shape-closed-with-radii "İki yarıçapla kapalı"}
+
  :renderer.element.impl.custom.blob
  {:x "Blob'un merkezi için yatay koordinat."
   :y "Blob'un merkezi için dikey koordinat."
@@ -496,6 +519,11 @@
  :renderer.tool.impl.extension.core
  {:extensions "Uzantılar"}
 
+ :renderer.tool.impl.extension.arc
+ {:label "Yay"
+  :create-arc "Yay oluştur"
+  :arc-radius "yay yarıçapı"}
+
  :renderer.tool.impl.extension.blob
  {:label "Blob"
   :create-blob "Blob oluştur"
@@ -665,7 +693,8 @@
  {:grid-line "ızgara çizgisi"}
 
  :renderer.tool.impl.base.edit.edit
- {:help-edit [:div "Yönü kısıtlamak için %1 tuşunu basılı tutun."]
+ {:help-edit [:div "Yönü kısıtlamak veya 15°'lik adımlara oturtmak için
+                    %1 tuşunu basılı tutun."]
   :handle "tutamak"}
 
  :renderer.tool.impl.base.edit.type

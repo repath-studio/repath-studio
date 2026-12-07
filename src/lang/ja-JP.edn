@@ -251,6 +251,28 @@
   :rx-handle "x半径ハンドル"
   :ry-handle "y半径ハンドル"}
 
+ :renderer.element.impl.custom.arc
+ {:label "円弧"
+  :description "楕円の一部を切り出し、<path> として描画します。この形状は、中心、
+                各軸の半径、およびスイープの開始・終了角度によって定義されます。"
+  :cx "円弧の中心の水平方向の座標。"
+  :cy "円弧の中心の垂直方向の座標。"
+  :rx "円弧の水平方向の半径。"
+  :ry "円弧の垂直方向の半径。"
+  :start "円弧が開始する角度（度）。"
+  :end "円弧が終了する角度（度）。"
+  :start-handle "開始角度ハンドル"
+  :end-handle "終了角度ハンドル"
+  :rx-handle "X 半径ハンドル"
+  :ry-handle "Y 半径ハンドル"
+  :endpoint "端点"
+  :shape "円弧のパスが閉じられているかどうかとその閉じ方：
+          開いた状態、終点間を結ぶ弦で閉じた状態、中心に向かう
+          2つの半径で閉じた状態。"
+  :shape-open "開いた"
+  :shape-closed "閉じた"
+  :shape-closed-with-radii "二つの半径で閉じた"}
+
  :renderer.element.impl.custom.blob
  {:x "ブロブの中心のX座標。"
   :y "ブロブの中心のY座標。"
@@ -438,6 +460,11 @@
 
  :renderer.tool.impl.extension.core
  {:extensions "拡張機能"}
+
+ :renderer.tool.impl.extension.arc
+ {:label "円弧"
+  :create-arc "円弧を作成"
+  :arc-radius "円弧の半径"}
 
  :renderer.tool.impl.extension.blob
  {:label "ブロブ"
@@ -628,7 +655,7 @@
  {:grid-line "グリッド線"}
 
  :renderer.tool.impl.base.edit.edit
- {:help-edit [:div "%1を押しながら方向を制限。"]
+ {:help-edit [:div "%1を押しながら方向を制限、または 15° 刻みにスナップします。"]
   :handle "ハンドル"}
 
  :renderer.tool.impl.base.edit.type

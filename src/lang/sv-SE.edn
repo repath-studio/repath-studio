@@ -258,6 +258,29 @@
   :rx-handle "x-radiehandtag"
   :ry-handle "y-radiehandtag"}
 
+ :renderer.element.impl.custom.arc
+ {:label "Båge"
+     :description "Ett segment av en ellips, ritat som en <path>. Formen
+                   definieras av dess medelpunkt, en radie per axel samt
+                   start- och slutvinklarna för svepet."
+  :cx "Horisontell koordinat för bågans medelpunkt."
+  :cy "Vertikal koordinat för bågans medelpunkt."
+  :rx "Bågans horisontella radie."
+  :ry "Bågans vertikala radie."
+  :start "Vinkel där bågen börjar, i grader."
+  :end "Vinkel där bågen slutar, i grader."
+  :start-handle "startvinkelhandtag"
+  :end-handle "slutvinkelhandtag"
+  :rx-handle "x-radiushandtag"
+  :ry-handle "y-radiushandtag"
+  :endpoint "slutpunkt"
+  :shape "Huruvida och hur bågens väg är sluten: öppen, sluten med
+          en korda mellan dess ändpunkter, eller sluten med två
+          radier till centrum."
+  :shape-open "Öppen"
+  :shape-closed "Sluten"
+  :shape-closed-with-radii "Sluten med två radier"}
+
  :renderer.element.impl.custom.blob
  {:x "Horisontell koordinat för blob:ens centrum."
   :y "Vertikal koordinat för blob:ens centrum."
@@ -501,6 +524,11 @@
  :renderer.tool.impl.extension.core
  {:extensions "Tillägg"}
 
+ :renderer.tool.impl.extension.arc
+ {:label "Båge"
+  :create-arc "Skapa båge"
+  :arc-radius "bågarnas radie"}
+
  :renderer.tool.impl.extension.blob
  {:label "Blob"
   :create-blob "Skapa blob"
@@ -671,7 +699,8 @@
  {:grid-line "rutnätslinje"}
 
  :renderer.tool.impl.base.edit.edit
- {:help-edit [:div "Håll %1 för att begränsa riktning."]
+ {:help-edit [:div "Håll %1 för att begränsa riktning eller stämma in på
+                    steg om 15°."]
   :handle "handtag"}
 
  :renderer.tool.impl.base.edit.type

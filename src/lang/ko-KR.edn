@@ -251,6 +251,28 @@
   :rx-handle "x 반지름 핸들"
   :ry-handle "y 반지름 핸들"}
 
+ :renderer.element.impl.custom.arc
+ {:label "호"
+  :description "타원의 일부분으로, <path>로 렌더링됩니다. 형식은 중심, 축별 반지름,
+                그리고 호의 시작 및 종료 각도로 정의됩니다."
+  :cx "호 중심의 가로 좌표입니다."
+  :cy "호 중심의 세로 좌표입니다."
+  :rx "호의 가로 반지름입니다."
+  :ry "호의 세로 반지름입니다."
+  :start "호가 시작되는 각도(도)입니다."
+  :end "호가 끝나는 각도(도)입니다."
+  :start-handle "시작 각도 핸들"
+  :end-handle "끝 각도 핸들"
+  :rx-handle "x 반지름 핸들"
+  :ry-handle "y 반지름 핸들"
+  :endpoint "끝점"
+  :shape "호의 경로가 닫혀 있는지 여부와 닫는 방법: 열림,
+          두 끝점 사이의 현으로 닫힘, 또는 중심을 향한 두
+          반지름으로 닫힘."
+  :shape-open "열림"
+  :shape-closed "닫힘"
+  :shape-closed-with-radii "반지름 두 개로 닫힘"}
+
  :renderer.element.impl.custom.blob
  {:x "블롭 중심의 수평 좌표입니다."
   :y "블롭 중심의 수직 좌표입니다."
@@ -458,6 +480,11 @@
  :renderer.tool.impl.extension.core
  {:extensions "확장"}
 
+ :renderer.tool.impl.extension.arc
+ {:label "호"
+  :create-arc "호 만들기"
+  :arc-radius "호 반지름"}
+
  :renderer.tool.impl.extension.blob
  {:label "블롭"
   :create-blob "블롭 생성"
@@ -622,7 +649,7 @@
  {:grid-line "격자 선"}
 
  :renderer.tool.impl.base.edit.edit
- {:help-edit [:div "%1을 누르면 방향을 제한합니다."]
+ {:help-edit [:div "%1을 누르면 방향을 제한하거나 15° 단위로 스냅합니다."]
   :handle "핸들"}
 
  :renderer.tool.impl.base.edit.type

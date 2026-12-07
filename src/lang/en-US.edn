@@ -243,6 +243,28 @@
   :rx-handle "x radius handle"
   :ry-handle "y radius handle"}
 
+ :renderer.element.impl.custom.arc
+ {:label "Arc"
+  :description "A segment of an ellipse, rendered as a <path>. The shape is
+                defined by its center, a radius per axis, and the start and
+                end angles of the sweep."
+  :cx "Horizontal coordinate of the arc's center."
+  :cy "Vertical coordinate of the arc's center."
+  :rx "Horizontal radius of the arc."
+  :ry "Vertical radius of the arc."
+  :start "Angle where the arc starts, in degrees."
+  :end "Angle where the arc ends, in degrees."
+  :start-handle "start angle handle"
+  :end-handle "end angle handle"
+  :rx-handle "x radius handle"
+  :ry-handle "y radius handle"
+  :endpoint "endpoint"
+  :shape "Whether and how the arc's path is closed: open, closed by a chord
+          between its endpoints, or closed with two radii to the center."
+  :shape-open "Open"
+  :shape-closed "Closed"
+  :shape-closed-with-radii "Closed with two radii"}
+
  :renderer.element.impl.custom.blob
  {:x "Horizontal coordinate of the blob's center."
   :y "Vertical coordinate of the blob's center."
@@ -513,6 +535,11 @@
  :renderer.tool.impl.extension.core
  {:extensions "Extensions"}
 
+ :renderer.tool.impl.extension.arc
+ {:label "Arc"
+  :create-arc "Create arc"
+  :arc-radius "arc radius"}
+
  :renderer.tool.impl.extension.blob
  {:label "Blob"
   :create-blob "Create blob"
@@ -666,7 +693,8 @@
  {:select-handles "Select handles"}
 
  :renderer.tool.impl.base.edit.edit
- {:help-edit [:div "Hold %1 to restrict direction."]
+ {:help-edit [:div "Hold %1 to restrict direction, or to snap to 15°
+                    increments."]
   :handle "handle"}
 
  :renderer.tool.impl.base.edit.type

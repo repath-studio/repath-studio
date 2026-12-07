@@ -259,6 +259,29 @@
   :rx-handle "alça de raio x"
   :ry-handle "alça de raio y"}
 
+ :renderer.element.impl.custom.arc
+ {:label "Arco"
+  :description "Um segmento de uma elipse, representado como um <path>.
+                A forma é definida pelo seu centro, um raio por eixo e os
+                ângulos de início e fim da varredura."
+  :cx "Coordenada horizontal do centro do arco."
+  :cy "Coordenada vertical do centro do arco."
+  :rx "Raio horizontal do arco."
+  :ry "Raio vertical do arco."
+  :start "Ângulo onde o arco começa, em graus."
+  :end "Ângulo onde o arco termina, em graus."
+  :start-handle "alça do ângulo inicial"
+  :end-handle "alça do ângulo final"
+  :rx-handle "alça do raio x"
+  :ry-handle "alça do raio y"
+  :endpoint "ponto final"
+  :shape "Se e como o caminho do arco está fechado: aberto,
+          fechado por uma corda entre os seus extremos, ou fechado
+          com dois raios até ao centro."
+  :shape-open "Aberto"
+  :shape-closed "Fechado"
+  :shape-closed-with-radii "Fechado com dois raios"}
+
  :renderer.element.impl.custom.blob
  {:x "Coordenada horizontal do centro do blob."
   :y "Coordenada vertical do centro do blob."
@@ -471,6 +494,11 @@
  :renderer.tool.impl.extension.core
  {:extensions "Extensões"}
 
+ :renderer.tool.impl.extension.arc
+ {:label "Arco"
+  :create-arc "Criar arco"
+  :arc-radius "raio do arco"}
+
  :renderer.tool.impl.extension.blob
  {:label "Blob"
   :create-blob "Criar blob"
@@ -666,7 +694,8 @@
  {:grid-line "linha de grelha"}
 
  :renderer.tool.impl.base.edit.edit
- {:help-edit [:div "Mantenha %1 para restringir a direção."]
+ {:help-edit [:div "Mantenha %1 para restringir a direção ou ajustar em
+                    incrementos de 15°."]
   :handle "alça"}
 
  :renderer.tool.impl.base.edit.type
