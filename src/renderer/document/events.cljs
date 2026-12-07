@@ -483,19 +483,18 @@
 (rf/reg-event-fx
  ::export
  (fn [{:keys [db]} [_ mime-type]]
-   (let [els (element.handlers/root-children db)
-         svg (utils.element/->svg els)]
-     (case mime-type
-       "image/svg+xml"
-       {::effects/file-save
-        {:data svg
-         :on-error [::app.events/toast-error]
-         :options {:id "export"
-                   :startIn "pictures"
-                   :types [{:accept {"image/svg+xml" [".svg"]}}]}}}
+   (case mime-type
+     "image/svg+xml"
+     {::effects/file-save
+      {:data (document.handlers/->svg db)
+       :on-error [::app.events/toast-error]
+       :options {:id "export"
+                 :startIn "pictures"
+                 :types [{:accept {"image/svg+xml" [".svg"]}}]}}}
 
+     (let [els (element.handlers/root-children db)]
        {::element.effects/export-image
-        {:data svg
+        {:data (utils.element/->svg els)
          :mime-type mime-type
          :size (utils.bounds/->dimensions (utils.element/united-bbox els))
          :on-success [::save-rasterized-image]
@@ -516,8 +515,7 @@
 (rf/reg-event-fx
  ::print
  (fn [{:keys [db]} _]
-   (let [els (element.handlers/root-children db)
-         svg (utils.element/->svg els)]
+   (let [svg (document.handlers/->svg db)]
      (if (app.handlers/desktop? db)
        {::effects/ipc-invoke
         {:channel "print"

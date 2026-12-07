@@ -1,5 +1,6 @@
 (ns renderer.document.handlers
   (:require
+   [clojure.string :as string]
    [config :as config]
    [malli.core :as m]
    [malli.transform :as m.transform]
@@ -15,7 +16,9 @@
    [renderer.frame.handlers :as frame.handlers]
    [renderer.snap.handlers :as snap.handlers]
    [renderer.tool.db :refer [Handle HandleId]]
+   [renderer.utils.bounds :as utils.bounds]
    [renderer.utils.compatibility :as utils.compatibility]
+   [renderer.utils.dom :as utils.dom]
    [renderer.utils.element :as utils.element]
    [renderer.utils.vec :as utils.vec]))
 
@@ -255,6 +258,27 @@
   [document]
   (-> (apply dissoc document config/save-info-keys)
       (pr-str)))
+
+(m/=> ->svg [:-> App string?])
+(defn ->svg
+  [db]
+  (let [els (element.handlers/root-children db)]
+    (if-not (and (= (count els) 1)
+                 (utils.element/svg? (first els)))
+      (utils.element/->svg els)
+      (let [el (first els)
+            [w h] (-> (utils.element/united-bbox els)
+                      utils.bounds/->dimensions)]
+        (utils.element/->string
+         [(update el :attrs
+                  #(cond-> (dissoc % :x :y :transform)
+                     (not (:viewBox %))
+                     (assoc :viewBox (string/join " " [0 0 w h]))
+
+                     :always
+                     (assoc :xmlns utils.dom/svg-ns
+                            :width (str w)
+                            :height (str h))))])))))
 
 (m/=> migrate [:-> map? map?])
 (defn migrate
