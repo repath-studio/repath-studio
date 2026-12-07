@@ -16,6 +16,7 @@
    [renderer.utils.attribute :as utils.attribute]
    [renderer.utils.length :as utils.length]
    [renderer.utils.math :as utils.math]
+   [renderer.utils.path :as utils.path]
    [renderer.utils.svg :as utils.svg]
    [renderer.utils.transform :as utils.transform]))
 
@@ -187,10 +188,11 @@
         center (->> [cx cy]
                     (map utils.attribute/->fixed)
                     (string/join ","))]
-    (case (shape el)
-      "radii" (str "M" center " L" (p start) " " arc " Z")
-      "closed" (str "M" (p start) " " arc " Z")
-      (str "M" (p start) " " arc))))
+    (-> (case (shape el)
+          "radii" (str "M" center " L" (p start) " " arc " Z")
+          "closed" (str "M" (p start) " " arc " Z")
+          (str "M" (p start) " " arc))
+        (utils.path/manipulate nil))))
 
 (defmethod element.hierarchy/bbox :arc
   [el transform]
