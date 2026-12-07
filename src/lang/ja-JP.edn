@@ -463,8 +463,7 @@
 
  :renderer.tool.impl.extension.arc
  {:label "円弧"
-  :create-arc "円弧を作成"
-  :arc-radius "円弧の半径"}
+  :create-arc "円弧を作成"}
 
  :renderer.tool.impl.extension.blob
  {:label "ブロブ"

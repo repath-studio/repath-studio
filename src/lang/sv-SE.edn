@@ -526,8 +526,7 @@
 
  :renderer.tool.impl.extension.arc
  {:label "Båge"
-  :create-arc "Skapa båge"
-  :arc-radius "bågarnas radie"}
+  :create-arc "Skapa båge"}
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"

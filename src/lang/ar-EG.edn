@@ -453,8 +453,7 @@
 
  :renderer.tool.impl.extension.arc
  {:label "قوس"
-  :create-arc "إنشاء قوس"
-  :arc-radius "نصف قطر القوس"}
+  :create-arc "إنشاء قوس"}
 
  :renderer.tool.impl.extension.blob
  {:label "نقطة"

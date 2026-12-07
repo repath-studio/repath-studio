@@ -540,8 +540,7 @@
 
  :renderer.tool.impl.extension.arc
  {:label "Boog"
-  :create-arc "Boog maken"
-  :arc-radius "boogstraal"}
+  :create-arc "Boog maken"}
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"

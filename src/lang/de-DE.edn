@@ -514,8 +514,7 @@
 
  :renderer.tool.impl.extension.arc
  {:label "Kreisbogen"
-  :create-arc "Bogen erstellen"
-  :arc-radius "Bogenradius"}
+  :create-arc "Bogen erstellen"}
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"

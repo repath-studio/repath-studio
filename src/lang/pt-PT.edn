@@ -496,8 +496,7 @@
 
  :renderer.tool.impl.extension.arc
  {:label "Arco"
-  :create-arc "Criar arco"
-  :arc-radius "raio do arco"}
+  :create-arc "Criar arco"}
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"

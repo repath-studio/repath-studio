@@ -495,8 +495,7 @@
 
  :renderer.tool.impl.extension.arc
  {:label "Дуга"
-  :create-arc "Создать дугу"
-  :arc-radius "радиус дуги"}
+  :create-arc "Создать дугу"}
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"

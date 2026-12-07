@@ -492,8 +492,7 @@
 
  :renderer.tool.impl.extension.arc
  {:label "Τόξο"
-  :create-arc "Δημιουργία τόξου"
-  :arc-radius "ακτίνα τόξου"}
+  :create-arc "Δημιουργία τόξου"}
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"

@@ -521,8 +521,7 @@
 
  :renderer.tool.impl.extension.arc
  {:label "Yay"
-  :create-arc "Yay oluştur"
-  :arc-radius "yay yarıçapı"}
+  :create-arc "Yay oluştur"}
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"

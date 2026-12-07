@@ -424,8 +424,7 @@
 
  :renderer.tool.impl.extension.arc
  {:label "圆弧"
-  :create-arc "创建圆弧"
-  :arc-radius "圆弧半径"}
+  :create-arc "创建圆弧"}
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"

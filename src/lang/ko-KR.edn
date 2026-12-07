@@ -482,8 +482,7 @@
 
  :renderer.tool.impl.extension.arc
  {:label "호"
-  :create-arc "호 만들기"
-  :arc-radius "호 반지름"}
+  :create-arc "호 만들기"}
 
  :renderer.tool.impl.extension.blob
  {:label "블롭"
