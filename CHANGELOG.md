@@ -3,6 +3,25 @@
 All notable user facing changes to this project will be documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.4.31] - 2026-12-08
+
+**Added**
+
+- Regular polygon shape and tool [#252](https://github.com/repath-studio/repath-studio/pull/252)
+- Self snapping points [#253](https://github.com/repath-studio/repath-studio/pull/253)
+- Arc shape and tool [#256](https://github.com/repath-studio/repath-studio/pull/256)
+
+**Changed**
+
+- Generalize element transform [#254](https://github.com/repath-studio/repath-studio/pull/254)
+- Tweak mobile status buttons
+
+**Fixed**
+
+- Custom element info popover error
+- Guard against stale pointer states
+- SVG export of single root SVGs
+
 ## [0.4.30] - 2026-11-28
 
 **Added**
