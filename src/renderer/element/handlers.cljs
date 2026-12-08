@@ -892,11 +892,10 @@
 (defn apply-transform
   [db {:keys [id]
        :as el} matrix]
-  (if (utils.element/transformed? el)
-    (attribute.hierarchy/update-attr
-     el :transform
-     (local-matrix db (or (:parent el) id) matrix))
-    (element.hierarchy/transform el (local-matrix db id matrix))))
+  (let [local (local-matrix db (or (:parent el) id) matrix)]
+    (if (utils.element/transformed? el)
+      (attribute.hierarchy/update-attr el :transform local)
+      (element.hierarchy/transform el local))))
 
 (m/=> scale-by-transform [:-> App ElementId Vec2 Vec2 App])
 (defn scale-by-transform
