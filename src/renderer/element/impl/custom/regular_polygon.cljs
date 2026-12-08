@@ -128,13 +128,10 @@
 
 (defmethod element.hierarchy/bbox :regular-polygon
   [el transform]
-  (let [vs (vertices el)
-        xs (map first vs)
-        ys (map second vs)]
-    (utils.transform/aabb transform [(apply min xs)
-                                     (apply min ys)
-                                     (apply max xs)
-                                     (apply max ys)])))
+  (let [pts (mapv (partial utils.transform/point transform) (vertices el))
+        xs (map first pts)
+        ys (map second pts)]
+    [(apply min xs) (apply min ys) (apply max xs) (apply max ys)]))
 
 (defmethod element.hierarchy/centroid :regular-polygon
   [el]
