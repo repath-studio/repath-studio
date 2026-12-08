@@ -100,13 +100,19 @@
         subgrid? @(rf/subscribe [::ruler.subs/render-subgrid? orientation])
         active? @(rf/subscribe [::tool.subs/active?
                                 ::tool.impl.misc.guide/guide])
-        vertical (= orientation :vertical)]
+        vertical (= orientation :vertical)
+        major-sections ruler.handlers/major-sections
+        half-sections (/ major-sections 2)]
     (into [:g]
           (keep-indexed
            (fn [index step]
              (let [adjusted-step (* zoom step)
-                   major? (zero? (rem index ruler.handlers/major-sections))
-                   starting-point (if major? 0 (/ ruler-size 1.3))
+                   major? (zero? (rem index major-sections))
+                   half-major? (zero? (rem index half-sections))
+                   starting-point (cond
+                                    major? 0
+                                    half-major? (/ ruler-size 1.6)
+                                    :else (/ ruler-size 1.3))
                    line [ruler-line {:orientation orientation
                                      :adjusted-step adjusted-step
                                      :size ruler-size
