@@ -140,7 +140,8 @@
      [attribute.views/form-input k v attrs]
      [:> Popover/Root {:modal true}
       [:> Popover/Trigger
-       {:title (i18n.views/t [::pick-angle "Pick angle"])
+       {:disabled (:disabled attrs)
+        :title (i18n.views/t [::pick-angle "Pick angle"])
         :class "form-control-button"}
        [views/icon "degrees"]]
       [:> Popover/Portal
