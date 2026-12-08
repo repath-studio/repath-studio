@@ -46,7 +46,7 @@ jobs:
         uses: DeLaGuardo/setup-clojure@13.7.0
         with:
           cli: 1.12.8.1686
-          clj-kondo: 2026.12.01
+          clj-kondo: 2026.12.07
 
       - name: Cache npm dependencies
         uses: actions/cache@v6
