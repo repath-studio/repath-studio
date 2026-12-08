@@ -1039,6 +1039,7 @@
  :renderer.snap.core
  {:snap "Προσκόλληση"
   :centers "Κέντρο"
+  :centroids "Κεντροειδές"
   :midpoints "Μέση απόσταση"
   :corners "Γωνία"
   :nodes "Κόμβος"

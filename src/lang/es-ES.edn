@@ -1017,6 +1017,7 @@
  :renderer.snap.core
  {:snap "Ajustar"
   :centers "Centros"
+  :centroids "Centrodes"
   :midpoints "Puntos medios"
   :corners "Esquinas"
   :nodes "Nodos"

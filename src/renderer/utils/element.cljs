@@ -183,13 +183,14 @@
 (defn acc-snapping-points
   [el el-transform options]
   (let [points (element.hierarchy/snapping-points el)
-        points (if (contains? options :nodes)
-                 (let [centroid (element.hierarchy/centroid el)]
-                   (cond-> points
-                     centroid
-                     (conj (with-meta centroid
-                             {:label [::centroid "centroid"]}))))
-                 (filter #(-> % meta :axis-only) points))
+        points (cond->> points
+                 (not (contains? options :nodes))
+                 (filter #(-> % meta :axis-only)))
+        centroid (when (contains? options :centroids)
+                   (element.hierarchy/centroid el))
+        points (cond-> points
+                 centroid
+                 (conj (with-meta centroid {:label [::centroid "centroid"]})))
         with-id #(with-meta % (merge (meta %) {:id (:id el)}))
         absolute #(with-meta (utils.transform/point el-transform %) (meta %))]
     (into (mapv (comp with-id absolute) points)

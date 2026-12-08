@@ -1032,6 +1032,7 @@
  :renderer.snap.core
  {:snap "Uitlijnen"
   :centers "Middelpunten"
+  :centroids "Zwaartepunten"
   :midpoints "Middenpunten"
   :corners "Hoeken"
   :nodes "Knooppunten"

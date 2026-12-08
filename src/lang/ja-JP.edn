@@ -964,6 +964,7 @@
  :renderer.snap.core
  {:snap "スナップ"
   :centers "中心"
+  :centroids "重心"
   :midpoints "中点"
   :corners "角"
   :nodes "ノード"

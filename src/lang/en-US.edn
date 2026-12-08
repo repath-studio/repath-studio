@@ -993,6 +993,7 @@
  :renderer.snap.core
  {:snap "Snap"
   :centers "Centers"
+  :centroids "Centroids"
   :midpoints "Midpoints"
   :corners "Corners"
   :nodes "Nodes"

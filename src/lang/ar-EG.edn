@@ -975,6 +975,7 @@
  :renderer.snap.core
  {:snap "التقاط"
   :centers "المراكز"
+  :centroids "المراكز الهندسية"
   :midpoints "نقاط المنتصف"
   :corners "الزوايا"
   :nodes "العقد"

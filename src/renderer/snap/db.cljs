@@ -4,7 +4,8 @@
    [renderer.element.db :refer [ElementId]]))
 
 (def SnapOption
-  [:enum :centers :midpoints :corners :nodes :alignment :grid :guides])
+  [:enum
+   :centers :centroids :midpoints :corners :nodes :alignment :grid :guides])
 
 (def SnapOptions
   [:set SnapOption])
@@ -29,7 +30,9 @@
 (def Snap
   [:map {:closed true}
    [:active {:default true} boolean?]
-   [:options {:default #{:centers :midpoints :corners :alignment :grid :guides}}
+   [:options
+    {:default
+     #{:centers :centroids :midpoints :corners :alignment :grid :guides}}
     SnapOptions]])
 
 (def Snapping

@@ -68,7 +68,7 @@
          nearest-y (rf/subscribe [::snap.subs/nearest-y])]
      (testing "default state"
        (is @active?)
-       (is (= @opts #{:centers :midpoints :corners
+       (is (= @opts #{:centroids :centers :midpoints :corners
                       :alignment :grid :guides}))
        (is (empty? @snapping))
        (is (nil? @nearest-x))
@@ -87,6 +87,7 @@
               (is (not @(rf/subscribe [::snap.subs/option-enabled? option])))
               (rf/dispatch [::snap.events/toggle-option option])
               (is @(rf/subscribe [::snap.subs/option-enabled? option])))
+         :centroids
          :alignment
          :grid
          :guides)))))

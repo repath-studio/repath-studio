@@ -1035,6 +1035,7 @@
  :renderer.snap.core
  {:snap "Einrasten"
   :centers "Zentren"
+  :centroids "Schwerpunkte"
   :midpoints "Mittelpunkte"
   :corners "Ecken"
   :nodes "Knoten"

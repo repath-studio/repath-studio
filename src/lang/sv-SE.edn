@@ -1012,6 +1012,7 @@
  :renderer.snap.core
  {:snap "Fäst"
   :centers "Centrum"
+  :centroids "Tyngdpunkt"
   :midpoints "Mittpunkter"
   :corners "Hörn"
   :nodes "Noder"

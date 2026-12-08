@@ -956,6 +956,7 @@
  :renderer.snap.core
  {:snap "스냅"
   :centers "중심"
+  :centroids "무게중심"
   :midpoints "중점"
   :corners "모서리"
   :nodes "노드"

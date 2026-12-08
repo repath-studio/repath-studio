@@ -10,4 +10,6 @@
                            {:repl-history :shell-output})))]
    [[0 4 30] (fn [app]
                (update-in app [:snap :options] set/union
-                          #{:alignment :grid :guides}))]])
+                          #{:alignment :grid :guides}))]
+   [[0 4 32] (fn [app]
+               (update-in app [:snap :options] set/union #{:centroids}))]])

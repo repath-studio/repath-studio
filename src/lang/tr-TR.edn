@@ -1008,6 +1008,7 @@
  :renderer.snap.core
  {:snap "Yapış"
   :centers "Merkezler"
+  :centroids "Ağırlık merkezleri"
   :midpoints "Orta noktalar"
   :corners "Köşeler"
   :nodes "Düğümler"

@@ -1027,6 +1027,7 @@
  :renderer.snap.core
  {:snap "Magnétisme"
   :centers "Centres"
+  :centroids "Centroïdes"
   :midpoints "Points médians"
   :corners "Coins"
   :nodes "Nœuds"

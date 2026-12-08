@@ -1030,6 +1030,7 @@
  :renderer.snap.core
  {:snap "Aggancia"
   :centers "Centri"
+  :centroids "Centroidi"
   :midpoints "Punti medi"
   :corners "Angoli"
   :nodes "Nodi"

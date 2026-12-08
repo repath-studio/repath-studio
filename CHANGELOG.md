@@ -3,6 +3,21 @@
 All notable user facing changes to this project will be documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+**Added**
+
+- Dedicated centroid snapping option
+
+**Changed**
+
+- Reintroduce half major ruler lines
+
+**Fixed**
+
+- Scale of translated svg
+- Regular polygon bbox
+
 ## [0.4.31] - 2026-12-08
 
 **Added**

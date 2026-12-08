@@ -906,6 +906,7 @@
  :renderer.snap.core
  {:snap "吸附"
   :centers "中心"
+  :centroids "质心"
   :midpoints "中点"
   :corners "角点"
   :nodes "节点"

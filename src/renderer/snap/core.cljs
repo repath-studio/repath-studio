@@ -15,9 +15,16 @@
 (rf/dispatch [::action.events/register-action
               {:id :snap/toggle-centers
                :label [::centers "Centers"]
-               :icon "center"
+               :icon "in-place"
                :event [::snap.events/toggle-option :centers]
                :active [::snap.subs/option-enabled? :centers]}])
+
+(rf/dispatch [::action.events/register-action
+              {:id :snap/toggle-centroids
+               :label [::centroids "Centroids"]
+               :icon "center"
+               :event [::snap.events/toggle-option :centroids]
+               :active [::snap.subs/option-enabled? :centroids]}])
 
 (rf/dispatch [::action.events/register-action
               {:id :snap/toggle-midpoints
@@ -64,7 +71,8 @@
 (rf/dispatch [::action.events/register-action-group
               {:id :snap/options
                :label [::snap-options "Snap options"]
-               :actions [:snap/toggle-centers
+               :actions [:snap/toggle-centroids
+                         :snap/toggle-centers
                          :snap/toggle-midpoints
                          :snap/toggle-corners
                          :snap/toggle-nodes

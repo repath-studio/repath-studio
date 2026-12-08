@@ -1012,6 +1012,7 @@
  :renderer.snap.core
  {:snap "Привязка"
   :centers "Центры"
+  :centroids "Центроиды"
   :midpoints "Средние точки"
   :corners "Углы"
   :nodes "Узлы"
