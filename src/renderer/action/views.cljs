@@ -317,11 +317,11 @@
   (let [action (deref-action action)
         options (deref-action-group options-action-group)]
     (reagent/with-let [open (reagent/atom false)]
-      [:button.button.rounded-sm.items-center.gap-1.justify-items-center
+      [:button.button.rounded-sm.items-center.justify-items-center
        (views/merge-with-class
         {:title (label action)
          :disabled (disabled? action)
-         :class ["active:bg-overlay shrink-0 px-1 flex"
+         :class ["active:bg-overlay shrink-0 px-1 flex gap-2 sm:gap-1"
                  (when (checked? action) "accent")
                  (when @open "bg-overlay!")]
          :on-click (dispatch action)})

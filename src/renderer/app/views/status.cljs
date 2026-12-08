@@ -91,26 +91,24 @@
 
 (defn zoom-button-group
   [zoom]
-  (let [md? @(rf/subscribe [::window.subs/md?])]
-    [views/button-group
-     (-> :zoom/out
-         action.views/deref-action
-         (assoc :icon "minus")
-         action.views/icon-button)
+  [views/button-group
+   (-> :zoom/out
+       action.views/deref-action
+       (assoc :icon "minus")
+       action.views/icon-button)
 
-     (-> :zoom/in
-         action.views/deref-action
-         (assoc :icon "plus")
-         action.views/icon-button)
+   (-> :zoom/in
+       action.views/deref-action
+       (assoc :icon "plus")
+       action.views/icon-button)
 
-     (when md?
-       [:div.flex.hidden.items-center
-        {:class "@7xl/toolbar:flex"
-         :dir "ltr"}
-        [zoom-input zoom]
-        [:div.px-2.flex.items-center.font-mono "%"]])
+   [:div.flex.hidden.items-center
+    {:class "@7xl/toolbar:flex"
+     :dir "ltr"}
+    [zoom-input zoom]
+    [:div.px-2.flex.items-center.font-mono "%"]]
 
-     (when md? [zoom-menu])]))
+   [zoom-menu]])
 
 (defn color-picker
   [props & children]
@@ -206,7 +204,8 @@
         active-tool @(rf/subscribe [::tool.subs/cached-or-active])
         help-message @(rf/subscribe [::tool.subs/help])
         help-bar @(rf/subscribe [::app.subs/help-bar])
-        sm? @(rf/subscribe [::window.subs/sm?])]
+        sm? @(rf/subscribe [::window.subs/sm?])
+        md? @(rf/subscribe [::window.subs/md?])]
     [views/toolbar
      {:class "bg-primary relative justify-center md:justify-start py-2 md:py-1
               gap-2 md:gap-1 @container/toolbar overflow-hidden"}
@@ -235,6 +234,6 @@
                     [action.views/radio-icon-button action])))
           (into [:<>]))
      [action.views/button-with-options :snap/toggle :snap/options]
-     [zoom-button-group zoom]
+     (when md? [zoom-button-group zoom])
      [coordinates]
      [timeline.views/time-bar]]))
