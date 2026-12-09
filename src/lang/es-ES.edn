@@ -160,7 +160,8 @@
   :ungroup "Desagrupar"
   :unlock "Desbloquear"
   :explode "Descomponer"
-  :add-motion-path "Añadir trayectoria de movimiento"}
+  :add-motion-path "Añadir trayectoria de movimiento"
+  :apply-easing "Aplicar suavizado"}
 
  :renderer.element.impl.animation.animate
  {:label "Animar"
@@ -965,7 +966,19 @@
   :image "Imagen"
   :path "Trazado"
   :select "Seleccionar"
-  :convert "Convertir"}
+  :convert "Convertir"
+  :ease-linear "Lineal"
+  :ease "Suave"
+  :ease-in-quad "Cuadrática (Entrada)"
+  :ease-out-quad "Cuadrática (Salida)"
+  :ease-in-out-quad "Cuadrática (Entrada y Salida)"
+  :ease-in-cubic "Cúbica (Entrada)"
+  :ease-out-cubic "Cúbica (Salida)"
+  :ease-in-out-cubic "Cúbica (Entrada y Salida)"
+  :ease-in-sine "Sinusoidal (Entrada)"
+  :ease-out-sine "Sinusoidal (Salida)"
+  :ease-in-out-sine "Sinusoidal (Entrada y Salida)"
+  :easing "Suavizado"}
 
  :renderer.error.core
  {:report-errors "Reportar errores automáticamente"}

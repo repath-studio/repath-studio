@@ -180,7 +180,8 @@
     (->> [:edit/clipboard
           :object/grouping
           :object/locking
-          :object/animate]
+          :object/animate
+          :animate/easing]
          (map (comp :actions action.views/deref-action-group))
          (interpose {:type :separator})
          (flatten)

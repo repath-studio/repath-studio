@@ -162,7 +162,8 @@
   :ungroup "Dégrouper"
   :unlock "Déverrouiller"
   :explode "Dissocier"
-  :add-motion-path "Ajouter un chemin de mouvement"}
+  :add-motion-path "Ajouter un chemin de mouvement"
+  :apply-easing "Appliquer l'assouplissement"}
 
  :renderer.element.impl.animation.animate
  {:label "Animer"
@@ -975,7 +976,19 @@
   :image "Image"
   :path "Tracé"
   :select "Sélectionner"
-  :convert "Convertir"}
+  :convert "Convertir"
+  :ease-linear "Linéaire"
+  :ease "Ease"
+  :ease-in-quad "Quadratique (Entrée)"
+  :ease-out-quad "Quadratique (Sortie)"
+  :ease-in-out-quad "Quadratique (Entrée-Sortie)"
+  :ease-in-cubic "Cubique (Entrée)"
+  :ease-out-cubic "Cubique (Sortie)"
+  :ease-in-out-cubic "Cubique (Entrée-Sortie)"
+  :ease-in-sine "Sinusoïdale (Entrée)"
+  :ease-out-sine "Sinusoïdale (Sortie)"
+  :ease-in-out-sine "Sinusoïdale (Entrée-Sortie)"
+  :easing "Assouplissement"}
 
  :renderer.error.core
  {:report-errors "Signaler les erreurs automatiquement"}

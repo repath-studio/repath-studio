@@ -161,7 +161,8 @@
   :ungroup "グループ解除"
   :unlock "ロック解除"
   :explode "分解"
-  :add-motion-path "モーションパスを追加"}
+  :add-motion-path "モーションパスを追加"
+  :apply-easing "イージングを適用"}
 
  :renderer.element.impl.animation.animate
  {:label "アニメーション"
@@ -912,7 +913,19 @@
   :image "画像"
   :path "パス"
   :select "選択"
-  :convert "変換"}
+  :convert "変換"
+  :ease-linear "リニア"
+  :ease "イーズ"
+  :ease-in-quad "二次イーズイン"
+  :ease-out-quad "二次イーズアウト"
+  :ease-in-out-quad "二次イーズインアウト"
+  :ease-in-cubic "キュービックイーズイン"
+  :ease-out-cubic "キュービックイーズアウト"
+  :ease-in-out-cubic "キュービックイーズインアウト"
+  :ease-in-sine "サインイーズイン"
+  :ease-out-sine "サインイーズアウト"
+  :ease-in-out-sine "サインイーズインアウト"
+  :easing "イージング"}
 
  :renderer.error.core
  {:report-errors "エラーを自動的に報告"}

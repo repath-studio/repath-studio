@@ -160,7 +160,8 @@
   :ungroup "그룹 해제"
   :unlock "잠금 해제"
   :explode "분해"
-  :add-motion-path "모션 패스 추가"}
+  :add-motion-path "모션 패스 추가"
+  :apply-easing "이징 적용"}
 
  :renderer.element.impl.animation.animate
  {:label "애니메이션"
@@ -904,7 +905,19 @@
   :image "이미지"
   :path "패스"
   :select "선택"
-  :convert "변환"}
+  :convert "변환"
+  :ease-linear "선형"
+  :ease "일반"
+  :ease-in-quad "2차 인"
+  :ease-out-quad "2차 아웃"
+  :ease-in-out-quad "2차 인아웃"
+  :ease-in-cubic "3차 인"
+  :ease-out-cubic "3차 아웃"
+  :ease-in-out-cubic "3차 인아웃"
+  :ease-in-sine "사인 인"
+  :ease-out-sine "사인 아웃"
+  :ease-in-out-sine "사인 인아웃"
+  :easing "이징"}
 
  :renderer.error.core
  {:report-errors "오류 자동 보고"}

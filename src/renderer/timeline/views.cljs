@@ -75,6 +75,16 @@
          {:class "select-scroll-button"}
          [views/icon "chevron-down"]]]]]]))
 
+(defn easing-dropdown
+  []
+  (let [action-group (action.views/deref-action-group :animate/easing)]
+    [views/dropdown
+     [:button.button.flex.gap-1.px-2.items-center.justify-center.rounded-sm
+      {:disabled (action.views/disabled? action-group)}
+      (action.views/label action-group)
+      [views/icon "chevron-down"]]
+     (mapv action.views/dropdown-menu-item (:actions action-group))]))
+
 (defn toolbar
   [timeline-ref]
   (let [tm @(rf/subscribe [::timeline.subs/time])
@@ -109,7 +119,9 @@
       {:class "@3xl/toolbar:flex"}
       [:span.v-divider]
       [action.views/switch :timeline/toggle-grid-snap]
-      [action.views/switch :timeline/toggle-guide-snap]]
+      [action.views/switch :timeline/toggle-guide-snap]
+      [:span.v-divider]
+      [easing-dropdown]]
      [:div.flex-1]
      (when md? [panel.views/close-button :timeline])]))
 
@@ -181,6 +193,7 @@
         :onClickActionOnly select-action!}]]
      [:> ContextMenu/Portal
       (->> [:object/locking
+            :animate/easing
             :object/entity]
            (map (comp :actions action.views/deref-action-group))
            (interpose {:type :separator})

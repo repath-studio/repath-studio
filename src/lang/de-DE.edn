@@ -162,7 +162,8 @@
   :ungroup "Gruppierung aufheben"
   :unlock "Entsperren"
   :explode "Zerlegen"
-  :add-motion-path "Bewegungspfad hinzufügen"}
+  :add-motion-path "Bewegungspfad hinzufügen"
+  :apply-easing "Easing anwenden"}
 
  :renderer.element.impl.animation.animate
  {:label "Animieren"
@@ -983,7 +984,19 @@
   :image "Bild"
   :path "Pfad"
   :select "Auswählen"
-  :convert "Konvertieren"}
+  :convert "Konvertieren"
+  :ease-linear "Linear"
+  :ease "Ease"
+  :ease-in-quad "Quadratisch (Ein)"
+  :ease-out-quad "Quadratisch (Aus)"
+  :ease-in-out-quad "Quadratisch (Ein-Aus)"
+  :ease-in-cubic "Kubisch (Ein)"
+  :ease-out-cubic "Kubisch (Aus)"
+  :ease-in-out-cubic "Kubisch (Ein-Aus)"
+  :ease-in-sine "Sinus (Ein)"
+  :ease-out-sine "Sinus (Aus)"
+  :ease-in-out-sine "Sinus (Ein-Aus)"
+  :easing "Easing"}
 
  :renderer.error.core
  {:report-errors "Fehler automatisch melden"}

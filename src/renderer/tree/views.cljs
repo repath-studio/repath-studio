@@ -390,6 +390,7 @@
           :object/grouping
           :object/locking
           :object/animate
+          :animate/easing
           :object/entity]
          (map (comp :actions action.views/deref-action-group))
          (interpose {:type :separator})

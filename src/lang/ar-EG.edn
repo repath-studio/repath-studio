@@ -159,7 +159,8 @@
   :ungroup "إلغاء التجميع"
   :unlock "إلغاء القفل"
   :explode "تفكيك"
-  :add-motion-path "إضافة مسار الحركة"}
+  :add-motion-path "إضافة مسار الحركة"
+  :apply-easing "تطبيق التنعيم"}
 
  :renderer.element.impl.animation.animate
  {:label "تحريك"
@@ -923,7 +924,19 @@
   :image "صورة"
   :path "مسار"
   :select "تحديد"
-  :convert "تحويل"}
+  :convert "تحويل"
+  :ease-linear "خطي"
+  :ease "ناعم"
+  :ease-in-quad "تربيعية (دخول)"
+  :ease-out-quad "تربيعية (خروج)"
+  :ease-in-out-quad "تربيعية (دخول وخروج)"
+  :ease-in-cubic "تكعيبية (دخول)"
+  :ease-out-cubic "تكعيبية (خروج)"
+  :ease-in-out-cubic "تكعيبية (دخول وخروج)"
+  :ease-in-sine "جيبية (دخول)"
+  :ease-out-sine "جيبية (خروج)"
+  :ease-in-out-sine "جيبية (دخول وخروج)"
+  :easing "تنعيم"}
 
  :renderer.error.core
  {:report-errors "الإبلاغ عن الأخطاء تلقائياً"}

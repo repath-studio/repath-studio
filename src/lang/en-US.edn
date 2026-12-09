@@ -154,7 +154,8 @@
   :stroke-to-path "Stroke to path"
   :ungroup "Ungroup"
   :unlock "Unlock"
-  :add-motion-path "Add motion path"}
+  :add-motion-path "Add motion path"
+  :apply-easing "Apply easing"}
 
  :renderer.element.impl.animation.animate
  {:label "Animate"
@@ -941,7 +942,19 @@
   :image "Image"
   :path "Path"
   :select "Select"
-  :convert "Convert"}
+  :convert "Convert"
+  :ease-linear "Linear"
+  :ease "Ease"
+  :ease-in-quad "Quadratic In"
+  :ease-out-quad "Quadratic Out"
+  :ease-in-out-quad "Quadratic In-Out"
+  :ease-in-cubic "Cubic In"
+  :ease-out-cubic "Cubic Out"
+  :ease-in-out-cubic "Cubic In-Out"
+  :ease-in-sine "Sinusoidal In"
+  :ease-out-sine "Sinusoidal Out"
+  :ease-in-out-sine "Sinusoidal In-Out"
+  :easing "Easing"}
 
  :renderer.error.core
  {:report-errors "Report errors automatically"}

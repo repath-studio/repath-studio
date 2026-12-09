@@ -157,7 +157,8 @@
   :ungroup "取消成组"
   :unlock "解锁"
   :explode "分解"
-  :add-motion-path "添加运动路径"}
+  :add-motion-path "添加运动路径"
+  :apply-easing "应用缓动"}
 
  :renderer.element.impl.animation.animate
  {:label "动画"
@@ -854,7 +855,19 @@
   :image "图像"
   :path "路径"
   :select "选择"
-  :convert "转换"}
+  :convert "转换"
+  :ease-linear "线性"
+  :ease "正常"
+  :ease-in-quad "二次缓入"
+  :ease-out-quad "二次缓出"
+  :ease-in-out-quad "二次缓入缓出"
+  :ease-in-cubic "三次缓入"
+  :ease-out-cubic "三次缓出"
+  :ease-in-out-cubic "三次缓入缓出"
+  :ease-in-sine "正弦缓入"
+  :ease-out-sine "正弦缓出"
+  :ease-in-out-sine "正弦缓入缓出"
+  :easing "缓动"}
 
  :renderer.error.core
  {:report-errors "自动报告错误"}

@@ -160,7 +160,8 @@
   :ungroup "Разгруппировать"
   :unlock "Разблокировать"
   :explode "Разобрать"
-  :add-motion-path "Добавить траекторию движения"}
+  :add-motion-path "Добавить траекторию движения"
+  :apply-easing "Применить плавность"}
 
  :renderer.element.impl.animation.animate
  {:label "Анимировать"
@@ -960,7 +961,19 @@
   :image "Изображение"
   :path "Контур"
   :select "Выделение"
-  :convert "Конвертировать"}
+  :convert "Конвертировать"
+  :ease-linear "Линейная"
+  :ease "Обычная"
+  :ease-in-quad "Квадратичная (вход)"
+  :ease-out-quad "Квадратичная (выход)"
+  :ease-in-out-quad "Квадратичная (вход-выход)"
+  :ease-in-cubic "Кубическая (вход)"
+  :ease-out-cubic "Кубическая (выход)"
+  :ease-in-out-cubic "Кубическая (вход-выход)"
+  :ease-in-sine "Синусоидальная (вход)"
+  :ease-out-sine "Синусоидальная (выход)"
+  :ease-in-out-sine "Синусоидальная (вход-выход)"
+  :easing "Плавность"}
 
  :renderer.error.core
  {:report-errors "Сообщать об ошибках автоматически"}

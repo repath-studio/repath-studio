@@ -64,6 +64,12 @@
           :label
           i18n.views/t))
 
+(defn icon
+  [action & {:as props}]
+  (some-> action
+          :icon
+          (views/icon props)))
+
 (defn deref-action
   [action]
   (when-let [action (cond-> action
@@ -233,8 +239,7 @@
         {:class "menu-item-indicator"}
         [views/icon "checkmark"]]
        [:div.flex.items-center.gap-2
-        (when (:icon action)
-          [views/icon (:icon action)])
+        [icon action]
         [label action]]
        [shortcuts action]]
 
@@ -245,8 +250,7 @@
                                 :disabled (disabled? action)}
                                props)
        [:div.flex.items-center.gap-2
-        (when (:icon action)
-          [views/icon (:icon action)])
+        [icon action]
         [label action]]
        [shortcuts action]])))
 
@@ -325,7 +329,7 @@
                  (when (checked? action) "accent")
                  (when @open "bg-overlay!")]
          :on-click (dispatch action)})
-       [views/icon (:icon action)]
+       [icon action]
        [:> DropdownMenu/Root
         {:on-open-change #(reset! open %)}
         [:> DropdownMenu/Trigger
