@@ -44,6 +44,8 @@
         ["leaved-fullscreen" [::window.events/set-fullscreen false]]
         ["minimized" [::window.events/set-minimized true]]
         ["restored" [::window.events/set-minimized false]]
+        ["focused" [::window.events/set-focused true]]
+        ["blurred" [::window.events/set-focused false]]
         ["update-available" [::update-available]]
         ["document-opened-from-args" [::document.events/load-from-args]]]
        (mapv (partial vector ::effects/ipc-on))))
@@ -149,12 +151,11 @@
                [:dispatch [::i18n.events/set-lang-attrs]]
                [:dispatch [::shell.events/init]]
                [:dispatch [::document.events/open-from-args]]
-               ;; We initialize values that might flicker the view before this.
-               [:dispatch [::set-loading false]]
+               ;; We initialize values that might flicker the view before this
+               ;; and flush to render once so we can get the canvas size.
+               [:dispatch ^:flush-dom [::set-loading false]]
                [::app.effects/hide-splash-screen]
                [::effects/ipc-send ["initialized"]]
-               ;; We flush to render once so we can get the canvas size.
-               [:dispatch ^:flush-dom [::window.events/update-focused]]
                [::theme.effects/add-listener [::theme.events/set-native-mode]]
                [::app.effects/setup-paper]
                ;; The status bar needs to be updated later for some reason.
