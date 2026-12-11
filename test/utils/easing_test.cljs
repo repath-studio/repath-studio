@@ -52,9 +52,9 @@
                          (and (= (count splines) (dec n))
                               (every? #(= 4 (count (string/split % #" ")))
                                       splines))))
-                     utils.easing/easings) 2 3 5))
+                     utils.easing/spline-presets) 2 3 5))
 
   (testing "every preset is a bezier with control points in [0,1]"
     (is (every? #(and (= 4 (count %))
                       (every? (fn [v] (<= 0 v 1)) %))
-                (vals utils.easing/easings)))))
+                (vals utils.easing/spline-presets)))))

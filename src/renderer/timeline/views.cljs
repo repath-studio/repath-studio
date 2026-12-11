@@ -37,8 +37,9 @@
   [editor-ref]
   (let [speed @(rf/subscribe [::timeline.subs/speed])]
     [:div.inline-flex.items-center.gap-2
-     [:label.hidden.md:block
-      {:for "animation-speed"}
+     [:label.hidden
+      {:class "@4xl/toolbar:flex"
+       :for "animation-speed"}
       (i18n.views/t [::speed "Speed"])]
      [:> Select/Root
       {:value speed
@@ -80,7 +81,8 @@
   (let [action-group (action.views/deref-action-group :animate/easing)]
     [views/dropdown
      [:button.button.flex.gap-1.px-2.items-center.justify-center.rounded-sm
-      {:disabled (action.views/disabled? action-group)}
+      {:class "bg-overlay"
+       :disabled (action.views/disabled? action-group)}
       (action.views/label action-group)
       [views/icon "chevron-down"]]
      (mapv action.views/dropdown-menu-item (:actions action-group))]))
@@ -113,15 +115,14 @@
      [action.views/tooltip-icon-button :timeline/toggle-replay]
      [speed-select timeline-ref]
      [:span.font-mono.px-2 time-formatted]
-     [:span.v-divider]
      [action.views/tooltip-icon-button :timeline/toggle-fit-duration]
      [:div.gap-1.h-full.hidden
       {:class "@3xl/toolbar:flex"}
       [:span.v-divider]
       [action.views/switch :timeline/toggle-grid-snap]
       [action.views/switch :timeline/toggle-guide-snap]
-      [:span.v-divider]
-      [easing-dropdown]]
+      [:span.v-divider]]
+     [easing-dropdown]
      [:div.flex-1]
      (when md? [panel.views/close-button :timeline])]))
 
@@ -193,7 +194,6 @@
         :onClickActionOnly select-action!}]]
      [:> ContextMenu/Portal
       (->> [:object/locking
-            :animate/easing
             :object/entity]
            (map (comp :actions action.views/deref-action-group))
            (interpose {:type :separator})

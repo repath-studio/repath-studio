@@ -10,7 +10,10 @@
 (hierarchy/derive! :begin ::clock-value)
 (hierarchy/derive! :end ::clock-value)
 
-(defmethod attribute.hierarchy/initial ::clock-value [_tag _attr] 0)
+(defmethod attribute.hierarchy/initial [::element.hierarchy/animation
+                                        ::clock-value]
+  [_tag _attr]
+  "0s")
 
 (defmethod attribute.hierarchy/update-attr [::element.hierarchy/animation
                                             ::clock-value]

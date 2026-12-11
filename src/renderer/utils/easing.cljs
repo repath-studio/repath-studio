@@ -5,7 +5,7 @@
    [malli.core :as m]
    [renderer.utils.attribute :as utils.attribute]))
 
-(def easings
+(def spline-presets
   {:ease [0.25 0.1 0.25 1]
    :ease-in-quad [0.11 0 0.5 0]
    :ease-out-quad [0.5 1 0.89 1]
@@ -18,7 +18,7 @@
    :ease-in-out-sine [0.37 0 0.63 1]})
 
 (def EasingFunction
-  (into [:enum :linear] (keys easings)))
+  (into [:enum :linear] (keys spline-presets)))
 
 (m/=> values-count [:-> [:maybe string?] pos-int?])
 (defn values-count
@@ -38,5 +38,8 @@
   "The easing's Bézier control points, repeated once per interpolation interval.
    https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/keySplines"
   [easing n]
-  (let [spline (string/join " " (map utils.attribute/->fixed (easings easing)))]
-    (string/join ";" (repeat (dec n) spline))))
+  (->> (spline-presets easing)
+       (map utils.attribute/->fixed)
+       (string/join " ")
+       (repeat (dec n))
+       (string/join ";")))

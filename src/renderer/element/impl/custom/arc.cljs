@@ -21,16 +21,17 @@
    [renderer.utils.transform :as utils.transform]))
 
 (hierarchy/derive! :arc ::element.hierarchy/custom)
-(hierarchy/derive! :start ::attribute.impl.angle/angle)
-(hierarchy/derive! :end ::attribute.impl.angle/angle)
+
+(hierarchy/derive! :arc/start ::attribute.impl.angle/angle)
+(hierarchy/derive! :arc/end ::attribute.impl.angle/angle)
 
 (defn start-angle
   [el]
-  (or (-> el :attrs :start utils.transform/->number) 15))
+  (or (-> el :attrs :arc/start utils.transform/->number) 15))
 
 (defn end-angle
   [el]
-  (or (-> el :attrs :end utils.transform/->number) 255))
+  (or (-> el :attrs :arc/end utils.transform/->number) 255))
 
 (defn arc-sweep
   [el]
@@ -63,7 +64,7 @@
 
 (defn shape
   [el]
-  (or (-> el :attrs :shape) "open"))
+  (or (-> el :attrs :arc/shape) "open"))
 
 (defmethod attribute.hierarchy/description [:arc :cx]
   []
@@ -81,32 +82,32 @@
   []
   [::ry "Vertical radius of the arc."])
 
-(defmethod attribute.hierarchy/description [:arc :start]
+(defmethod attribute.hierarchy/description [:arc :arc/start]
   []
   [::start "Angle where the arc starts, in degrees."])
 
-(defmethod attribute.hierarchy/description [:arc :end]
+(defmethod attribute.hierarchy/description [:arc :arc/end]
   []
   [::end "Angle where the arc ends, in degrees."])
 
-(defmethod attribute.hierarchy/initial [:arc :start]
+(defmethod attribute.hierarchy/initial [:arc :arc/start]
   []
   "15")
 
-(defmethod attribute.hierarchy/initial [:arc :end]
+(defmethod attribute.hierarchy/initial [:arc :arc/end]
   []
   "255")
 
-(defmethod attribute.hierarchy/description [:arc :shape]
+(defmethod attribute.hierarchy/description [:arc :arc/shape]
   []
   [::shape "Whether and how the arc's path is closed: open, closed by a chord
             between its endpoints, or closed with two radii to the center."])
 
-(defmethod attribute.hierarchy/initial [:arc :shape]
+(defmethod attribute.hierarchy/initial [:arc :arc/shape]
   []
   "open")
 
-(defmethod attribute.hierarchy/form-element [:arc :shape]
+(defmethod attribute.hierarchy/form-element [:arc :arc/shape]
   [_ k v attrs]
   [attribute.views/select-input k v
    (merge attrs
@@ -133,14 +134,13 @@
                   defined by its center, a radius per axis, and the start and
                   end angles of the sweep."]
    :ratio-locked true
-   :attrs [:shape
+   :attrs [:arc/shape
            :cx
            :cy
            :rx
            :ry
-           :start
-           :end
-           :shape
+           :arc/start
+           :arc/end
            :fill
            :stroke
            :stroke-width
@@ -224,14 +224,14 @@
       :label [::start-handle "start angle handle"]
       :parent (:id el)
       :position (point params (start-angle el))
-      :id :start}
+      :id :arc/start}
      {:type :handle
       :action :edit
       :rounded true
       :label [::end-handle "end angle handle"]
       :parent (:id el)
       :position (point params (end-angle el))
-      :id :end}
+      :id :arc/end}
      {:type :handle
       :action :edit
       :label [::rx-handle "x radius handle"]
@@ -262,17 +262,17 @@
   (let [params (arc-params el)
         center (subvec params 0 2)]
     (case handle
-      :start
+      :arc/start
       (attribute.hierarchy/update-attr
-       el :start
+       el :arc/start
        (constantly
         (drag-angle params center
                     (utils.math/v-add (point params (start-angle el)) [x y])
                     lock?)))
 
-      :end
+      :arc/end
       (attribute.hierarchy/update-attr
-       el :end
+       el :arc/end
        (constantly
         (let [angle (drag-angle
                      params center
@@ -365,9 +365,9 @@
         end' (angle (end-angle el))]
     (-> el
         (attribute.hierarchy/update-attr
-         :start (constantly (if mirror? end' start')))
+         :arc/start (constantly (if mirror? end' start')))
         (attribute.hierarchy/update-attr
-         :end (constantly (if mirror? start' end'))))))
+         :arc/end (constantly (if mirror? start' end'))))))
 
 (defmethod element.hierarchy/transform :arc
   [el matrix]

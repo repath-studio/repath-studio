@@ -24,7 +24,7 @@
  ::active-shape?
  :<- [::document.subs/attr :arc/shape]
  (fn [shape [_ v]]
-   (= (or shape (utils.attribute/initial-memo :arc :shape)) v)))
+   (= (or shape (utils.attribute/initial-memo :arc :arc/shape)) v)))
 
 (defmethod tool.hierarchy/tool-options ::arc
   []
@@ -41,7 +41,9 @@
         [rx ry] (->> [(abs (- x offset-x)) (abs (- y offset-y))]
                      (mapv utils.attribute/->fixed))
         shape (or (document.handlers/attr db :arc/shape)
-                  (utils.attribute/initial-memo :arc :shape))]
+                  (utils.attribute/initial-memo :arc :arc/shape))
+        start (utils.attribute/initial-memo :arc :arc/start)
+        end (utils.attribute/initial-memo :arc :arc/end)]
     (-> db
         (tool.handlers/set-state :create)
         (element.handlers/add
@@ -53,9 +55,9 @@
                          :cy y
                          :rx rx
                          :ry ry
-                         :start (utils.attribute/initial-memo :arc :start)
-                         :end (utils.attribute/initial-memo :arc :end)
-                         :shape shape})}))))
+                         :arc/start start
+                         :arc/end end
+                         :arc/shape shape})}))))
 
 (defn update-el
   [db e]
