@@ -19,6 +19,11 @@ jobs:
   test-electron:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          fetch-tags: true
       - name: Setup
         uses: ./.github/actions/setup-app
       - name: Test (Electron)
@@ -27,6 +32,11 @@ jobs:
   test-renderer:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          fetch-tags: true
       - name: Setup
         uses: ./.github/actions/setup-app
       - name: Test (Chromium)
@@ -35,6 +45,11 @@ jobs:
   build-web:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          fetch-tags: true
       - name: Setup
         uses: ./.github/actions/setup-app
       - name: Build

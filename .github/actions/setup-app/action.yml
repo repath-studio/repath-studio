@@ -1,7 +1,7 @@
 name: Setup app environment
 description: >
-  Checkout, Node, Java, Clojure, dependency caches, and npm install
-  shared by all Repath Studio build workflows.
+  Node, Java, Clojure, dependency caches, and npm install shared by all
+  Repath Studio build workflows. Callers must run actions/checkout first.
 
 inputs:
   gradle-cache:
@@ -16,13 +16,6 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Check out Git repository
-      uses: actions/checkout@v7
-      with:
-        persist-credentials: false
-        fetch-depth: 0
-        fetch-tags: true
-
     - name: Install Node.js
       uses: actions/setup-node@v7
       with:
