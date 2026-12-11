@@ -39,7 +39,7 @@
                          (apply twMerge)))))
 
 (defn icon
-  [id props]
+  [id & {:as props}]
   (when-let [path (icon.views/path id)]
     [:svg (merge-with-class {:class "fill-current"
                              :viewBox "0 0 17 17"
@@ -55,7 +55,7 @@
                            props) k])
 
 (defn icon-button
-  [icon-name props]
+  [icon-name {:as props}]
   [:button
    (merge-with-class {:class ["button flex justify-center rounded-sm"
                               "items-center"]}
@@ -160,6 +160,22 @@
 
 (defn dropdownmenu-arrow []
   [:> DropdownMenu/Arrow {:class "fill-primary stroke-border"}])
+
+(defn dropdown
+  [trigger-content dropdown-items & {:as content-props}]
+  [:> DropdownMenu/Root
+   [:> DropdownMenu/Trigger {:as-child true} trigger-content]
+   [:> DropdownMenu/Portal
+    (into [:> DropdownMenu/Content
+           (merge {:side "bottom"
+                   :align "start"
+                   :position "popper"
+                   :class "menu-content rounded-sm select-content"
+                   :on-key-down #(.stopPropagation %)
+                   :on-escape-key-down #(.stopPropagation %)}
+                  content-props)
+           [dropdownmenu-arrow]]
+          dropdown-items)]])
 
 (defn select-arrow []
   [:> Select/Arrow {:class "fill-primary stroke-border"}])

@@ -421,6 +421,12 @@
              parent-els))))
 
 (rf/reg-event-db
+ ::set-easing
+ [(finalize [::apply-easing "Apply easing"])]
+ (fn [db [_ easing]]
+   (element.handlers/set-easing db easing)))
+
+(rf/reg-event-db
  ::set-parent
  [(finalize [::set-parent "Set parent"])]
  (fn [db [_ parent-id]]

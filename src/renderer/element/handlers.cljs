@@ -19,6 +19,7 @@
    [renderer.tool.db :refer [Handle HandleId]]
    [renderer.utils.attribute :as utils.attribute]
    [renderer.utils.bounds :as utils.bounds]
+   [renderer.utils.easing :as utils.easing :refer [EasingFunction]]
    [renderer.utils.element :as utils.element]
    [renderer.utils.extra :refer [rpartial]]
    [renderer.utils.math :as utils.math]
@@ -478,14 +479,14 @@
 
 (m/=> dissoc-attr [:function
                    [:-> App keyword? App]
-                   [:-> App ElementId keyword? App]])
+                   [:-> App ElementId [:* keyword?] App]])
 (defn dissoc-attr
   ([db k]
    (reduce (rpartial dissoc-attr k) db (selected-ids db)))
-  ([db id k]
+  ([db id & ks]
    (cond-> db
      (not (locked? db id))
-     (-> (update-prop id :attrs dissoc k)
+     (-> (update-prop id :attrs #(apply dissoc % ks))
          (refresh-bbox id)))))
 
 (m/=> assoc-attr [:function
@@ -1349,6 +1350,28 @@
    (reduce select (add db {:tag tag
                            :attrs attrs
                            :parent id}) (selected-ids db))))
+
+(m/=> set-easing [:-> App EasingFunction App])
+(defn set-easing
+  [db easing]
+  (transduce (comp (selected) (filter utils.element/animation?))
+             (completing
+              (fn [db {:keys [id tag attrs]}]
+                (let [n (utils.easing/values-count (:values attrs))]
+                  (if (= easing :linear)
+                    (dissoc-attr db id
+                                 :calcMode :keyTimes :keySplines :keyPoints)
+                    (cond-> db
+                      :always
+                      (-> (set-attr id :calcMode "spline")
+                          (set-attr id :keyTimes (utils.easing/->even-spaced n))
+                          (set-attr id :keySplines
+                                    (utils.easing/->key-splines easing n)))
+
+                      (= tag :animateMotion)
+                      (set-attr id :keyPoints
+                                (utils.easing/->even-spaced n)))))))
+             db (entities db)))
 
 (m/=> paste-styles [:function
                     [:-> App map? App]

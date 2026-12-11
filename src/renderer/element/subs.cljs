@@ -122,6 +122,11 @@
  :-> (comp boolean seq rest))
 
 (rf/reg-sub
+ ::some-selected-animation?
+ :<- [::selected]
+ :-> (comp boolean (partial some utils.element/animation?)))
+
+(rf/reg-sub
  ::edit-attributes
  :<- [::selected]
  :-> utils.element/edit-attributes)

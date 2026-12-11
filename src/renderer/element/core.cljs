@@ -566,3 +566,97 @@
                :label [::convert "Convert"]
                :actions [:object/to-path
                          :object/stroke-to-path]}])
+
+(rf/dispatch [::action.events/register-action
+              {:id :animate/ease-linear
+               :icon "ease-linear"
+               :label [::ease-linear "Linear"]
+               :event [::element.events/set-easing :linear]
+               :enabled [::element.subs/some-selected-animation?]}])
+
+(rf/dispatch [::action.events/register-action
+              {:id :animate/ease
+               :icon "ease"
+               :label [::ease "Ease"]
+               :event [::element.events/set-easing :ease]
+               :enabled [::element.subs/some-selected-animation?]}])
+
+(rf/dispatch [::action.events/register-action
+              {:id :animate/ease-in-quad
+               :icon "ease-in-quad"
+               :label [::ease-in-quad "Quadratic In"]
+               :event [::element.events/set-easing :ease-in-quad]
+               :enabled [::element.subs/some-selected-animation?]}])
+
+(rf/dispatch [::action.events/register-action
+              {:id :animate/ease-out-quad
+               :icon "ease-out-quad"
+               :label [::ease-out-quad "Quadratic Out"]
+               :event [::element.events/set-easing :ease-out-quad]
+               :enabled [::element.subs/some-selected-animation?]}])
+
+(rf/dispatch [::action.events/register-action
+              {:id :animate/ease-in-out-quad
+               :icon "ease-in-out-quad"
+               :label [::ease-in-out-quad "Quadratic In-Out"]
+               :event [::element.events/set-easing :ease-in-out-quad]
+               :enabled [::element.subs/some-selected-animation?]}])
+
+(rf/dispatch [::action.events/register-action
+              {:id :animate/ease-in-cubic
+               :icon "ease-in-cubic"
+               :label [::ease-in-cubic "Cubic In"]
+               :event [::element.events/set-easing :ease-in-cubic]
+               :enabled [::element.subs/some-selected-animation?]}])
+
+(rf/dispatch [::action.events/register-action
+              {:id :animate/ease-out-cubic
+               :icon "ease-out-cubic"
+               :label [::ease-out-cubic "Cubic Out"]
+               :event [::element.events/set-easing :ease-out-cubic]
+               :enabled [::element.subs/some-selected-animation?]}])
+
+(rf/dispatch [::action.events/register-action
+              {:id :animate/ease-in-out-cubic
+               :icon "ease-in-out-cubic"
+               :label [::ease-in-out-cubic "Cubic In-Out"]
+               :event [::element.events/set-easing :ease-in-out-cubic]
+               :enabled [::element.subs/some-selected-animation?]}])
+
+(rf/dispatch [::action.events/register-action
+              {:id :animate/ease-in-sine
+               :icon "ease-in-sine"
+               :label [::ease-in-sine "Sinusoidal In"]
+               :event [::element.events/set-easing :ease-in-sine]
+               :enabled [::element.subs/some-selected-animation?]}])
+
+(rf/dispatch [::action.events/register-action
+              {:id :animate/ease-out-sine
+               :icon "ease-out-sine"
+               :label [::ease-out-sine "Sinusoidal Out"]
+               :event [::element.events/set-easing :ease-out-sine]
+               :enabled [::element.subs/some-selected-animation?]}])
+
+(rf/dispatch [::action.events/register-action
+              {:id :animate/ease-in-out-sine
+               :icon "ease-in-out-sine"
+               :label [::ease-in-out-sine "Sinusoidal In-Out"]
+               :event [::element.events/set-easing :ease-in-out-sine]
+               :enabled [::element.subs/some-selected-animation?]}])
+
+(rf/dispatch [::action.events/register-action-group
+              {:id :animate/easing
+               :icon "ease-in-out-cubic"
+               :label [::easing "Easing"]
+               :enabled [::element.subs/some-selected-animation?]
+               :actions [:animate/ease-linear
+                         :animate/ease
+                         :animate/ease-in-quad
+                         :animate/ease-out-quad
+                         :animate/ease-in-out-quad
+                         :animate/ease-in-cubic
+                         :animate/ease-out-cubic
+                         :animate/ease-in-out-cubic
+                         :animate/ease-in-sine
+                         :animate/ease-out-sine
+                         :animate/ease-in-out-sine]}])

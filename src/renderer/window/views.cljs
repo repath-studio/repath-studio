@@ -34,23 +34,6 @@
                                                  (apply str)
                                                  (string/upper-case))])])
 
-(defn dropdown
-  [trigger-content dropdown-items]
-  [:> DropdownMenu/Root
-   [:> DropdownMenu/Trigger
-    {:as-child true}
-    trigger-content]
-   [:> DropdownMenu/Portal
-    (into [:> DropdownMenu/Content
-           {:side "bottom"
-            :align "end"
-            :position "popper"
-            :class "menu-content rounded-sm select-content"
-            :on-key-down #(.stopPropagation %)
-            :on-escape-key-down #(.stopPropagation %)}
-           [views/dropdownmenu-arrow]]
-          dropdown-items)]])
-
 (defn button
   [{:keys [icon event class title]}]
   [:button.button.px-3.outline-inset.uppercase.font-mono
@@ -119,24 +102,25 @@
 (defn language-select
   [system-code code]
   (let [action-group (action.views/deref-action-group :i18n/language)]
-    [dropdown
+    [views/dropdown
      [:button
-      {:title (i18n.views/t (:label action-group))
+      {:title (action.views/label action-group)
        :class ["button flex gap-1 items-center px-3 uppercase bg-primary"
                "font-mono outline-inset"]}
       code]
-     (->> (:actions action-group)
-          (mapv (partial language-item system-code)))]))
+     (mapv (partial language-item system-code) (:actions action-group))
+     :align "end"]))
 
 (defn theme-mode-select
   [mode]
-  (let [{:keys [label actions]} (action.views/deref-action-group :theme/mode)]
-    [dropdown
+  (let [action-group (action.views/deref-action-group :theme/mode)]
+    [views/dropdown
      [:button
-      {:title (i18n.views/t label)
+      {:title (action.views/label action-group)
        :class "button flex gap-1 items-center px-3 bg-primary outline-inset"}
       [views/icon (name mode)]]
-     (mapv action.views/dropdown-menu-item actions)]))
+     (mapv action.views/dropdown-menu-item (:actions action-group))
+     :align "end"]))
 
 (defn window-controls
   []

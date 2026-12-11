@@ -160,7 +160,8 @@
   :ungroup "Dela upp grupp"
   :unlock "Lås upp"
   :explode "Sönderdela"
-  :add-motion-path "Lägg till rörelsebana"}
+  :add-motion-path "Lägg till rörelsebana"
+  :apply-easing "Tillämpa easing"}
 
  :renderer.element.impl.animation.animate
  {:label "Animera"
@@ -960,7 +961,19 @@
   :image "Bild"
   :path "Bana"
   :select "Markera"
-  :convert "Konvertera"}
+  :convert "Konvertera"
+  :ease-linear "Linjär"
+  :ease "Ease"
+  :ease-in-quad "Kvadratisk (In)"
+  :ease-out-quad "Kvadratisk (Ut)"
+  :ease-in-out-quad "Kvadratisk (In-Ut)"
+  :ease-in-cubic "Kubisk (In)"
+  :ease-out-cubic "Kubisk (Ut)"
+  :ease-in-out-cubic "Kubisk (In-Ut)"
+  :ease-in-sine "Sinus (In)"
+  :ease-out-sine "Sinus (Ut)"
+  :ease-in-out-sine "Sinus (In-Ut)"
+  :easing "Easing"}
 
  :renderer.error.core
  {:report-errors "Rapportera fel automatiskt"}

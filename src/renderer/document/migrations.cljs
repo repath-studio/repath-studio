@@ -107,4 +107,14 @@
                    (update-in [:attrs :guides] #(if (nil? %) true %))
                    (update-in [:attrs :rulers] #(if (nil? %) true %))
                    (update-in [:attrs :grid-step] #(or % {:x 1
-                                                          :y 1}))))]])
+                                                          :y 1}))))]
+
+   [[0 4 32] (fn [document]
+               (update document :elements update-vals
+                       (fn [el]
+                         (cond-> el
+                           (= (:tag el) :arc)
+                           (update :attrs set/rename-keys
+                                   {:start :arc/start
+                                    :end :arc/end
+                                    :shape :arc/shape})))))]])

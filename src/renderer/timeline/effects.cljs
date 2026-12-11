@@ -1,6 +1,7 @@
 (ns renderer.timeline.effects
   (:require
    [re-frame.core :as rf]
+   [renderer.utils.attribute :as utils.attribute]
    [renderer.utils.clock :as utils.clock]
    [renderer.utils.dom :as utils.dom]))
 
@@ -13,12 +14,16 @@
    crosses its begin. Seeking each svg momentarily past the begin of an
    animation whose begin has not been resolved yet, and back, within one tick so
    no frame shows the intermediate state, forces the instance to resolve from
-   its attributes."
+   its attributes. An element lacking a begin attribute falls back to the
+   initial clock value, i.e. the SVG spec default of 0s."
   [svgs t]
   (doseq [anim (utils.dom/get-animation-elements)
-          :let [raw (.getAttribute anim "begin")
-                seconds (utils.clock/->seconds raw)]
-          :when (and seconds (not= raw (.get resolved-begins anim)))]
+          :let [tag (keyword (.-localName anim))
+                raw (or (.getAttribute anim "begin")
+                        (utils.attribute/initial tag :begin))
+                seconds (some-> raw utils.clock/->seconds)]
+          :when seconds
+          :when (not= raw (.get resolved-begins anim))]
     (doseq [svg svgs]
       (.setCurrentTime svg (+ seconds 0.001))
       (.setCurrentTime svg t))

@@ -160,7 +160,8 @@
   :ungroup "Grubu çöz"
   :unlock "Kilidi aç"
   :explode "Ayrıştır"
-  :add-motion-path "Hareket yolu ekle"}
+  :add-motion-path "Hareket yolu ekle"
+  :apply-easing "Yumuşatma uygula"}
 
  :renderer.element.impl.animation.animate
  {:label "Animasyon"
@@ -956,7 +957,19 @@
   :image "Resim"
   :path "Yol"
   :select "Seç"
-  :convert "Dönüştür"}
+  :convert "Dönüştür"
+  :ease-linear "Doğrusal"
+  :ease "Yumuşak"
+  :ease-in-quad "Karesel (Giriş)"
+  :ease-out-quad "Karesel (Çıkış)"
+  :ease-in-out-quad "Karesel (Giriş-Çıkış)"
+  :ease-in-cubic "Kübik (Giriş)"
+  :ease-out-cubic "Kübik (Çıkış)"
+  :ease-in-out-cubic "Kübik (Giriş-Çıkış)"
+  :ease-in-sine "Sinüzoidal (Giriş)"
+  :ease-out-sine "Sinüzoidal (Çıkış)"
+  :ease-in-out-sine "Sinüzoidal (Giriş-Çıkış)"
+  :easing "Yumuşatma"}
 
  :renderer.error.core
  {:report-errors "Hataları otomatik olarak bildir"}

@@ -160,7 +160,8 @@
   :ungroup "Groepering opheffen"
   :unlock "Ontgrendelen"
   :explode "Ontleden"
-  :add-motion-path "Bewegingspad toevoegen"}
+  :add-motion-path "Bewegingspad toevoegen"
+  :apply-easing "Easing toepassen"}
 
  :renderer.element.impl.animation.animate
  {:label "Animeren"
@@ -980,7 +981,19 @@
   :image "Afbeelding"
   :path "Pad"
   :select "Selecteren"
-  :convert "Converteren"}
+  :convert "Converteren"
+  :ease-linear "Lineair"
+  :ease "Ease"
+  :ease-in-quad "Kwadratisch (In)"
+  :ease-out-quad "Kwadratisch (Uit)"
+  :ease-in-out-quad "Kwadratisch (In-Uit)"
+  :ease-in-cubic "Kubisch (In)"
+  :ease-out-cubic "Kubisch (Uit)"
+  :ease-in-out-cubic "Kubisch (In-Uit)"
+  :ease-in-sine "Sinusoïde (In)"
+  :ease-out-sine "Sinusoïde (Uit)"
+  :ease-in-out-sine "Sinusoïde (In-Uit)"
+  :easing "Easing"}
 
  :renderer.error.core
  {:report-errors "Fouten automatisch melden"}

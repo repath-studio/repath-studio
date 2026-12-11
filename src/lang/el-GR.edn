@@ -161,7 +161,8 @@
   :ungroup "Αποομαδοποίηση"
   :unlock "Ξεκλείδωμα"
   :explode "Ανάλυση"
-  :add-motion-path "Προσθήκη διαδρομής κίνησης"}
+  :add-motion-path "Προσθήκη διαδρομής κίνησης"
+  :apply-easing "Εφαρμογή ομαλοποίησης"}
 
  :renderer.element.impl.animation.animate
  {:label "Κίνηση"
@@ -987,7 +988,19 @@
   :image "Εικόνα"
   :path "Διαδρομή"
   :select "Επιλογή"
-  :convert "Μετατροπή"}
+  :convert "Μετατροπή"
+  :ease-linear "Γραμμική"
+  :ease "Ομαλή"
+  :ease-in-quad "Τετραγωνική (Είσοδος)"
+  :ease-out-quad "Τετραγωνική (Έξοδος)"
+  :ease-in-out-quad "Τετραγωνική (Είσοδος-Έξοδος)"
+  :ease-in-cubic "Κυβική (Είσοδος)"
+  :ease-out-cubic "Κυβική (Έξοδος)"
+  :ease-in-out-cubic "Κυβική (Είσοδος-Έξοδος)"
+  :ease-in-sine "Ημιτονοειδής (Είσοδος)"
+  :ease-out-sine "Ημιτονοειδής (Έξοδος)"
+  :ease-in-out-sine "Ημιτονοειδής (Είσοδος-Έξοδος)"
+  :easing "Ομαλοποίηση"}
 
  :renderer.error.core
  {:report-errors "Αναφορά σφαλμάτων αυτόματα"}
