@@ -1,0 +1,22 @@
+name: Lint
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup
+        uses: ./.github/actions/setup-app
+      - name: Typos
+        uses: crate-ci/typos@v1.44.0
+      - name: Lint
+        run: npm run lint

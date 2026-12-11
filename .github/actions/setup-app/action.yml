@@ -1,0 +1,71 @@
+name: Setup app environment
+description: >
+  Checkout, Node, Java, Clojure, dependency caches, and npm install
+  shared by all Repath Studio build workflows.
+
+inputs:
+  gradle-cache:
+    description: Enable Gradle dependency caching (Android builds)
+    required: false
+    default: 'false'
+  install:
+    description: Run npm ci after setup
+    required: false
+    default: 'true'
+
+runs:
+  using: composite
+  steps:
+    - name: Check out Git repository
+      uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+        fetch-depth: 0
+        fetch-tags: true
+
+    - name: Install Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+
+    - name: Prepare java
+      uses: actions/setup-java@v6
+      with:
+        distribution: 'zulu'
+        java-version: '21'
+        cache: ${{ inputs.gradle-cache == 'true' && 'gradle' || '' }}
+
+    - name: Cache clojure dependencies
+      uses: actions/cache@v6
+      with:
+        path: |
+          ~/.m2/repository
+          ~/.gitlibs
+          ~/.deps.clj
+          .cpcache
+        key: ${{ runner.os }}-cljdeps-${{ hashFiles('deps.edn') }}
+        restore-keys: ${{ runner.os }}-cljdeps-
+
+    - name: Install clojure tools
+      uses: DeLaGuardo/setup-clojure@13.7.0
+      with:
+        cli: 1.12.8.1686
+
+    - name: Cache electron downloads
+      uses: actions/cache@v6
+      with:
+        path: |
+          ~/.cache/electron
+          ~/.cache/electron-builder
+          ~/Library/Caches/electron
+          ~/Library/Caches/electron-builder
+          ~/AppData/Local/electron/Cache
+          ~/AppData/Local/electron-builder/Cache
+        key: ${{ runner.os }}-electron-${{ hashFiles('package-lock.json') }}
+        restore-keys: ${{ runner.os }}-electron-
+
+    - name: Install packages
+      if: inputs.install == 'true'
+      shell: bash
+      run: npm ci
