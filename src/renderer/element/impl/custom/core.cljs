@@ -6,6 +6,7 @@
    [renderer.element.impl.custom.brush]
    [renderer.element.impl.custom.canvas]
    [renderer.element.impl.custom.guide]
+   [renderer.element.impl.custom.multiline-text]
    [renderer.element.impl.custom.regular-polygon]
    [renderer.hierarchy :as hierarchy]))
 

@@ -458,15 +458,15 @@
      (let [dom-el (->dom-subtree el resolve-child)]
        (.appendChild svg dom-el)
        (let [computed-style (.getComputedStyle js/window dom-el nil)
-             font-style (.getPropertyValue computed-style "font-style")
-             font-size (.getPropertyValue computed-style "font-size")
-             font-weight (.getPropertyValue computed-style "font-weight")
+             prop #(.getPropertyValue computed-style %)
+             styles {:font-family (prop "font-family")
+                     :font-size (prop "font-size")
+                     :font-style (prop "font-style")
+                     :font-weight (prop "font-weight")
+                     :fill (prop "fill")}
              bbox (utils.bounds/dom-el->bbox dom-el)]
          (.remove dom-el)
-         {:font-style font-style
-          :font-size font-size
-          :font-weight font-weight
-          :bbox bbox})))))
+         (assoc styles :bbox bbox))))))
 
 (m/=> breakable? [:-> Element boolean?])
 (defn breakable?
