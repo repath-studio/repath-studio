@@ -73,9 +73,10 @@
 
 (defmethod tool.hierarchy/on-double-click [::transform/transform :idle]
   [db e]
-  (let [{{:keys [timestamp tag id]} :element} e]
+  (let [element (:element e)
+        {:keys [timestamp tag id]} element]
     (cond
-      (and (contains? #{:text :tspan :textPath} tag)
+      (and (utils.element/text-container? element)
            (single-text-data-child? db id))
       (-> db
           (element.handlers/deselect id)
@@ -85,7 +86,8 @@
                                      [::select-element "Select element"])
           (tool.handlers/edit))
 
-      (contains? #{:g :text :tspan :textPath} tag)
+      (or (= :g tag)
+          (utils.element/text-container? element))
       (-> db
           (document.handlers/ignore id)
           (element.handlers/deselect id)

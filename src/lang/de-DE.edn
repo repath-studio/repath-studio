@@ -523,6 +523,10 @@
   :click-and-drag "Klicken und ziehen, um ein Element zu erstellen."
   :release-to-finalize "Loslassen, um das Element abzuschließen."}
 
+ :renderer.tool.impl.extension.multiline-text
+ {:label "Mehrzeiliger Text"
+  :help "Klicken, um mit der Eingabe eines mehrzeiligen Textes zu beginnen."}
+
  :renderer.tool.impl.misc.dropper
  {:label "Pipette"
   :help "Klicken Sie irgendwo, um eine Farbe zu wählen."
@@ -727,6 +731,18 @@
  :renderer.element.impl.custom.guide
  {:vertical "Vertikal"
   :horizontal "Horizontal"}
+
+ :renderer.element.impl.custom.multiline-text
+ {:label "Mehrzeiliger Text"
+  :description "Ein Textelement, das mehrere Zeilen unterstützt und als
+                tspan-Kindelemente des Wurzeltextes dargestellt wird."
+  :content-description "Der Textinhalt."
+  :line-spacing-description "Der Abstand zwischen Grundlinien, als
+                             Vielfaches der Schriftgröße."
+  :corner "Ecke"
+  :create-multiline-text "Mehrzeiligen Text erstellen"
+  :remove-multiline-text "Mehrzeiligen Text entfernen"
+  :set-content "Textinhalt setzen"}
 
  :renderer.element.impl.custom.regular-polygon
  {:label "Regelmäßiges Polygon"

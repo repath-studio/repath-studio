@@ -58,3 +58,10 @@ jobs:
           SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
       - name: Lighthouse
         run: npx --yes @lhci/cli@0.15.x autorun
+
+  test:
+    name: test
+    needs: [test-electron, test-renderer, build-web]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "All test jobs passed"

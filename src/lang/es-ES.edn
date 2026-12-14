@@ -509,6 +509,10 @@
   :click-and-drag "Haga clic y arrastre para crear un elemento."
   :release-to-finalize "Suelte para finalizar el elemento."}
 
+ :renderer.tool.impl.extension.multiline-text
+ {:label "Texto multilínea"
+  :help "Haga clic para comenzar a escribir un texto multilínea."}
+
  :renderer.tool.impl.misc.dropper
  {:label "Gotero"
   :help "Haga clic en cualquier lugar para elegir un color."
@@ -709,6 +713,18 @@
  :renderer.element.impl.custom.guide
  {:vertical "Vertical"
   :horizontal "Horizontal"}
+
+ :renderer.element.impl.custom.multiline-text
+ {:label "Texto multilínea"
+  :description "Un elemento de texto que admite varias líneas, representado
+                como hijos tspan del elemento text raíz."
+  :content-description "El contenido del texto."
+  :line-spacing-description "La distancia entre líneas base, como múltiplo
+                             del tamaño de fuente."
+  :corner "esquina"
+  :create-multiline-text "Crear texto multilínea"
+  :remove-multiline-text "Eliminar texto multilínea"
+  :set-content "Establecer contenido del texto"}
 
  :renderer.element.impl.custom.regular-polygon
  {:label "Polígono regular"

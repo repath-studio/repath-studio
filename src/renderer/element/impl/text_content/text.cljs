@@ -4,20 +4,16 @@
   (:require
    [clojure.string :as string]
    [re-frame.core :as rf]
-   [renderer.document.subs :as-alias document.subs]
    [renderer.element.hierarchy :as element.hierarchy]
    [renderer.element.impl.text-content.text-node]
    [renderer.element.impl.text-content.tspan]
    [renderer.element.subs :as-alias element.subs]
    [renderer.element.views :as element.views]
    [renderer.hierarchy :as hierarchy]
-   [renderer.input.impl.pointer :as input.impl.pointer]
-   [renderer.tool.impl.base.transform.core :as-alias tool.impl.base.transform]
    [renderer.tool.subs :as-alias tool.subs]
    [renderer.utils.element :as utils.element]
    [renderer.utils.font :as utils.font]
-   [renderer.utils.length :as utils.length]
-   [renderer.utils.transform :as utils.transform]))
+   [renderer.utils.length :as utils.length]))
 
 (hierarchy/derive! :text ::element.hierarchy/text-content)
 
@@ -63,19 +59,8 @@
         props {:x x
                :y y
                :font-size font-size}]
-    (if font-family
-      (some-> (.-queryLocalFonts js/window)
-              (.call)
-              (.then (fn [fonts]
-                       (some-> fonts
-                               (utils.font/match-font font-family
-                                                      font-style
-                                                      font-weight)
-                               (utils.font/font-data->path-data! content
-                                                                 props)))))
-      (-> (utils.font/default-font-path font-style font-weight)
-          (js/fetch)
-          (.then #(utils.font/font-data->path-data! % content props))))))
+    (some-> (utils.font/fetch-font-data font-family font-style font-weight)
+            (.then #(utils.font/font-data->path-data! % content props)))))
 
 (defn text-descendants
   [el resolve-child]
@@ -90,42 +75,14 @@
          (sort-by (comp - second))
          (map first))))
 
-(defn text-ghost
-  [el transform]
-  (let [{:keys [id bbox]} el
-        ignored-ids @(rf/subscribe [::document.subs/ignored-ids])
-        ignored? (contains? ignored-ids id)
-        pointer-handler (partial input.impl.pointer/handler! el)
-        handle-size @(rf/subscribe [::document.subs/handle-size])
-        stroke-width (/ handle-size (utils.transform/scale-factor transform))
-        idle? @(rf/subscribe [::tool.subs/idle?])
-        transform? @(rf/subscribe [::tool.subs/active?
-                                   ::tool.impl.base.transform/transform])
-        clickable? (and bbox (or idle? transform?))]
-    (when clickable?
-      (let [[min-x min-y max-x max-y] bbox
-            corners [[min-x min-y] [max-x min-y]
-                     [max-x max-y] [min-x max-y]]
-            world->local (partial utils.transform/inverse-point transform)
-            points (->> corners
-                        (map (comp (fn [[x y]] (str x "," y)) world->local))
-                        (string/join " "))]
-        [:polygon {:points points
-                   :fill "transparent"
-                   :stroke "transparent"
-                   :stroke-width stroke-width
-                   :pointer-events (when ignored? "none")
-                   :on-pointer-up pointer-handler
-                   :on-pointer-down pointer-handler
-                   :on-pointer-move pointer-handler}]))))
-
 (defn text-ghosts
   [el transform]
   (let [entities @(rf/subscribe [::element.subs/entities])
         by-id (group-by :id entities)
         resolve-child (fn [cid] (first (get by-id cid)))]
     (->> (concat (text-descendants el resolve-child) [el])
-         (map (fn [el] ^{:key (:id el)} [text-ghost el transform])))))
+         (map (fn [el] ^{:key (:id el)}
+                [element.views/ghost-bbox el transform])))))
 
 (defmethod element.hierarchy/render :text
   [el]

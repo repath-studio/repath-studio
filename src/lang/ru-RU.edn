@@ -504,6 +504,10 @@
   :click-and-drag "Щёлкните и перетащите для создания элемента."
   :release-to-finalize "Отпустите для завершения элемента."}
 
+ :renderer.tool.impl.extension.multiline-text
+ {:label "Многострочный текст"
+  :help "Щёлкните, чтобы начать ввод многострочного текста."}
+
  :renderer.tool.impl.misc.dropper
  {:label "Пипетка"
   :help "Щёлкните в любом месте для выбора цвета."
@@ -705,6 +709,19 @@
  :renderer.element.impl.custom.guide
  {:vertical "Вертикальная"
   :horizontal "Горизонтальная"}
+
+ :renderer.element.impl.custom.multiline-text
+ {:label "Многострочный текст"
+  :description "Текстовый элемент, поддерживающий несколько строк,
+                отображаемый в виде дочерних tspan корневого текстового
+                элемента."
+  :content-description "Содержимое текста."
+  :line-spacing-description "Расстояние между базовыми линиями, кратное
+                             размеру шрифта."
+  :corner "угол"
+  :create-multiline-text "Создать многострочный текст"
+  :remove-multiline-text "Удалить многострочный текст"
+  :set-content "Установить содержимое текста"}
 
  :renderer.element.impl.custom.regular-polygon
  {:label "Правильный многоугольник"

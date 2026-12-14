@@ -1115,7 +1115,9 @@
           (cond
             (string? child)
             (when (and parent-el
-                       (not (string/blank? child))
+                       ;; A no-break space is how an empty line stays alive in
+                       ;; a tspan.
+                       (re-find #"[^\s]|\u00a0" child)
                        (utils.element/permitted-content? parent-el :text-node))
               {:tag :text-node
                :attrs {:content child}})

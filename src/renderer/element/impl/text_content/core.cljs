@@ -5,6 +5,7 @@
    [renderer.element.hierarchy :as element.hierarchy]
    [renderer.element.impl.text-content.text]
    [renderer.element.impl.text-content.text-node]
+   [renderer.element.impl.text-content.text-path]
    [renderer.element.impl.text-content.tspan]
    [renderer.element.subs :as-alias element.subs]
    [renderer.element.views :as element.views]

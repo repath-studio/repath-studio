@@ -530,6 +530,10 @@
   :click-and-drag "Bir öğe oluşturmak için tıklayın ve sürükleyin."
   :release-to-finalize "Öğeyi tamamlamak için bırakın."}
 
+ :renderer.tool.impl.extension.multiline-text
+ {:label "Çok satırlı metin"
+  :help "Çok satırlı metin yazmaya başlamak için tıklayın."}
+
  :renderer.tool.impl.misc.dropper
  {:label "Damlalık"
   :help "Bir renk seçmek için herhangi bir yere tıklayın."
@@ -703,6 +707,18 @@
  :renderer.element.impl.custom.guide
  {:vertical "Dikey"
   :horizontal "Yatay"}
+
+ :renderer.element.impl.custom.multiline-text
+ {:label "Çok satırlı metin"
+  :description "Birden çok satırı destekleyen ve kök metin ögesinin tspan
+                çocukları olarak gösterilen bir metin ögesi."
+  :content-description "Metin içeriği."
+  :line-spacing-description "Temel çizgiler arasındaki uzaklık, yazı tipi
+                             boyutunun katı olarak."
+  :corner "köşe"
+  :create-multiline-text "Çok satırlı metin oluştur"
+  :remove-multiline-text "Çok satırlı metni kaldır"
+  :set-content "Metin içeriğini ayarla"}
 
  :renderer.element.impl.custom.regular-polygon
  {:label "Düzgün çokgen"

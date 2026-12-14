@@ -501,6 +501,11 @@
   :click-and-drag "Κάντε κλίκ και σύρετε για να δημιουργήσετε ένα στοιχείο"
   :release-to-finalize "Αφήστε για να οριστικοποιήσετε το στοιχείο."}
 
+ :renderer.tool.impl.extension.multiline-text
+ {:label "Κείμενο πολλαπλών γραμμών"
+  :help "Κάντε κλικ για να ξεκινήσετε την πληκτρολόγηση ενός κειμένου
+         πολλαπλών γραμμών."}
+
  :renderer.tool.impl.misc.dropper
  {:label "Επιλογέας χρώματος"
   :help "Κάντε κλικ οπουδήποτε για να επιλέξετε χρώμα."
@@ -731,6 +736,19 @@
  :renderer.element.impl.custom.guide
  {:vertical "Κάθετος"
   :horizontal "Οριζόντιος"}
+
+ :renderer.element.impl.custom.multiline-text
+ {:label "Κείμενο πολλαπλών γραμμών"
+  :description "Ένα στοιχείο κειμένου που υποστηρίζει πολλαπλές γραμμές,
+                απεικονιζόμενο ως παιδιά tspan του ριζικού στοιχείου
+                κειμένου."
+  :content-description "Το περιεχόμενο του κειμένου."
+  :line-spacing-description "Η απόσταση μεταξύ των βασικών γραμμών, ως
+                             πολλαπλάσιο του μεγέθους γραμματοσειράς."
+  :corner "γωνία"
+  :create-multiline-text "Δημιουργία κειμένου πολλαπλών γραμμών"
+  :remove-multiline-text "Κατάργηση κειμένου πολλαπλών γραμμών"
+  :set-content "Ορισμός περιεχομένου κειμένου"}
 
  :renderer.element.impl.custom.regular-polygon
  {:label "Κανονικό πολύγωνο"

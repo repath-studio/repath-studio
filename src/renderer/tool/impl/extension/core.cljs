@@ -4,6 +4,7 @@
    [renderer.action.events :as-alias action.events]
    [renderer.tool.impl.extension.arc]
    [renderer.tool.impl.extension.blob]
+   [renderer.tool.impl.extension.multiline-text]
    [renderer.tool.impl.extension.regular-polygon]))
 
 (rf/dispatch [::action.events/register-action-group
@@ -12,4 +13,4 @@
                :label [::extensions "Extensions"]
                :actions [:tool/arc
                          :tool/regular-polygon
-                         :tool/blob]}])
+                         :tool/multiline-text]}])

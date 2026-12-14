@@ -535,6 +535,10 @@
   :click-and-drag "Klicka och dra för att skapa ett element."
   :release-to-finalize "Släpp för att slutföra elementet."}
 
+ :renderer.tool.impl.extension.multiline-text
+ {:label "Fleradig text"
+  :help "Klicka för att börja skriva en fleradig text."}
+
  :renderer.tool.impl.misc.dropper
  {:label "Pipett"
   :help "Klicka var som helst för att välja en färg."
@@ -709,6 +713,18 @@
  :renderer.element.impl.custom.guide
  {:vertical "Vertikal"
   :horizontal "Horisontal"}
+
+ :renderer.element.impl.custom.multiline-text
+ {:label "Fleradig text"
+  :description "Ett textelement som stöder flera rader, återgivet som
+                tspan-barn till rotelementet text."
+  :content-description "Textinnehållet."
+  :line-spacing-description "Avståndet mellan baslinjer, som en multipel av
+                             textstorleken."
+  :corner "hörn"
+  :create-multiline-text "Skapa fleradig text"
+  :remove-multiline-text "Ta bort fleradig text"
+  :set-content "Sätt textinnehåll"}
 
  :renderer.element.impl.custom.regular-polygon
  {:label "Regelbunden månghörning"

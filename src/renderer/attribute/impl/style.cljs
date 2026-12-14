@@ -16,7 +16,6 @@
     [:div.w-full.bg-primary
      {:class ["px-1.5 py-px"
               (when disabled "*:opacity-50")]}
-     ^{:key disabled}
      [views/cm-editor
       (str v)
       {:on-blur #(->> (.. %2 -state -doc toString)

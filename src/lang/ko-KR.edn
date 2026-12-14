@@ -491,6 +491,10 @@
   :click-and-drag "클릭하고 드래그하여 요소를 생성합니다."
   :release-to-finalize "요소를 완료하려면 놓으세요."}
 
+ :renderer.tool.impl.extension.multiline-text
+ {:label "여러 줄 텍스트"
+  :help "클릭하여 여러 줄 텍스트 입력을 시작합니다."}
+
  :renderer.tool.impl.misc.dropper
  {:label "스포이드"
   :help "아무 곳이나 클릭하여 색상을 선택합니다."
@@ -658,6 +662,16 @@
  :renderer.element.impl.custom.guide
  {:vertical "수직"
   :horizontal "수평"}
+
+ :renderer.element.impl.custom.multiline-text
+ {:label "여러 줄 텍스트"
+  :description "여러 줄을 지원하며 루트 text 요소의 tspan 자식으로 렌더링되는 텍스트 요소입니다."
+  :content-description "텍스트 내용입니다."
+  :line-spacing-description "베이스라인 사이 거리로, 글자 크기의 배수로 지정합니다."
+  :corner "모서리"
+  :create-multiline-text "여러 줄 텍스트 만들기"
+  :remove-multiline-text "여러 줄 텍스트 제거"
+  :set-content "텍스트 내용 설정"}
 
  :renderer.element.impl.custom.regular-polygon
  {:label "정다각형"
