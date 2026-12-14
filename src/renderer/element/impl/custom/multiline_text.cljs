@@ -43,13 +43,14 @@
   [s]
   (string/split s #"\n" -1))
 
+(defn render-line
+  [line]
+  (-> (if (empty? line) " " line)
+      (string/replace " " "\u00a0")))
+
 (defn lines
   [el]
-  (map #(if (empty? %) "\u00a0" %) (split-lines (content el))))
-
-(defn blank?
-  [s]
-  (string/blank? (string/replace s "\u00a0" " ")))
+  (map render-line (split-lines (content el))))
 
 (defn line-count
   [s]
@@ -126,7 +127,7 @@
 
 (defmethod element.hierarchy/bbox :multiline-text
   [el transform]
-  (when-not (blank? (content el))
+  (when-not (string/blank? (content el))
     (when-let [svg (utils.dom/get-canvas-element)]
       (let [dom (measure-dom el)]
         (.appendChild svg dom)
@@ -161,7 +162,7 @@
 
 (defmethod element.hierarchy/path :multiline-text
   [el]
-  (when-not (blank? (content el))
+  (when-not (string/blank? (content el))
     (let [{:keys [attrs]} el
           {:keys [x y font-family]} attrs
           {:keys [font-size font-style font-weight]}
@@ -171,9 +172,7 @@
                  :y y
                  :font-size font-size
                  :line-height (* font-size (line-spacing el))}
-          content-lines (-> (content el)
-                            (string/replace "\u00a0" " ")
-                            (split-lines))]
+          content-lines (split-lines (content el))]
       (some-> (utils.font/fetch-font-data font-family font-style font-weight)
               (.then #(utils.font/font-data->lines-path-data!
                        % content-lines props))))))
@@ -222,27 +221,26 @@
 
 (defn textarea
   [el styles lines-count line-height]
-  (let [value (string/replace (content el) "\u00a0" " ")]
-    [:textarea
-     {:key (:id el)
-      :default-value value
-      :auto-focus true
-      :spell-check false
-      :on-pointer-down #(.stopPropagation %)
-      :on-pointer-up #(.stopPropagation %)
-      :on-change #(reset! lines-count (line-count (.. % -target -value)))
-      :on-blur #(rf/dispatch [::set-content (:id el) (text-node/get-text %)])
-      :on-key-down #(do (.stopPropagation %)
-                        (when (= (.-key %) "Escape")
-                          (.blur (.-target %))))
-      :ref focus-at-end
-      :style (merge (text-node/input-style styles
-                                           (:fill styles)
-                                           (* @lines-count line-height))
-                    {:white-space "pre"
-                     :resize "none"
-                     :overflow "hidden"
-                     :line-height (str line-height "px")})}]))
+  [:textarea
+   {:key (:id el)
+    :default-value (content el)
+    :auto-focus true
+    :spell-check false
+    :on-pointer-down #(.stopPropagation %)
+    :on-pointer-up #(.stopPropagation %)
+    :on-change #(reset! lines-count (line-count (.. % -target -value)))
+    :on-blur #(rf/dispatch [::set-content (:id el) (.. % -target -value)])
+    :on-key-down #(do (.stopPropagation %)
+                      (when (= (.-key %) "Escape")
+                        (.blur (.-target %))))
+    :ref focus-at-end
+    :style (merge (text-node/input-style styles
+                                         (:fill styles)
+                                         (* @lines-count line-height))
+                  {:white-space "pre"
+                   :resize "none"
+                   :overflow "hidden"
+                   :line-height (str line-height "px")})}])
 
 (defmethod element.hierarchy/render-edit :multiline-text
   [el]
@@ -272,7 +270,7 @@
 
 (defn update-content
   [db id s]
-  (if (blank? s)
+  (if (string/blank? s)
     (element.handlers/delete db id)
     (element.handlers/update-el db id assoc-in [:attrs :content] s)))
 
@@ -281,8 +279,8 @@
   (let [previous (get-in (element.handlers/entity db id) [:attrs :content] "")]
     (-> (update-content db id s)
         (history.handlers/finalize now (cond
-                                         (blank? s) history-remove
-                                         (blank? previous) history-create
+                                         (string/blank? s) history-remove
+                                         (string/blank? previous) history-create
                                          :else history-set-content)))))
 
 (rf/reg-event-fx
@@ -300,7 +298,7 @@
    {:db (-> (reduce #(update-content %1 %2 s) db
                     (element.handlers/selected-ids db))
             (history.handlers/finalize now
-                                       (if (blank? s)
+                                       (if (string/blank? s)
                                          history-remove
                                          history-set-content)))}))
 
@@ -311,10 +309,8 @@
      {:class ["px-1.5 py-px"
               (when disabled "*:opacity-50")]}
      [views/cm-editor
-      (string/replace (or v "") "\u00a0" " ")
-      {:on-blur #(rf/dispatch [::set-attr-content
-                               (-> (.. %2 -state -doc toString)
-                                   (string/replace " " "\u00a0"))])
+      (or v "")
+      {:on-blur #(rf/dispatch [::set-attr-content (.. %2 -state -doc toString)])
        :on-keydown #(.stopPropagation %)
        :on-keyup #(.stopPropagation %)
        :theme-mode theme-mode
