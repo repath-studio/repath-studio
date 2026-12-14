@@ -4,8 +4,9 @@
    [clojure.string :as string]
    [malli.core :as m]
    [renderer.app.db :refer [SystemFonts]]
-   [renderer.db :refer [JS_Array JS_Object JS_Promise]]
-   [renderer.utils.attribute :as utils.attribute]))
+   [renderer.db :refer [JS_Array JS_Object JS_Promise Vec2]]
+   [renderer.utils.attribute :as utils.attribute]
+   [renderer.utils.dom :as utils.dom]))
 
 (m/=> font-data->path-data! [:-> JS_Object string? map? JS_Promise])
 (defn font-data->path-data!
@@ -103,3 +104,17 @@
                    (assoc-in fonts [family style]
                              {:postscript-name (.-postscriptName font-data)
                               :full-name (.-fullName font-data)}))) {})))
+
+(m/=> text-metrics [:-> [:maybe string?] number? [:maybe Vec2]])
+(defn text-metrics
+  [font-family font-size]
+  (when-let [svg (utils.dom/get-canvas-element)]
+    (let [text (.createElementNS js/document utils.dom/svg-ns "text")]
+      (.setAttribute text "y" "100")
+      (.setAttribute text "font-size" (str font-size))
+      (.setAttribute text "font-family" (or font-family "var(--sans)"))
+      (.appendChild text (.createTextNode js/document "Hgjpqy"))
+      (.appendChild svg text)
+      (let [bbox (.getBBox text)]
+        (.remove text)
+        [(- 100 (.-y bbox)) (.-height bbox)]))))

@@ -34,6 +34,11 @@
   [el]
   (= :svg (:tag el)))
 
+(m/=> text-container? [:-> map? boolean?])
+(defn text-container?
+  [el]
+  (contains? #{:text :tspan :textPath} (:tag el)))
+
 (m/=> text-node? [:-> Element boolean?])
 (defn text-node?
   [el]

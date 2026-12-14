@@ -252,8 +252,8 @@
           styles (utils.element/get-computed-styles el)
           font-size (utils.length/unit->px (:font-size styles))
           line-height (* font-size (line-spacing el))
-          ascent (or (first (text-node/text-metrics (:font-family styles)
-                                                    font-size))
+          ascent (or (first (utils.font/text-metrics (:font-family styles)
+                                                     font-size))
                      font-size)
           transform @(rf/subscribe [::element.subs/transform (:id el)])]
       [:foreignObject

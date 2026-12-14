@@ -15,8 +15,8 @@
    [renderer.tool.subs :as-alias tool.subs]
    [renderer.utils.attribute :as utils.attribute]
    [renderer.utils.bounds :as utils.bounds]
-   [renderer.utils.dom :as utils.dom]
    [renderer.utils.element :as utils.element]
+   [renderer.utils.font :as utils.font]
    [renderer.utils.key :as utils.key]
    [renderer.utils.length :as utils.length]
    [renderer.utils.transform :as utils.transform]))
@@ -84,19 +84,6 @@
   [e]
   (string/replace (.. e -target -value) " " "\u00a0"))
 
-(defn text-metrics
-  [font-family font-size]
-  (when-let [svg (utils.dom/get-canvas-element)]
-    (let [text (.createElementNS js/document utils.dom/svg-ns "text")]
-      (.setAttribute text "y" "100")
-      (.setAttribute text "font-size" (str font-size))
-      (.setAttribute text "font-family" (or font-family "var(--sans)"))
-      (.appendChild text (.createTextNode js/document "Hgjpqy"))
-      (.appendChild svg text)
-      (let [bbox (.getBBox text)]
-        (.remove text)
-        [(- 100 (.-y bbox)) (.-height bbox)]))))
-
 (defn edit-xy
   "The position to anchor the editor at: el's own x/y, else the nearest text
    container ancestor's, since text data elements carry no position of their
@@ -137,7 +124,7 @@
   (merge (utils.attribute/defaults-memo (:tag el))
          (loop [e el acc (style-of el)]
            (let [parent (some-> e :parent resolve-child)]
-             (if (contains? #{:text :tspan :textPath} (:tag parent))
+             (if (utils.element/text-container? parent)
                (recur parent (merge (style-of parent) acc))
                acc)))))
 
@@ -154,7 +141,7 @@
         {:keys [fill font-family font-size]} attrs
         font-size-px (utils.length/unit->px font-size)
         fs (if (pos? font-size-px) font-size-px 16)
-        metrics (or (text-metrics font-family fs) [0 fs])
+        metrics (or (utils.font/text-metrics font-family fs) [0 fs])
         [[x y] h] (edit-metrics el el-bbox metrics resolve-child)]
     [:foreignObject {:x x
                      :y y
