@@ -19,6 +19,27 @@
                                     path (.getPath font text x y font-size)]
                                 (.toPathData path #js {:flipY false}))))))))))
 
+(m/=> font-data->lines-path-data! [:->
+                                   JS_Object [:sequential string?] map?
+                                   JS_Promise])
+(defn font-data->lines-path-data!
+  [font-data lines props]
+  (let [{:keys [x y font-size line-height]} props]
+    (-> (.blob font-data)
+        (.then (fn [^js/Blob blob]
+                 (-> (.arrayBuffer blob)
+                     (.then (fn [buffer]
+                              (let [font (opentype/parse buffer)]
+                                (string/join
+                                 (map-indexed
+                                  (fn [i line]
+                                    (.toPathData
+                                     (.getPath font line x
+                                               (+ y (* i line-height))
+                                               font-size)
+                                     #js {:flipY false}))
+                                  lines)))))))))))
+
 (m/=> includes-prop? [:-> string? string? boolean?])
 (defn includes-prop?
   [v prop]
@@ -59,6 +80,18 @@
        "-"
        (if (= "normal" font-style) "normal" "italic") ; Oblique maps to italic.
        ".woff"))
+
+(m/=> fetch-font-data [:-> [:maybe string?] string? string? JS_Promise])
+(defn fetch-font-data
+  "Returns a promise of font data for a local font matching family.
+   Falls back to the bundled default font when no family is given."
+  [family style weight]
+  (if family
+    (some-> (.-queryLocalFonts js/window)
+            (.call)
+            (.then #(match-font % family style weight)))
+    (-> (default-font-path style weight)
+        (js/fetch))))
 
 (m/=> font-data->system-fonts [:-> JS_Array SystemFonts])
 (defn font-data->system-fonts

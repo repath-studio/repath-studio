@@ -59,19 +59,8 @@
         props {:x x
                :y y
                :font-size font-size}]
-    (if font-family
-      (some-> (.-queryLocalFonts js/window)
-              (.call)
-              (.then (fn [fonts]
-                       (some-> fonts
-                               (utils.font/match-font font-family
-                                                      font-style
-                                                      font-weight)
-                               (utils.font/font-data->path-data! content
-                                                                 props)))))
-      (-> (utils.font/default-font-path font-style font-weight)
-          (js/fetch)
-          (.then #(utils.font/font-data->path-data! % content props))))))
+    (some-> (utils.font/fetch-font-data font-family font-style font-weight)
+            (.then #(utils.font/font-data->path-data! % content props)))))
 
 (defn text-descendants
   [el resolve-child]

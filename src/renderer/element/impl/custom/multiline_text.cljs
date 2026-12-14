@@ -24,6 +24,7 @@
    [renderer.utils.bounds :as utils.bounds]
    [renderer.utils.dom :as utils.dom]
    [renderer.utils.element :as utils.element]
+   [renderer.utils.font :as utils.font]
    [renderer.utils.length :as utils.length]
    [renderer.utils.transform :as utils.transform]
    [renderer.views :as views]))
@@ -157,6 +158,25 @@
       (-> el
           (attribute.hierarchy/update-attr :x + x)
           (attribute.hierarchy/update-attr :y + y)))))
+
+(defmethod element.hierarchy/path :multiline-text
+  [el]
+  (when-not (blank? (content el))
+    (let [{:keys [attrs]} el
+          {:keys [x y font-family]} attrs
+          {:keys [font-size font-style font-weight]}
+          (utils.element/get-computed-styles el)
+          [x y font-size] (mapv utils.length/unit->px [x y font-size])
+          props {:x x
+                 :y y
+                 :font-size font-size
+                 :line-height (* font-size (line-spacing el))}
+          content-lines (-> (content el)
+                            (string/replace "\u00a0" " ")
+                            (split-lines))]
+      (some-> (utils.font/fetch-font-data font-family font-style font-weight)
+              (.then #(utils.font/font-data->lines-path-data!
+                       % content-lines props))))))
 
 (defmethod attribute.hierarchy/description [:multiline-text :content]
   []
