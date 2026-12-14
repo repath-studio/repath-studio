@@ -299,6 +299,18 @@
  {:vertical "Vertical"
   :horizontal "Horizontal"}
 
+ :renderer.element.impl.custom.multiline-text
+ {:label "Multiline text"
+  :description "A text element that supports multiple lines rendered as
+                tspan children of the root text."
+  :content-description "The text content."
+  :line-spacing-description "The distance between baselines, as a multiple
+                             of the font size."
+  :corner "corner"
+  :create-multiline-text "Create multiline text"
+  :remove-multiline-text "Remove multiline text"
+  :set-content "Set text content"}
+
  :renderer.element.impl.custom.regular-polygon
  {:label "Regular polygon"
   :description "A closed shape with a configurable number of equal sides,
@@ -545,6 +557,10 @@
   :create-blob "Create blob"
   :click-and-drag "Click and drag to create an element."
   :release-to-finalize "Release to finalize the element."}
+
+ :renderer.tool.impl.extension.multiline-text
+ {:label "Multiline text"
+  :help "Click to start typing a multiline text."}
 
  :renderer.tool.impl.misc.dropper
  {:label "Dropper"

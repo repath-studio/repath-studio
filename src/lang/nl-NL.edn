@@ -549,6 +549,10 @@
   :click-and-drag "Klik en sleep om een element te maken."
   :release-to-finalize "Loslaten om het element te voltooien."}
 
+ :renderer.tool.impl.extension.multiline-text
+ {:label "Meerregelige tekst"
+  :help "Klik om een meerregelige tekst te beginnen typen."}
+
  :renderer.tool.impl.misc.dropper
  {:label "Pipet"
   :help "Klik ergens om een kleur te kiezen."
@@ -726,6 +730,18 @@
  :renderer.element.impl.custom.guide
  {:vertical "Verticaal"
   :horizontal "Horizontaal"}
+
+ :renderer.element.impl.custom.multiline-text
+ {:label "Meerregelige tekst"
+  :description "Een tekstelement dat meerdere regels ondersteunt,
+                weergegeven als tspan-kinderen van het wortel-tekstelement."
+  :content-description "De tekstinhoud."
+  :line-spacing-description "De afstand tussen basislijnen, als veelvoud
+                             van de lettergrootte."
+  :corner "hoek"
+  :create-multiline-text "Meerregelige tekst maken"
+  :remove-multiline-text "Meerregelige tekst verwijderen"
+  :set-content "Tekstinhoud instellen"}
 
  :renderer.element.impl.custom.regular-polygon
  {:label "Regelmatige polygoon"

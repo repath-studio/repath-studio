@@ -472,6 +472,10 @@
   :click-and-drag "クリックしてドラッグして要素を作成します。"
   :release-to-finalize "要素を確定するには離す。"}
 
+ :renderer.tool.impl.extension.multiline-text
+ {:label "複数行テキスト"
+  :help "クリックして複数行テキストの入力を開始。"}
+
  :renderer.tool.impl.misc.dropper
  {:label "スポイト"
   :help "どこでもクリックして色を選択。"
@@ -664,6 +668,16 @@
  :renderer.element.impl.custom.guide
  {:vertical "垂直"
   :horizontal "水平"}
+
+ :renderer.element.impl.custom.multiline-text
+ {:label "複数行テキスト"
+  :description "複数行をサポートし、ルート text 要素の tspan 子要素としてレンダリングされるテキスト要素。"
+  :content-description "テキストの内容。"
+  :line-spacing-description "ベースライン間の距離。フォントサイズの倍数で指定します。"
+  :corner "角"
+  :create-multiline-text "複数行テキストを作成"
+  :remove-multiline-text "複数行テキストを削除"
+  :set-content "テキスト内容を設定"}
 
  :renderer.element.impl.custom.regular-polygon
  {:label "正多角形"

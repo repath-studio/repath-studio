@@ -433,6 +433,10 @@
   :click-and-drag "点击并拖动以创建元素。"
   :release-to-finalize "松开以完成元素。"}
 
+ :renderer.tool.impl.extension.multiline-text
+ {:label "多行文本"
+  :help "点击开始输入多行文本。"}
+
  :renderer.tool.impl.misc.dropper
  {:label "吸管"
   :help "点击任何地方选择颜色。"
@@ -614,6 +618,16 @@
  :renderer.element.impl.custom.guide
  {:vertical "垂直"
   :horizontal "水平"}
+
+ :renderer.element.impl.custom.multiline-text
+ {:label "多行文本"
+  :description "支持多行的文本元素，渲染为根 text 元素的 tspan 子元素。"
+  :content-description "文本内容。"
+  :line-spacing-description "基线之间的距离，以字号的倍数表示。"
+  :corner "角点"
+  :create-multiline-text "创建多行文本"
+  :remove-multiline-text "移除多行文本"
+  :set-content "设置文本内容"}
 
  :renderer.element.impl.custom.regular-polygon
  {:label "正多边形"

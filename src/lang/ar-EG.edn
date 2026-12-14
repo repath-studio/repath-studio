@@ -462,6 +462,10 @@
   :click-and-drag "انقر واسحب لإنشاء عنصر."
   :release-to-finalize "أفلت لإنهاء العنصر."}
 
+ :renderer.tool.impl.extension.multiline-text
+ {:label "نص متعدد الأسطر"
+  :help "انقر لبدء كتابة نص متعدد الأسطر."}
+
  :renderer.tool.impl.misc.dropper
  {:label "قطارة"
   :help "انقر في أي مكان لاختيار لون."
@@ -675,6 +679,16 @@
  :renderer.element.impl.custom.guide
  {:vertical "عمودي"
   :horizontal "أفقي"}
+
+ :renderer.element.impl.custom.multiline-text
+ {:label "نص متعدد الأسطر"
+  :description "عنصر نص يدعم عدة أسطر، يعرض كأبناء tspan للعنصر text الجذر."
+  :content-description "محتوى النص."
+  :line-spacing-description "المسافة بين الخطوط الأساسية، كمضاعف لحجم الخط."
+  :corner "زاوية"
+  :create-multiline-text "إنشاء نص متعدد الأسطر"
+  :remove-multiline-text "إزالة نص متعدد الأسطر"
+  :set-content "تعيين محتوى النص"}
 
  :renderer.element.impl.custom.regular-polygon
  {:label "مضلع منتظم"

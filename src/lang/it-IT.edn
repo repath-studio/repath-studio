@@ -546,6 +546,10 @@
   :click-and-drag "Clicca e trascina per creare un elemento."
   :release-to-finalize "Rilascia per finalizzare l'elemento."}
 
+ :renderer.tool.impl.extension.multiline-text
+ {:label "Testo multiriga"
+  :help "Clicca per iniziare a digitare un testo multiriga."}
+
  :renderer.tool.impl.misc.dropper
  {:label "Contagocce"
   :help "Clicca ovunque per prelevare un colore."
@@ -723,6 +727,18 @@
  :renderer.element.impl.custom.guide
  {:vertical "Verticale"
   :horizontal "Orizzontale"}
+
+ :renderer.element.impl.custom.multiline-text
+ {:label "Testo multiriga"
+  :description "Un elemento di testo che supporta più righe, renderizzato
+                come figli tspan dell'elemento text radice."
+  :content-description "Il contenuto del testo."
+  :line-spacing-description "La distanza tra le linee di base, come
+                             multiplo della dimensione del carattere."
+  :corner "angolo"
+  :create-multiline-text "Crea testo multiriga"
+  :remove-multiline-text "Rimuovi testo multiriga"
+  :set-content "Imposta contenuto del testo"}
 
  :renderer.element.impl.custom.regular-polygon
  {:label "Poligono regolare"
