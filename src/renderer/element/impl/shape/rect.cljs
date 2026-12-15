@@ -46,23 +46,22 @@
         {{:keys [width height]} :attrs} el
         [w h] (mapv utils.length/unit->px [width height])
         clamp-radius (fn [r max-size]
-                       (min (max 0 r)
-                            (/ (if lock?
-                                 (min w h)
-                                 max-size) 2)))]
+                       (min r (/ (if lock?
+                                   (min w h)
+                                   max-size) 2)))]
     (case handle
       :position
       (-> el
-          (attribute.hierarchy/update-attr :width (comp (partial max 0) -) x)
-          (attribute.hierarchy/update-attr :height (comp (partial max 0) -) y)
+          (attribute.hierarchy/update-attr :width - x)
+          (attribute.hierarchy/update-attr :height - y)
           (attribute.hierarchy/update-attr :x + x)
           (attribute.hierarchy/update-attr :y + y)
           (clamp-radius-to-size))
 
       :size
       (-> el
-          (attribute.hierarchy/update-attr :width (comp (partial max 0) +) x)
-          (attribute.hierarchy/update-attr :height (comp (partial max 0) +) y)
+          (attribute.hierarchy/update-attr :width + x)
+          (attribute.hierarchy/update-attr :height + y)
           (clamp-radius-to-size))
 
       :rx

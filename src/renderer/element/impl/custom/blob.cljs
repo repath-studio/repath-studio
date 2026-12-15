@@ -22,7 +22,7 @@
 
 (hierarchy/derive! :blob ::element.hierarchy/custom)
 
-(hierarchy/derive! :size ::attribute.impl.length/length)
+(hierarchy/derive! :size ::attribute.impl.length/positive-length)
 
 (defmethod attribute.hierarchy/form-element [:blob :extraPoints]
   [_ k v attrs]
@@ -146,7 +146,7 @@
   [el [x y] handle _lock?]
   (case handle
     :size
-    (attribute.hierarchy/update-attr el :size #(max 0 (+ % (min x y))))
+    (attribute.hierarchy/update-attr el :size #(+ % (min x y)))
     el))
 
 (defmethod element.hierarchy/handles :blob

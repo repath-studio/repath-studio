@@ -15,22 +15,19 @@
 
 (defmethod element.hierarchy/handle-drag ::element.hierarchy/box
   [el offset handle lock?]
-  (let [[x y] (cond-> offset
-                lock?
-                (input.handlers/lock-direction))
-        clamp (partial max 0)]
+  (let [[x y] (cond-> offset lock? input.handlers/lock-direction)]
     (case handle
       :position
       (-> el
-          (attribute.hierarchy/update-attr :width (comp clamp -) x)
-          (attribute.hierarchy/update-attr :height (comp clamp -) y)
+          (attribute.hierarchy/update-attr :width - x)
+          (attribute.hierarchy/update-attr :height - y)
           (attribute.hierarchy/update-attr :x + x)
           (attribute.hierarchy/update-attr :y + y))
 
       :size
       (-> el
-          (attribute.hierarchy/update-attr :width (comp clamp +) x)
-          (attribute.hierarchy/update-attr :height (comp clamp +) y))
+          (attribute.hierarchy/update-attr :width + x)
+          (attribute.hierarchy/update-attr :height + y))
 
       el)))
 
