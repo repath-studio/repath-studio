@@ -116,9 +116,7 @@
      ["enter-full-screen" "entered-fullscreen"]
      ["leave-full-screen" "leaved-fullscreen"]
      ["minimize" "minimized"]
-     ["restore" "restored"]
-     ["focus" "focused"]
-     ["blur" "blurred"]]]
+     ["restore" "restored"]]]
     (.on ^js @main-window window-event #(send-to-renderer renderer-event))))
 
 (defn register-web-contents-events []

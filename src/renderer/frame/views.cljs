@@ -18,6 +18,7 @@
    [renderer.tool.subs :as-alias tool.subs]
    [renderer.utils.dom :as utils.dom]
    [renderer.utils.math :as utils.math]
+   [renderer.window.events :as-alias window.events]
    [renderer.window.subs :as-alias window.subs]))
 
 (def thumb-thickness (/ config/track-thickness 2))
@@ -132,18 +133,23 @@
    https://github.com/ryanseddon/react-frame-component#accessing-the-iframes-window-and-document
    https://github.com/reagent-project/reagent/blob/master/doc/ReactFeatures.md#function-components"
   []
-  (let [frame-window (.-window (useFrame))]
+  (let [frame-window (.-window (useFrame))
+        on-focus-change #(rf/dispatch [::window.events/update-focused])]
     (reagent/create-class
      {:component-did-mount
-      #(.addEventListener frame-window
-                          "wheel"
-                          input.impl.wheel/handler!
-                          #js {:passive false})
+      (fn []
+        (.addEventListener frame-window
+                           "wheel"
+                           input.impl.wheel/handler!
+                           #js {:passive false})
+        (doseq [channel ["focus" "blur"]]
+          (.addEventListener frame-window channel on-focus-change)))
 
       :component-will-unmount
-      #(.removeEventListener frame-window
-                             "wheel"
-                             input.impl.wheel/handler!)
+      (fn []
+        (.removeEventListener frame-window "wheel" input.impl.wheel/handler!)
+        (doseq [channel ["focus" "blur"]]
+          (.removeEventListener frame-window channel on-focus-change)))
 
       :reagent-render #()})))
 

@@ -44,8 +44,6 @@
         ["leaved-fullscreen" [::window.events/set-fullscreen false]]
         ["minimized" [::window.events/set-minimized true]]
         ["restored" [::window.events/set-minimized false]]
-        ["focused" [::window.events/set-focused true]]
-        ["blurred" [::window.events/set-focused false]]
         ["update-available" [::update-available]]
         ["document-opened-from-args" [::document.events/load-from-args]]]
        (mapv (partial vector ::effects/ipc-on))))

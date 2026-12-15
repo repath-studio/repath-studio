@@ -22,11 +22,6 @@
  (fn [db [_ state]]
    (assoc-in db [:window :minimized] state)))
 
-(rf/reg-event-db
- ::set-focused
- (fn [db [_ focused]]
-   (window.handlers/set-focused db focused)))
-
 (rf/reg-event-fx
  ::update-focused
  [(rf/inject-cofx ::window.effects/focused)]
