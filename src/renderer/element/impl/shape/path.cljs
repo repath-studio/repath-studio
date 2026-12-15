@@ -241,7 +241,9 @@
                           (render-arms props index segment transform))))
          (into [:g]))))
 
-(m/=> translate-point [:-> number? Vec2 PathPointType PathSegments PathSegment])
+(m/=> translate-point [:->
+                       number? Vec2 PathPointType PathSegments
+                       PathSegments])
 (defn translate-point
   [index delta point-type segments]
   (let [segment (aget segments index)
@@ -249,26 +251,17 @@
         cmd (utils.path/segment->command segment)]
     (case cmd
       "H"
-      (if (= point-type :end-point)
-        (let [new-seg (.slice segment)]
-          (aset new-seg 1 (utils.length/transform (aget segment 1) + dx))
-          (doto (.slice segments) (aset index new-seg)))
-        segments)
+      (when (= point-type :end-point)
+        (aset segment 1 (utils.length/transform (aget segment 1) + dx)))
 
       "V"
-      (if (= point-type :end-point)
-        (let [new-seg (.slice segment)]
-          (aset new-seg 1 (utils.length/transform (aget segment 1) + dy))
-          (doto (.slice segments) (aset index new-seg)))
-        segments)
+      (when (= point-type :end-point)
+        (aset segment 1 (utils.length/transform (aget segment 1) + dy)))
 
-      (let [[xi yi] (utils.path/point-indices cmd point-type)]
-        (if (and xi yi)
-          (let [new-seg (.slice segment)]
-            (aset new-seg xi (utils.length/transform (aget segment xi) + dx))
-            (aset new-seg yi (utils.length/transform (aget segment yi) + dy))
-            (doto (.slice segments) (aset index new-seg)))
-          segments)))))
+      (when-let [[xi yi] (utils.path/point-indices cmd point-type)]
+        (aset segment xi (utils.length/transform (aget segment xi) + dx))
+        (aset segment yi (utils.length/transform (aget segment yi) + dy))))
+    segments))
 
 (m/=> translate-controls [:->
                           int? Vec2 [:set keyword?] PathSegments

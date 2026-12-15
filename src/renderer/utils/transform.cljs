@@ -3,7 +3,8 @@
    [clojure.math :as math]
    [clojure.string :as string]
    [malli.core :as m]
-   [renderer.db :refer [BBox TransformationMatrix TransformOperation Vec2]]))
+   [renderer.db :refer [BBox TransformationMatrix TransformOperation Vec2]]
+   [renderer.utils.cache :as cache]))
 
 (def EPSILON 1e-6)
 
@@ -123,14 +124,13 @@
 (defn ->number
   [s]
   (when-let [s (string/trim (or s ""))]
-    (when (re-matches (re-pattern (str "^[+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)"
-                                       "([eE][+-]?[0-9]+)?$"))
+    (when (re-matches #"[+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)([eE][+-]?[0-9]+)?$"
                       s)
       (js/parseFloat s))))
 
 (defn tokenize
   [s]
-  (vec (remove string/blank? (string/split (or s "") (re-pattern "[, ]")))))
+  (vec (remove string/blank? (string/split (or s "") #"[, ]"))))
 
 (defn ->type
   [s]
@@ -197,10 +197,10 @@
     :matrix (parse-matrix args)
     nil))
 
-(defn parse
+(defn parse-ops
   [s]
   (when (and (string? s) (not (string/blank? s)))
-    (let [matches (re-seq (re-pattern "([a-zA-Z]+)(?:[(](.*?)[)])?") s)
+    (let [matches (re-seq #"([a-zA-Z]+)(?:[(](.*?)[)])?" s)
           ops (vec (map (fn [[_ op-type args]]
                           (parse-op (->type op-type) (tokenize args)))
                         matches))]
@@ -210,6 +210,8 @@
                                         matches))
                  (every? some? ops))
         ops))))
+
+(def parse (cache/memoize-bounded parse-ops))
 
 (defn op->matrix
   [[op-type & args]]

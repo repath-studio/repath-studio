@@ -106,13 +106,10 @@
   (let [new-v (.. e -target -value)]
     (if (or (string/blank? new-v) (js/isNaN new-v))
       (set! (.. e -target -value) value)
-      (let [segments (utils.path/string->segments d)
-            new-seg (.slice (aget segments index))]
-        (aset new-seg field-index new-v)
-        (let [new-segs (.slice segments)]
-          (aset new-segs index new-seg)
-          (rf/dispatch [::element.events/set-attr :d
-                        (utils.path/segments->string new-segs)]))))))
+      (let [segments (utils.path/string->segments d)]
+        (aset (aget segments index) field-index new-v)
+        (rf/dispatch [::element.events/set-attr :d
+                      (utils.path/segments->string segments)])))))
 
 (defn segment-input
   [{:keys [d index]} {:keys [field-index value id]}]

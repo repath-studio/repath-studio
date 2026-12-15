@@ -10,7 +10,8 @@
                         PathCommand
                         PathManipulation
                         PathPointType
-                        Vec2]]))
+                        Vec2]]
+   [renderer.utils.cache :as cache]))
 
 (m/=> get-d [:-> any? string?])
 (defn get-d
@@ -99,10 +100,19 @@
         [(- (* 2 ex) cp2-x)
          (- (* 2 ey) cp2-y)]))))
 
-(m/=> string->segments [:-> [:maybe string?] [:maybe PathSegments]])
-(defn string->segments
+(m/=> parse-segments [:-> [:maybe string?] [:maybe PathSegments]])
+(defn parse-segments
   [d]
   (some-> d svgpath .abs .-segments))
+
+(def segments-memo (cache/memoize-bounded parse-segments))
+
+(m/=> string->segments [:-> [:maybe string?] [:maybe PathSegments]])
+(defn string->segments
+  "Parses a path `d` string into absolute segments.
+   Results are cached and copied, so callers can mutate them."
+  [d]
+  (some-> d segments-memo (.map #(.slice %))))
 
 (m/=> segments->string [:-> PathSegments string?])
 (defn segments->string
