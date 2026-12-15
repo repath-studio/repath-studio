@@ -36,7 +36,7 @@
 (hierarchy/derive! :select ::drag)
 (hierarchy/derive! :clone ::drag)
 
-(defmethod tool.hierarchy/snapping-points [::transform ::selection-drag]
+(defmethod tool.hierarchy/snapping-points [::transform ::drag]
   [db]
   (let [selected (element.handlers/selected db)]
     (if (next selected)

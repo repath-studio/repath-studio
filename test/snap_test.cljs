@@ -68,7 +68,7 @@
          nearest-y (rf/subscribe [::snap.subs/nearest-y])]
      (testing "default state"
        (is @active?)
-       (is (= @opts #{:centroids :centers :midpoints :corners
+       (is (= @opts #{:centroids :centers :midpoints :corners :nodes
                       :alignment :grid :guides}))
        (is (empty? @snapping))
        (is (nil? @nearest-x))
