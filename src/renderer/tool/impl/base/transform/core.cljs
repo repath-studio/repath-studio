@@ -13,6 +13,7 @@
    [renderer.element.hierarchy :as element.hierarchy]
    [renderer.element.subs :as-alias element.subs]
    [renderer.hierarchy :as hierarchy]
+   [renderer.snap.handlers :as snap.handlers]
    [renderer.tool.events :as-alias tool.events]
    [renderer.tool.handlers :as tool.handlers]
    [renderer.tool.hierarchy :as tool.hierarchy]
@@ -30,6 +31,18 @@
    [renderer.utils.svg :as utils.svg]))
 
 (hierarchy/derive! ::transform ::tool.hierarchy/tool)
+
+(hierarchy/derive! :translate ::drag)
+(hierarchy/derive! :select ::drag)
+(hierarchy/derive! :clone ::drag)
+
+(defmethod tool.hierarchy/snapping-points [::transform ::selection-drag]
+  [db]
+  (let [selected (element.handlers/selected db)]
+    (if (next selected)
+      (utils.bounds/->snapping-points (element.handlers/bbox db)
+                                      (-> db :snap :options))
+      (snap.handlers/snapping-points db (filter :visible selected)))))
 
 (rf/dispatch [::action.events/register-action
               {:id :transform/toggle-aspect-ratio-lock

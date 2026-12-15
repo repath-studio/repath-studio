@@ -14,7 +14,6 @@
    [renderer.tool.impl.base.transform.core :as-alias transform]
    [renderer.tool.impl.base.transform.select :as transform.select]
    [renderer.tool.views :as tool.views]
-   [renderer.utils.bounds :as utils.bounds]
    [renderer.utils.element :as utils.element]
    [renderer.utils.extra :refer [rpartial]]
    [renderer.utils.math :as utils.math]
@@ -108,17 +107,6 @@
       (dissoc :clicked-element :pivot-point)
       (history.handlers/finalize (:timestamp e)
                                  [::move-selection "Move selection"])))
-
-(defmethod tool.hierarchy/snapping-points [::transform/transform :translate]
-  [db]
-  (let [selected (element.handlers/selected db)
-        options (-> db :snap :options)]
-    (cond
-      (not= (:state db) :idle)
-      (cond-> (snap.handlers/snapping-points db (filter :visible selected))
-        (seq (rest selected))
-        (into (utils.bounds/->snapping-points (element.handlers/bbox db)
-                                              options))))))
 
 (defmethod tool.hierarchy/snapping-elements [::transform/transform :translate]
   [db]

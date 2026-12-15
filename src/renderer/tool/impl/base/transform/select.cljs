@@ -9,7 +9,6 @@
    [renderer.i18n.views :as i18n.views]
    [renderer.input.db :refer [PointerEvent]]
    [renderer.input.handlers :as input.handlers]
-   [renderer.snap.handlers :as snap.handlers]
    [renderer.tool.db :refer [Handle]]
    [renderer.tool.handlers :as tool.handlers]
    [renderer.tool.hierarchy :as tool.hierarchy]
@@ -90,17 +89,6 @@
         (tool.handlers/set-state :idle)
         (history.handlers/finalize (:timestamp e)
                                    [::modify-selection "Modify selection"]))))
-
-(defmethod tool.hierarchy/snapping-points [::transform/transform :select]
-  [db]
-  (let [selected (element.handlers/selected db)
-        options (-> db :snap :options)]
-    (cond
-      (not= (:state db) :idle)
-      (cond-> (snap.handlers/snapping-points db (filter :visible selected))
-        (seq (rest selected))
-        (into (utils.bounds/->snapping-points (element.handlers/bbox db)
-                                              options))))))
 
 (defmethod tool.hierarchy/snapping-elements [::transform/transform :select]
   [db]

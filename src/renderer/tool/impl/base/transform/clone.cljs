@@ -10,8 +10,7 @@
    [renderer.tool.impl.base.transform.core :as-alias transform]
    [renderer.tool.impl.base.transform.select :as transform.select]
    [renderer.tool.impl.base.transform.translate :as transform.translate]
-   [renderer.tool.views :as tool.views]
-   [renderer.utils.bounds :as utils.bounds]))
+   [renderer.tool.views :as tool.views]))
 
 (defmethod tool.hierarchy/help [::transform/transform :clone]
   []
@@ -42,15 +41,6 @@
       (dissoc :clicked-element :pivot-point)
       (history.handlers/finalize (:timestamp e)
                                  [::clone-selection "Clone selection"])))
-
-(defmethod tool.hierarchy/snapping-points [::transform/transform :clone]
-  [db]
-  (let [selected (element.handlers/selected db)
-        options (-> db :snap :options)]
-    (cond-> (snap.handlers/snapping-points db (filter :visible selected))
-      (seq (rest selected))
-      (into (utils.bounds/->snapping-points (element.handlers/bbox db)
-                                            options)))))
 
 (defmethod tool.hierarchy/snapping-elements [::transform/transform :clone]
   [db]
