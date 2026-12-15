@@ -30,9 +30,7 @@
 (def Snap
   [:map {:closed true}
    [:active {:default true} boolean?]
-   [:options
-    {:default
-     #{:centers :centroids :midpoints :corners :alignment :grid :guides}}
+   [:options {:default (set (rest SnapOption))}
     SnapOptions]])
 
 (def Snapping
