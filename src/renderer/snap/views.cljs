@@ -39,31 +39,21 @@
         [(min from to) (max from to)]))))
 
 (defn axis-line
-  [match [line-min line-max] zoom]
+  [match [line-min line-max]]
   (let [{:keys [axis value]} match
-        x-axis? (= axis :x)]
-    [:line (cond-> {:shape-rendering "crispEdges"
-                    :pointer-events "none"
-                    :stroke "var(--accent)"
-                    :stroke-width (/ 1 zoom)
-                    :stroke-dasharray (/ 5 zoom)}
-             x-axis?
-             (assoc :x1 value
-                    :y1 line-min
-                    :x2 value
-                    :y2 line-max)
-
-             (not x-axis?)
-             (assoc :x1 line-min
-                    :y1 value
-                    :x2 line-max
-                    :y2 value))]))
+        [p1 p2] (if (= axis :x)
+                  [[value line-min] [value line-max]]
+                  [[line-min value] [line-max value]])]
+    [:g {:pointer-events "none"
+         :shape-rendering "crispEdges"}
+     [utils.svg/line p1 p2 :stroke "var(--accent-foreground)"]
+     [utils.svg/line p1 p2 :stroke-dasharray 5]]))
 
 (defn labeled-point
   [at text margin]
   (let [[x y] (utils.math/v-add at [margin margin])]
     [:<>
-     [utils.svg/times at]
+     [utils.svg/dot at]
      [utils.svg/label text
       {:x x
        :y y
@@ -84,7 +74,7 @@
         segment (segment-bounds match snapped-base)]
     [:<>
      (when segment
-       [axis-line match segment zoom])
+       [axis-line match segment])
 
      (when point
        (if label

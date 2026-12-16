@@ -19,7 +19,7 @@
                     :fill "var(--accent)"
                     :stroke "var(--accent-foreground)"
                     :stroke-opacity ".5"
-                    :r (/ 4 zoom)}] children)))
+                    :r (/ 3 zoom)}] children)))
 
 (m/=> line [:-> Vec2 Vec2 [:* any?] any?])
 (defn line
