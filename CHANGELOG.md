@@ -3,20 +3,27 @@
 All notable user facing changes to this project will be documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.4.32] - 2026-12-16
 
 **Added**
 
+- Easing animation actions [#258](https://github.com/repath-studio/repath-studio/pull/258)
+- Multiline text element and tool [#259](https://github.com/repath-studio/repath-studio/pull/259)
 - Dedicated centroid snapping option
 
 **Changed**
 
 - Reintroduce half major ruler lines
+- Enhance performance
+- Snap to nodes is enabled by default
+- Source snapping points on multiselect transform are based on the united bounds
+- Simplify snap indicators
 
 **Fixed**
 
 - Scale of translated svg
 - Regular polygon bbox
+- Focus state updates when canvas is focused
 
 ## [0.4.31] - 2026-12-08
 
