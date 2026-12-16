@@ -11,7 +11,7 @@
    [renderer.element.views :as element.views]
    [renderer.hierarchy :as hierarchy]
    [renderer.tool.subs :as-alias tool.subs]
-   [renderer.utils.transform :as utils.transform]))
+   [renderer.utils.matrix :as utils.matrix]))
 
 (hierarchy/derive! ::element.hierarchy/text-content ::element.hierarchy/shape)
 (hierarchy/derive! ::element.hierarchy/text-content-child
@@ -32,7 +32,7 @@
 
 (defmethod element.hierarchy/transform ::element.hierarchy/text-content
   [el matrix]
-  (if-not (utils.transform/translation? matrix)
+  (if-not (utils.matrix/translation? matrix)
     (attribute.hierarchy/update-attr el :transform matrix)
     (let [[_ _ _ _ x y] matrix]
       (-> el

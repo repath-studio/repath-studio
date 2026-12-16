@@ -9,7 +9,7 @@
    [renderer.utils.element :as utils.element]
    [renderer.utils.length :as utils.length]
    [renderer.utils.math :as utils.math]
-   [renderer.utils.transform :as utils.transform]
+   [renderer.utils.matrix :as utils.matrix]
    [renderer.utils.vec :as utils.vec]))
 
 (hierarchy/derive! ::element.hierarchy/poly ::element.hierarchy/shape)
@@ -58,9 +58,8 @@
   [el transform]
   (let [points (-> el :attrs :points utils.attribute/points->vec)
         pts (mapv (fn [[x y]]
-                    (utils.transform/point transform
-                                           [(utils.length/unit->px x)
-                                            (utils.length/unit->px y)]))
+                    (utils.matrix/point transform [(utils.length/unit->px x)
+                                                   (utils.length/unit->px y)]))
                   points)
         xs (map first pts)
         ys (map second pts)]
@@ -168,7 +167,7 @@
   (let [pos (utils.element/untransform-point transform position)
         closest (some-> (closest-edge el pos) :position)]
     (when closest
-      (utils.transform/point transform closest))))
+      (utils.matrix/point transform closest))))
 
 (defmethod element.hierarchy/insert-point ::element.hierarchy/poly
   [el transform position]
@@ -202,6 +201,6 @@
              [:attrs :points]
              #(->> (into [] partition-to-px (utils.attribute/str->seq %))
                    (mapcat (fn [point]
-                             (->> (utils.transform/point matrix point)
+                             (->> (utils.matrix/point matrix point)
                                   (mapv utils.attribute/->fixed))))
                    (string/join " "))))

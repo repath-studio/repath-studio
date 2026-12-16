@@ -16,6 +16,7 @@
    [renderer.utils.attribute :as utils.attribute]
    [renderer.utils.length :as utils.length]
    [renderer.utils.math :as utils.math]
+   [renderer.utils.matrix :as utils.matrix]
    [renderer.utils.path :as utils.path]
    [renderer.utils.svg :as utils.svg]
    [renderer.utils.transform :as utils.transform]))
@@ -298,7 +299,7 @@
   [el]
   (let [transform @(rf/subscribe [::element.subs/transform (:id el)])
         [cx cy rx ry] (arc-params el)
-        wpoint (partial utils.transform/point transform)
+        wpoint (partial utils.matrix/point transform)
         center (wpoint [cx cy])
         edge-x (wpoint [(+ cx rx) cy])
         edge-y (wpoint [cx (- cy ry)])
@@ -334,10 +335,10 @@
 (defn transform-radii
   [el matrix]
   (let [[a b c d _e _f] matrix
-        swapped? (utils.transform/antidiagonal? matrix)
+        swapped? (utils.matrix/antidiagonal? matrix)
         {:keys [cx cy rx ry stroke-width]} (:attrs el)
         [cx cy rx ry] (mapv utils.length/unit->px [cx cy rx ry])
-        [cx cy] (utils.transform/point matrix [cx cy])
+        [cx cy] (utils.matrix/point matrix [cx cy])
         padding (/ (utils.length/unit->px stroke-width) 2)
         update-size (fn [ratio size]
                       (- (* (+ size padding) (abs ratio)) padding))
@@ -357,10 +358,9 @@
         center (subvec params 0 2)
         angle (fn [deg]
                 (drag-angle params center
-                            (utils.transform/point matrix
-                                                   (point old-params deg))
+                            (utils.matrix/point matrix (point old-params deg))
                             false))
-        mirror? (neg? (utils.transform/determinant matrix))
+        mirror? (neg? (utils.matrix/determinant matrix))
         start' (angle (start-angle el))
         end' (angle (end-angle el))]
     (-> el
@@ -371,8 +371,8 @@
 
 (defmethod element.hierarchy/transform :arc
   [el matrix]
-  (if-not (or (utils.transform/axis-aligned? matrix)
-              (utils.transform/antidiagonal? matrix))
+  (if-not (or (utils.matrix/axis-aligned? matrix)
+              (utils.matrix/antidiagonal? matrix))
     (attribute.hierarchy/update-attr el :transform matrix)
     (let [old-params (arc-params el)
           el (transform-radii el matrix)]

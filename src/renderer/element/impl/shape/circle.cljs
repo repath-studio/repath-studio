@@ -12,8 +12,8 @@
    [renderer.utils.attribute :as utils.attribute]
    [renderer.utils.length :as utils.length]
    [renderer.utils.math :as utils.math]
-   [renderer.utils.svg :as utils.svg]
-   [renderer.utils.transform :as utils.transform]))
+   [renderer.utils.matrix :as utils.matrix]
+   [renderer.utils.svg :as utils.svg]))
 
 (hierarchy/derive! :circle ::element.hierarchy/shape)
 
@@ -36,7 +36,7 @@
         [cx cy r stroke-width] (->> [cx cy r stroke-width]
                                     (map utils.length/unit->px))
         [a b c d _e _f] transform
-        [center-x center-y] (utils.transform/point transform [cx cy])
+        [center-x center-y] (utils.matrix/point transform [cx cy])
         radius (cond-> r stroke (+ (/ stroke-width 2)))
         half-x (* radius (Math/sqrt (+ (* a a) (* c c))))
         half-y (* radius (Math/sqrt (+ (* b b) (* d d))))]
@@ -86,7 +86,7 @@
   (let [transform @(rf/subscribe [::element.subs/transform (:id el)])
         {{:keys [cx cy r]} :attrs} el
         [cx cy r] (map utils.length/unit->px [cx cy r])
-        wpoint (partial utils.transform/point transform)
+        wpoint (partial utils.matrix/point transform)
         center (wpoint [cx cy])
         edge (wpoint [(+ cx r) cy])
         [label-x label-y] (wpoint [(+ cx (/ r 2)) cy])]
@@ -109,13 +109,13 @@
 
 (defmethod element.hierarchy/transform :circle
   [el matrix]
-  (if-not (utils.transform/uniform? matrix)
+  (if-not (utils.matrix/uniform? matrix)
     (attribute.hierarchy/update-attr el :transform matrix)
     (let [{:keys [cx cy r stroke-width]} (:attrs el)
           [cx cy r] (mapv utils.length/unit->px [cx cy r])
-          [cx cy] (utils.transform/point matrix [cx cy])
+          [cx cy] (utils.matrix/point matrix [cx cy])
           padding (/ (utils.length/unit->px stroke-width) 2)
-          [_ scale] (utils.transform/scale-rotation matrix)]
+          [_ scale] (utils.matrix/scale-rotation matrix)]
       (-> el
           (attribute.hierarchy/update-attr :cx (constantly cx))
           (attribute.hierarchy/update-attr :cy (constantly cy))

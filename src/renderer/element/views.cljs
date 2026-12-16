@@ -11,7 +11,7 @@
    [renderer.input.impl.pointer :as input.impl.pointer]
    [renderer.tool.impl.base.transform.core :as-alias tool.impl.base.transform]
    [renderer.tool.subs :as-alias tool.subs]
-   [renderer.utils.transform :as utils.transform]))
+   [renderer.utils.matrix :as utils.matrix]))
 
 (defn selection-label
   []
@@ -40,7 +40,7 @@
         handle-size @(rf/subscribe [::document.subs/handle-size])
         transform @(rf/subscribe [::element.subs/transform id])
         stroke-width (/ (* handle-size 2)
-                        (utils.transform/scale-factor transform))]
+                        (utils.matrix/scale-factor transform))]
     [tag (merge (dissoc attrs :style)
                 {:on-pointer-up pointer-handler
                  :on-pointer-down pointer-handler
@@ -58,7 +58,7 @@
         ignored? (contains? ignored-ids id)
         pointer-handler (partial input.impl.pointer/handler! el)
         handle-size @(rf/subscribe [::document.subs/handle-size])
-        stroke-width (/ handle-size (utils.transform/scale-factor transform))
+        stroke-width (/ handle-size (utils.matrix/scale-factor transform))
         idle? @(rf/subscribe [::tool.subs/idle?])
         transform? @(rf/subscribe [::tool.subs/active?
                                    ::tool.impl.base.transform/transform])
@@ -67,7 +67,7 @@
       (let [[min-x min-y max-x max-y] bbox
             corners [[min-x min-y] [max-x min-y]
                      [max-x max-y] [min-x max-y]]
-            world->local (partial utils.transform/inverse-point transform)
+            world->local (partial utils.matrix/inverse-point transform)
             points (->> corners
                         (map (comp (fn [[x y]] (str x "," y)) world->local))
                         (string/join " "))]

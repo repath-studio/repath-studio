@@ -13,8 +13,8 @@
    [renderer.utils.attribute :as utils.attribute]
    [renderer.utils.length :as utils.length]
    [renderer.utils.math :as utils.math]
-   [renderer.utils.path :as utils.path]
-   [renderer.utils.transform :as utils.transform]))
+   [renderer.utils.matrix :as utils.matrix]
+   [renderer.utils.path :as utils.path]))
 
 (hierarchy/derive! :brush ::element.hierarchy/custom)
 
@@ -139,9 +139,8 @@
   [el transform]
   (let [points (-> el :attrs :points points->vec)
         pts (mapv (fn [[x y _]]
-                    (utils.transform/point transform
-                                           [(utils.length/unit->px x)
-                                            (utils.length/unit->px y)]))
+                    (utils.matrix/point transform [(utils.length/unit->px x)
+                                                   (utils.length/unit->px y)]))
                   points)
         xs (map first pts)
         ys (map second pts)]
@@ -191,7 +190,7 @@
              #(->> (points->vec %)
                    (reduce (fn [points [x y pressure]]
                              (let [[x y] (mapv utils.length/unit->px [x y])
-                                   [x y] (utils.transform/point matrix [x y])]
+                                   [x y] (utils.matrix/point matrix [x y])]
                                (conj points
                                      (utils.attribute/->fixed x)
                                      (utils.attribute/->fixed y)

@@ -17,7 +17,7 @@
    [renderer.utils.element :as utils.element]
    [renderer.utils.extra :refer [rpartial]]
    [renderer.utils.math :as utils.math]
-   [renderer.utils.transform :as utils.transform]))
+   [renderer.utils.matrix :as utils.matrix]))
 
 (defmethod tool.hierarchy/help [::transform/transform :translate]
   []
@@ -35,7 +35,7 @@
         updated-transform (element.handlers/transform db id)
         landed (->> local-pointer-pos
                     (utils.element/untransform-point transform)
-                    (utils.transform/point updated-transform))
+                    (utils.matrix/point updated-transform))
         offset (utils.math/v-sub local-pointer-pos landed)]
     (element.handlers/translate db id offset)))
 

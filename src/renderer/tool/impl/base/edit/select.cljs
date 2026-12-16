@@ -11,7 +11,7 @@
    [renderer.tool.impl.base.edit.core :as-alias edit]
    [renderer.utils.bounds :as utils.bounds]
    [renderer.utils.element :as utils.element]
-   [renderer.utils.transform :as utils.transform]))
+   [renderer.utils.matrix :as utils.matrix]))
 
 (m/=> selectable? [:-> App Handle boolean?])
 (defn selectable?
@@ -19,7 +19,7 @@
   (and (:select-box db)
        (let [{:keys [position parent]} handle
              position (-> (element.handlers/transform db parent)
-                          (utils.transform/point position))]
+                          (utils.matrix/point position))]
          (-> (:select-box db)
              (utils.element/local-bbox)
              (utils.bounds/contained-point? position)))))

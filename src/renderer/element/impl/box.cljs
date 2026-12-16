@@ -9,7 +9,7 @@
    [renderer.tool.impl.element.core :as-alias element.core]
    [renderer.utils.element :as utils.element]
    [renderer.utils.length :as utils.length]
-   [renderer.utils.transform :as utils.transform]))
+   [renderer.utils.matrix :as utils.matrix]))
 
 (hierarchy/derive! ::element.hierarchy/box ::element.hierarchy/renderable)
 
@@ -52,7 +52,7 @@
   (let [{{:keys [x y width height]} :attrs} el
         [x y width height] (mapv utils.length/unit->px [x y width height])]
     (->> [x y (+ x width) (+ y height)]
-         (utils.transform/aabb transform))))
+         (utils.matrix/aabb transform))))
 
 (defmethod element.hierarchy/area ::element.hierarchy/box
   [el]
@@ -72,7 +72,7 @@
 (defmethod element.hierarchy/transform ::element.hierarchy/box
   [el matrix]
   (let [[sx _ _ sy tx ty] matrix]
-    (if-not (and (utils.transform/axis-aligned? matrix)
+    (if-not (and (utils.matrix/axis-aligned? matrix)
                  (pos? sx)
                  (pos? sy))
       (attribute.hierarchy/update-attr el :transform matrix)

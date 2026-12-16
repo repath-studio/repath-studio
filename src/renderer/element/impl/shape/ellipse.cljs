@@ -12,8 +12,8 @@
    [renderer.utils.attribute :as utils.attribute]
    [renderer.utils.length :as utils.length]
    [renderer.utils.math :as utils.math]
-   [renderer.utils.svg :as utils.svg]
-   [renderer.utils.transform :as utils.transform]))
+   [renderer.utils.matrix :as utils.matrix]
+   [renderer.utils.svg :as utils.svg]))
 
 (hierarchy/derive! :ellipse ::element.hierarchy/shape)
 
@@ -38,7 +38,7 @@
         [cx cy rx ry stroke-width] (->> [cx cy rx ry stroke-width]
                                         (map utils.length/unit->px))
         [a b c d _e _f] transform
-        [center-x center-y] (utils.transform/point transform [cx cy])
+        [center-x center-y] (utils.matrix/point transform [cx cy])
         rx (cond-> rx stroke (+ (/ stroke-width 2)))
         ry (cond-> ry stroke (+ (/ stroke-width 2)))
         half-x (Math/sqrt (+ (* a a rx rx) (* c c ry ry)))
@@ -100,7 +100,7 @@
   (let [transform @(rf/subscribe [::element.subs/transform (:id el)])
         {{:keys [cx cy rx ry]} :attrs} el
         [cx cy rx ry] (mapv utils.length/unit->px [cx cy rx ry])
-        wpoint (partial utils.transform/point transform)
+        wpoint (partial utils.matrix/point transform)
         center (wpoint [cx cy])
         edge-x (wpoint [(+ cx rx) cy])
         edge-y (wpoint [cx (- cy ry)])
@@ -135,14 +135,14 @@
 
 (defmethod element.hierarchy/transform :ellipse
   [el matrix]
-  (if-not (or (utils.transform/axis-aligned? matrix)
-              (utils.transform/antidiagonal? matrix))
+  (if-not (or (utils.matrix/axis-aligned? matrix)
+              (utils.matrix/antidiagonal? matrix))
     (attribute.hierarchy/update-attr el :transform matrix)
     (let [[a b c d _e _f] matrix
-          swapped? (utils.transform/antidiagonal? matrix)
+          swapped? (utils.matrix/antidiagonal? matrix)
           {:keys [cx cy rx ry stroke-width]} (:attrs el)
           [cx cy rx ry] (mapv utils.length/unit->px [cx cy rx ry])
-          [cx cy] (utils.transform/point matrix [cx cy])
+          [cx cy] (utils.matrix/point matrix [cx cy])
           padding (/ (utils.length/unit->px stroke-width) 2)
           update-size (fn [ratio size]
                         (- (* (+ size padding) (abs ratio)) padding))

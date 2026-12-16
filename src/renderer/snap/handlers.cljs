@@ -15,7 +15,7 @@
    [renderer.tool.hierarchy :as tool.hierarchy]
    [renderer.utils.element :as utils.element]
    [renderer.utils.math :as utils.math]
-   [renderer.utils.transform :as utils.transform]))
+   [renderer.utils.matrix :as utils.matrix]))
 
 (m/=> active? [:-> App boolean?])
 (defn active?
@@ -60,7 +60,7 @@
     (into []
           (comp (remove excluded?)
                 (map (fn [point]
-                       (with-meta (utils.transform/point transform point)
+                       (with-meta (utils.matrix/point transform point)
                          (assoc (meta point) :id id)))))
           (element.hierarchy/self-snapping-points el))))
 

@@ -4,6 +4,7 @@
    [clojure.string :as string]
    [renderer.element.hierarchy :as element.hierarchy]
    [renderer.utils.element :as utils.element]
+   [renderer.utils.matrix :as utils.matrix]
    [renderer.utils.transform :as utils.transform]))
 
 (def test-cases
@@ -196,7 +197,7 @@
     (testing label
       (is (= (:attrs (element.hierarchy/transform
                       el
-                      (utils.transform/translate (:offset translate))))
+                      (utils.matrix/translate (:offset translate))))
              (:result translate))))))
 
 (deftest scaling
@@ -208,7 +209,7 @@
     (testing (str label " at " pivot)
       (is (= (:attrs (element.hierarchy/transform
                       el
-                      (utils.transform/scale-about [2 2] pivot)))
+                      (utils.matrix/scale-about [2 2] pivot)))
              result)))))
 
 (deftest bounding-box
@@ -239,7 +240,7 @@
                  :y "0"
                  :width "100"
                  :height "50"}}
-    :rotate [{:matrix (utils.transform/rotate 90 50 25)
+    :rotate [{:matrix (utils.matrix/rotate 90 50 25)
               :result {:x "25"
                        :y "-25"
                        :width "50"
@@ -252,12 +253,12 @@
                  :cy "0"
                  :rx "100"
                  :ry "50"}}
-    :rotate [{:matrix (utils.transform/rotate 90 0 0)
+    :rotate [{:matrix (utils.matrix/rotate 90 0 0)
               :result {:cx "0"
                        :cy "0"
                        :rx "50"
                        :ry "100"}}
-             {:matrix (utils.transform/rotate 180 0 0)
+             {:matrix (utils.matrix/rotate 180 0 0)
               :result {:cx "0"
                        :cy "0"
                        :rx "100"
@@ -269,7 +270,7 @@
          :attrs {:cx "0"
                  :cy "0"
                  :r "50"}}
-    :rotate [{:matrix (utils.transform/rotate 90 10 10)
+    :rotate [{:matrix (utils.matrix/rotate 90 10 10)
               :result {:cx "20"
                        :cy "0"
                        :r "50"}}]}])
@@ -294,7 +295,7 @@
                       :y "0"
                       :width "100"
                       :height "50"}}
-          matrix (utils.transform/rotate 45 50 25)
+          matrix (utils.matrix/rotate 45 50 25)
           attrs (:attrs (element.hierarchy/transform el matrix))]
       (is (= (select-keys attrs [:x :y :width :height])
              {:x "0"

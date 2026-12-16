@@ -9,7 +9,7 @@
    [renderer.input.handlers :as input.handlers]
    [renderer.utils.attribute :as utils.attribute]
    [renderer.utils.length :as utils.length]
-   [renderer.utils.transform :as utils.transform]))
+   [renderer.utils.matrix :as utils.matrix]))
 
 (hierarchy/derive! :line ::element.hierarchy/shape)
 
@@ -74,7 +74,7 @@
   [el transform]
   (let [{{:keys [x1 y1 x2 y2]} :attrs} el
         [x1 y1 x2 y2] (mapv utils.length/unit->px [x1 y1 x2 y2])
-        [[x1 y1] [x2 y2]] (map (partial utils.transform/point transform)
+        [[x1 y1] [x2 y2]] (map (partial utils.matrix/point transform)
                                [[x1 y1] [x2 y2]])]
     [(min x1 x2) (min y1 y2) (max x1 x2) (max y1 y2)]))
 
@@ -98,8 +98,8 @@
   [el matrix]
   (let [{:keys [x1 y1 x2 y2]} (:attrs el)
         px (partial mapv utils.length/unit->px)
-        [x1 y1] (utils.transform/point matrix (px [x1 y1]))
-        [x2 y2] (utils.transform/point matrix (px [x2 y2]))]
+        [x1 y1] (utils.matrix/point matrix (px [x1 y1]))
+        [x2 y2] (utils.matrix/point matrix (px [x2 y2]))]
     (-> el
         (attribute.hierarchy/update-attr :x1 (constantly x1))
         (attribute.hierarchy/update-attr :y1 (constantly y1))

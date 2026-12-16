@@ -16,8 +16,8 @@
    [renderer.tool.subs :as-alias tool.subs]
    [renderer.tool.views :as tool.views]
    [renderer.utils.key :as utils.key]
-   [renderer.utils.svg :as utils.svg]
-   [renderer.utils.transform :as utils.transform]))
+   [renderer.utils.matrix :as utils.matrix]
+   [renderer.utils.svg :as utils.svg]))
 
 (hierarchy/derive! ::edit ::tool.hierarchy/tool)
 
@@ -48,13 +48,12 @@
                           (map (fn [handle]
                                  [tool.views/handle
                                   (assoc handle :position
-                                         (utils.transform/point
+                                         (utils.matrix/point
                                           transform (:position handle)))]))
                           (into [:g]))
 
                      (when-let [centroid (element.hierarchy/centroid el)]
-                       [utils.svg/dot (utils.transform/point transform
-                                                             centroid)
+                       [utils.svg/dot (utils.matrix/point transform centroid)
                         [:title (i18n.views/t [::centroid "Centroid"])]])])))
            (into [:g [element.hierarchy/render select-box]
                   (when insertion-point

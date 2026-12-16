@@ -23,8 +23,8 @@
    [renderer.utils.element :as utils.element]
    [renderer.utils.extra :refer [rpartial]]
    [renderer.utils.math :as utils.math]
+   [renderer.utils.matrix :as utils.matrix]
    [renderer.utils.path :as utils.path]
-   [renderer.utils.transform :as utils.transform]
    [renderer.utils.vec :as utils.vec]))
 
 (m/=> path [:function
@@ -163,8 +163,8 @@
   ([db id]
    (let [el (entity db id)]
      (if-let [parent-id (:parent el)]
-       (utils.transform/compose (transform db parent-id)
-                                (utils.element/own-transform el))
+       (utils.matrix/compose (transform db parent-id)
+                             (utils.element/own-transform el))
        (utils.element/own-transform el)))))
 
 (m/=> container-local-point [:-> App ElementId Vec2 Vec2])
@@ -184,7 +184,7 @@
 (m/=> container-scale-offset [:-> App ElementId Vec2 Vec2])
 (defn container-scale-offset
   [db id offset]
-  (utils.transform/offset (transform db id) offset))
+  (utils.matrix/offset (transform db id) offset))
 
 (m/=> local-bbox [:-> App ElementId [:maybe BBox]])
 (defn local-bbox
@@ -204,7 +204,7 @@
                                     resolve-child))]
                         (when bbox
                           (-> (utils.element/transform-attr child)
-                              (utils.transform/aabb bbox))))))
+                              (utils.matrix/aabb bbox))))))
                (keep identity)
                (apply utils.bounds/union))))
 
@@ -225,7 +225,7 @@
 
       (utils.element/svg? el)
       (when-let [bbox (local-bbox db id)]
-        (utils.transform/aabb (transform db id) bbox))
+        (utils.matrix/aabb (transform db id) bbox))
 
       :else
       (element.hierarchy/bbox el (transform db id)
@@ -262,9 +262,9 @@
       (update-in db (path db id) dissoc :bbox)
       (reduce (fn [db [child-id bbox]]
                 (assoc-in db (conj (path db child-id) :bbox)
-                          (utils.transform/aabb el-transform bbox)))
+                          (utils.matrix/aabb el-transform bbox)))
               (assoc-in db (conj (path db id) :bbox)
-                        (utils.transform/aabb el-transform own))
+                        (utils.matrix/aabb el-transform own))
               children))))
 
 (m/=> refresh-node [:-> App ElementId App])
@@ -845,7 +845,7 @@
       (reduce (rpartial translate-raw offset) db (:children el))
       (update-el-raw db id
                      (fn [e]
-                       (let [m (utils.transform/translate
+                       (let [m (utils.matrix/translate
                                 (container-scale-offset
                                  db (or (:parent e) (:id e)) offset))]
                          (if (and (utils.element/transformed? e)
@@ -877,7 +877,7 @@
          bounds (or (:bbox el)
                     (cond-> (utils.element/local-bbox el resolve-child)
                       (utils.element/transformed? el)
-                      (utils.transform/aabb (utils.element/transform-attr el))))
+                      (utils.matrix/aabb (utils.element/transform-attr el))))
          center (utils.bounds/center bounds)]
      (translate db (utils.math/v-sub position center)))))
 
@@ -886,8 +886,8 @@
 (defn local-matrix
   [db id matrix]
   (let [p (transform db id)]
-    (utils.transform/compose (utils.transform/inverse p)
-                             (utils.transform/compose matrix p))))
+    (utils.matrix/compose (utils.matrix/inverse p)
+                          (utils.matrix/compose matrix p))))
 
 (m/=> apply-transform [:-> App Element TransformationMatrix Element])
 (defn apply-transform
@@ -902,7 +902,7 @@
 (defn scale-by-transform
   [db id ratio pivot-point]
   (update-el-raw db id (fn [e]
-                         (->> (utils.transform/scale-about ratio pivot-point)
+                         (->> (utils.matrix/scale-about ratio pivot-point)
                               (apply-transform db e)))))
 
 (m/=> transform-scale? [:-> App Element ElementId Vec2 boolean?])
@@ -912,7 +912,7 @@
        (or (utils.element/transformed? el)
            (= (:tag el) :text)
            (and (not= (first ratio) (second ratio))
-                (or (not (utils.transform/axis-aligned? (transform db id)))
+                (or (not (utils.matrix/axis-aligned? (transform db id)))
                     (utils.element/ratio-locked? el))))))
 
 (m/=> scale-leaf-raw [:-> App ElementId Vec2 Vec2 App])
@@ -932,8 +932,7 @@
       :else
       (update-el-raw db id
                      #(apply-transform
-                       db % (utils.transform/scale-about ratio
-                                                         pivot-point))))))
+                       db % (utils.matrix/scale-about ratio pivot-point))))))
 
 (m/=> scale-leaf [:-> App ElementId Vec2 Vec2 App])
 (defn scale-leaf
@@ -1024,7 +1023,7 @@
      (update-el id
                 (fn [e]
                   (let [[cx cy] pivot]
-                    (->> (utils.transform/rotate angle cx cy)
+                    (->> (utils.matrix/rotate angle cx cy)
                          (apply-transform db e))))))))
 
 (m/=> flip [:function
@@ -1045,9 +1044,9 @@
      (and pivot (utils.element/transformable? (entity db id)))
      (update-el id
                 (fn [e]
-                  (->> (utils.transform/scale-about (if (= :horizontal axis)
-                                                      [-1 1] [1 -1])
-                                                    pivot)
+                  (->> (utils.matrix/scale-about (if (= :horizontal axis)
+                                                   [-1 1] [1 -1])
+                                                 pivot)
                        (apply-transform db e)))))))
 
 (m/=> align [:function
@@ -1223,10 +1222,10 @@
 (defn boolean-path
   [db selected-elements operation]
   (let [el (first selected-elements)
-        parent-inv (utils.transform/inverse (transform db (:parent el)))
+        parent-inv (utils.matrix/inverse (transform db (:parent el)))
         to-parent-space (fn [el]
                           (let [m (->> (transform db (:id el))
-                                       (utils.transform/compose parent-inv))]
+                                       (utils.matrix/compose parent-inv))]
                             (-> el :attrs :d
                                 (svgpath)
                                 (.matrix (clj->js m))
@@ -1444,7 +1443,7 @@
                 (set-parent child-id (:parent el) index)
 
                 ;; Compose group transform into each children.
-                (not (utils.transform/identity? group-transform))
+                (not (utils.matrix/identity? group-transform))
                 (update-el child-id attribute.hierarchy/update-attr :transform
                            group-transform)
 

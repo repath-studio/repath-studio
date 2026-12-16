@@ -7,7 +7,7 @@
    [renderer.element.subs :as-alias element.subs]
    [renderer.hierarchy :as hierarchy]
    [renderer.utils.element :as utils.element]
-   [renderer.utils.transform :as utils.transform]))
+   [renderer.utils.matrix :as utils.matrix]))
 
 (hierarchy/derive! ::element.hierarchy/renderable ::element.hierarchy/element)
 
@@ -32,7 +32,7 @@
 (defmethod element.hierarchy/bbox ::element.hierarchy/renderable
   [el transform & more]
   (some->> (:bbox (utils.element/get-computed-styles el (first more)))
-           (utils.transform/aabb transform)))
+           (utils.matrix/aabb transform)))
 
 (defmethod element.hierarchy/transform ::element.hierarchy/renderable
   [el matrix]

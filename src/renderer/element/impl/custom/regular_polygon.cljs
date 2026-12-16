@@ -14,6 +14,7 @@
    [renderer.utils.attribute :as utils.attribute]
    [renderer.utils.length :as utils.length]
    [renderer.utils.math :as utils.math]
+   [renderer.utils.matrix :as utils.matrix]
    [renderer.utils.svg :as utils.svg]
    [renderer.utils.transform :as utils.transform]))
 
@@ -128,7 +129,7 @@
 
 (defmethod element.hierarchy/bbox :regular-polygon
   [el transform]
-  (let [pts (mapv (partial utils.transform/point transform) (vertices el))
+  (let [pts (mapv (partial utils.matrix/point transform) (vertices el))
         xs (map first pts)
         ys (map second pts)]
     [(apply min xs) (apply min ys) (apply max xs) (apply max ys)]))
@@ -179,7 +180,7 @@
         {{:keys [cx cy r]} :attrs} el
         [cx cy r] (mapv utils.length/unit->px [cx cy r])
         [vx vy] (first (vertices el))
-        wpoint (partial utils.transform/point transform)
+        wpoint (partial utils.matrix/point transform)
         center (wpoint [cx cy])
         edge (wpoint [vx vy])
         [label-x label-y] (wpoint [(/ (+ cx vx) 2) (/ (+ cy vy) 2)])]
@@ -197,12 +198,12 @@
 
 (defmethod element.hierarchy/transform :regular-polygon
   [el matrix]
-  (if-not (and (utils.transform/uniform? matrix)
-               (pos? (utils.transform/determinant matrix)))
+  (if-not (and (utils.matrix/uniform? matrix)
+               (pos? (utils.matrix/determinant matrix)))
     (attribute.hierarchy/update-attr el :transform matrix)
     (let [[cx cy] (element.hierarchy/centroid el)
-          [ncx ncy] (utils.transform/point matrix [cx cy])
-          [angle scale] (utils.transform/scale-rotation matrix)]
+          [ncx ncy] (utils.matrix/point matrix [cx cy])
+          [angle scale] (utils.matrix/scale-rotation matrix)]
       (-> el
           (attribute.hierarchy/update-attr :cx + (- ncx cx))
           (attribute.hierarchy/update-attr :cy + (- ncy cy))

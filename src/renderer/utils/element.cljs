@@ -22,6 +22,7 @@
    [renderer.utils.dom :as utils.dom]
    [renderer.utils.length :as utils.length]
    [renderer.utils.map :as utils.map]
+   [renderer.utils.matrix :as utils.matrix]
    [renderer.utils.transform :as utils.transform]))
 
 (m/=> root? [:-> Element boolean?])
@@ -93,10 +94,10 @@
                     [s s]))
         tx (+ x (/ (- width (* sx vb-w)) 2))
         ty (+ y (/ (- height (* sy vb-h)) 2))]
-    (-> (utils.transform/translate tx ty)
-        (utils.transform/compose (utils.transform/scale [sx sy]))
-        (utils.transform/compose (utils.transform/translate (- vb-x)
-                                                            (- vb-y))))))
+    (-> (utils.matrix/translate tx ty)
+        (utils.matrix/compose (utils.matrix/scale [sx sy]))
+        (utils.matrix/compose (utils.matrix/translate (- vb-x)
+                                                      (- vb-y))))))
 
 (m/=> transform [:-> Element TransformationMatrix])
 (defn transform
@@ -111,43 +112,43 @@
                                  (string/lower-case)
                                  (string/starts-with? "none"))]
       (if-not (every? #(and (pos? %) (js/isFinite %)) [vb-w vb-h width height])
-        (utils.transform/translate x y)
+        (utils.matrix/translate x y)
         (view-box->transform [x y width height]
                              [vb-x vb-y vb-w vb-h]
                              preserve-none?)))
 
     :else
-    utils.transform/identity-transform))
+    utils.matrix/identity-transform))
 
 (m/=> own-transform [:-> Element TransformationMatrix])
 (defn own-transform
   [el]
   (if (root? el)
-    utils.transform/identity-transform
-    (utils.transform/compose (transform-attr el) (transform el))))
+    utils.matrix/identity-transform
+    (utils.matrix/compose (transform-attr el) (transform el))))
 
 (m/=> untransform-point [:-> TransformationMatrix Vec2 Vec2])
 (defn untransform-point
   [m point]
-  (utils.transform/inverse-point m point))
+  (utils.matrix/inverse-point m point))
 
 (defn local-bbox
   ([el]
-   (element.hierarchy/bbox el utils.transform/identity-transform))
+   (element.hierarchy/bbox el utils.matrix/identity-transform))
   ([el resolve-child]
    (element.hierarchy/bbox el
-                           utils.transform/identity-transform
+                           utils.matrix/identity-transform
                            resolve-child)))
 
 (defn own-bbox
   ([el]
    (-> (transform el)
-       (utils.transform/inverse)
-       (utils.transform/aabb (local-bbox el))))
+       (utils.matrix/inverse)
+       (utils.matrix/aabb (local-bbox el))))
   ([el resolve-child]
    (-> (transform el)
-       (utils.transform/inverse)
-       (utils.transform/aabb (local-bbox el resolve-child)))))
+       (utils.matrix/inverse)
+       (utils.matrix/aabb (local-bbox el resolve-child)))))
 
 (def properties-memo (memoize element.hierarchy/properties))
 
@@ -197,7 +198,7 @@
                  centroid
                  (conj (with-meta centroid {:label [::centroid "centroid"]})))
         with-id #(with-meta % (merge (meta %) {:id (:id el)}))
-        absolute #(with-meta (utils.transform/point el-transform %) (meta %))]
+        absolute #(with-meta (utils.matrix/point el-transform %) (meta %))]
     (into (mapv (comp with-id absolute) points)
           (cond-> []
             (:bbox el)
@@ -503,7 +504,7 @@
 (defn transformed?
   [el]
   (not (-> (transform-attr el)
-           (utils.transform/identity?))))
+           (utils.matrix/identity?))))
 
 (m/=> svg->data [:-> string? [:maybe map?]])
 (defn svg->data

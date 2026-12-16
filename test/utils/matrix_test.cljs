@@ -1,10 +1,10 @@
-(ns utils.transform-test
+(ns utils.matrix-test
   (:require
    [cljs.test :refer-macros [deftest testing is]]
    [clojure.test.check :as tc]
    [clojure.test.check.properties :as prop]
    [generators :as generators]
-   [renderer.utils.transform :as utils.transform :refer [identity-transform]]))
+   [renderer.utils.matrix :as utils.matrix :refer [identity-transform]]))
 
 (defn vec-near? [a b]
   (every? (fn [[x y]]
@@ -16,7 +16,7 @@
     (is (tc/quick-check 100
                         (prop/for-all [p generators/point]
                                       (let [r (-> identity-transform
-                                                  (utils.transform/point p))]
+                                                  (utils.matrix/point p))]
                                         (= p r)))))))
 
 (deftest test-compose-identity
@@ -24,8 +24,8 @@
     (is (tc/quick-check 100
                         (prop/for-all [m generators/matrix]
                                       (let [id identity-transform
-                                            r1 (utils.transform/compose m id)
-                                            r2 (utils.transform/compose id m)]
+                                            r1 (utils.matrix/compose m id)
+                                            r2 (utils.matrix/compose id m)]
                                         (and (vec-near? r1 m)
                                              (vec-near? r2 m))))))))
 
@@ -33,8 +33,8 @@
   (testing "composing a matrix with its inverse gives identity"
     (is (tc/quick-check 100
                         (prop/for-all [m generators/matrix]
-                                      (let [r (-> (utils.transform/inverse m)
-                                                  (utils.transform/compose m))]
+                                      (let [r (-> (utils.matrix/inverse m)
+                                                  (utils.matrix/compose m))]
                                         (vec-near? r identity-transform)))))))
 
 (deftest test-point-compositional
@@ -44,10 +44,10 @@
          (prop/for-all [m1 generators/matrix
                         m2 generators/matrix
                         p generators/point]
-                       (let [r1 (-> (utils.transform/compose m1 m2)
-                                    (utils.transform/point p))
-                             r2 (->> (utils.transform/point m2 p)
-                                     (utils.transform/point m1))]
+                       (let [r1 (-> (utils.matrix/compose m1 m2)
+                                    (utils.matrix/point p))
+                             r2 (->> (utils.matrix/point m2 p)
+                                     (utils.matrix/point m1))]
                          (vec-near? r1 r2)))))))
 
 (deftest test-inverse-point
@@ -55,8 +55,8 @@
     (is (tc/quick-check
          100
          (prop/for-all [m generators/matrix p generators/point]
-                       (let [r (->> (utils.transform/inverse-point m p)
-                                    (utils.transform/point m))]
+                       (let [r (->> (utils.matrix/inverse-point m p)
+                                    (utils.matrix/point m))]
                          (vec-near? r p)))))))
 
 (deftest test-aabb-identity
@@ -68,7 +68,7 @@
                        (let [w (max x1 x2)
                              h (max y1 y2)
                              bbox [x1 y1 w h]]
-                         (= (utils.transform/aabb identity-transform bbox)
+                         (= (utils.matrix/aabb identity-transform bbox)
                             bbox)))))))
 
 (deftest test-translate-inverse
@@ -76,9 +76,9 @@
     (is (tc/quick-check
          100
          (prop/for-all [tx generators/coord ty generators/coord]
-                       (let [t1 (utils.transform/translate tx ty)
-                             t2 (utils.transform/translate (- tx) (- ty))]
-                         (vec-near? (utils.transform/compose t1 t2)
+                       (let [t1 (utils.matrix/translate tx ty)
+                             t2 (utils.matrix/translate (- tx) (- ty))]
+                         (vec-near? (utils.matrix/compose t1 t2)
                                     identity-transform)))))))
 
 (deftest test-scale-inverse
@@ -86,9 +86,9 @@
     (is (tc/quick-check
          100
          (prop/for-all [sx generators/nz-coord sy generators/nz-coord]
-                       (let [s1 (utils.transform/scale [sx sy])
-                             s2 (utils.transform/scale [(/ 1 sx) (/ 1 sy)])]
-                         (vec-near? (utils.transform/compose s1 s2)
+                       (let [s1 (utils.matrix/scale [sx sy])
+                             s2 (utils.matrix/scale [(/ 1 sx) (/ 1 sy)])]
+                         (vec-near? (utils.matrix/compose s1 s2)
                                     identity-transform)))))))
 
 (defn near?
@@ -107,7 +107,7 @@
     :scale-rotation [0 1]}
 
    {:label "pure translation"
-    :matrix (utils.transform/translate 5 -3)
+    :matrix (utils.matrix/translate 5 -3)
     :translation? true
     :antidiagonal? false
     :uniform? true
@@ -115,7 +115,7 @@
     :scale-rotation [0 1]}
 
    {:label "uniform scale"
-    :matrix (utils.transform/scale [3 3])
+    :matrix (utils.matrix/scale [3 3])
     :translation? false
     :antidiagonal? false
     :uniform? true
@@ -123,7 +123,7 @@
     :scale-rotation [0 3]}
 
    {:label "non-uniform scale"
-    :matrix (utils.transform/scale [3 5])
+    :matrix (utils.matrix/scale [3 5])
     :translation? false
     :antidiagonal? false
     :uniform? false
@@ -139,7 +139,7 @@
     :scale-rotation [180 1]}
 
    {:label "skew (det 1 but not uniform)"
-    :matrix (utils.transform/skew-x 30)
+    :matrix (utils.matrix/skew-x 30)
     :translation? false
     :antidiagonal? false
     :uniform? false
@@ -147,7 +147,7 @@
     :scale-rotation [0 1]}
 
    {:label "quarter turn (antidiagonal)"
-    :matrix (utils.transform/rotate 90)
+    :matrix (utils.matrix/rotate 90)
     :translation? false
     :antidiagonal? true
     :uniform? true
@@ -190,11 +190,11 @@
   (doseq [{:keys [label matrix translation? antidiagonal? uniform?
                   det scale-rotation]}
           matrix-cases
-          :let [[deg mag] (utils.transform/scale-rotation matrix)]]
+          :let [[deg mag] (utils.matrix/scale-rotation matrix)]]
     (testing label
-      (is (= translation? (utils.transform/translation? matrix)))
-      (is (= antidiagonal? (utils.transform/antidiagonal? matrix)))
-      (is (= uniform? (utils.transform/uniform? matrix)))
-      (is (near? det (utils.transform/determinant matrix) 1e-6))
+      (is (= translation? (utils.matrix/translation? matrix)))
+      (is (= antidiagonal? (utils.matrix/antidiagonal? matrix)))
+      (is (= uniform? (utils.matrix/uniform? matrix)))
+      (is (near? det (utils.matrix/determinant matrix) 1e-6))
       (is (near? (first scale-rotation) deg 1e-6))
       (is (near? (second scale-rotation) mag)))))

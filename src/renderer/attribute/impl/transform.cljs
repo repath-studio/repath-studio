@@ -9,6 +9,7 @@
    [renderer.element.hierarchy :as-alias element.hierarchy]
    [renderer.i18n.views :as i18n.views]
    [renderer.utils.key :as utils.key]
+   [renderer.utils.matrix :as utils.matrix]
    [renderer.utils.transform :as utils.transform]
    [renderer.views :as views]))
 
@@ -41,7 +42,7 @@
              :defaults [0]
              :row :skew}]
    [:matrix {:labels ["a" "b" "c" "d" "e" "f"]
-             :defaults utils.transform/identity-transform}]])
+             :defaults utils.matrix/identity-transform}]])
 
 (def field-labels (into {} (map (juxt first (comp :labels second)) ops)))
 

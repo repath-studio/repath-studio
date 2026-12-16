@@ -10,7 +10,7 @@
    [renderer.hierarchy :as hierarchy]
    [renderer.input.handlers :as input.handlers]
    [renderer.input.impl.pointer :as input.impl.pointer]
-   [renderer.utils.transform :as utils.transform]))
+   [renderer.utils.matrix :as utils.matrix]))
 
 (hierarchy/derive! :guide ::element.hierarchy/custom)
 
@@ -125,7 +125,7 @@
 
 (defmethod element.hierarchy/transform :guide
   [el matrix]
-  (if-not (utils.transform/translation? matrix)
+  (if-not (utils.matrix/translation? matrix)
     el
     (let [[_ _ _ _ x y] matrix]
       (if (= (-> el :attrs :orientation) "vertical")

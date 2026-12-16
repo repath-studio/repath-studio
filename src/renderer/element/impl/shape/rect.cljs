@@ -10,7 +10,7 @@
    [renderer.utils.attribute :as utils.attribute]
    [renderer.utils.length :as utils.length]
    [renderer.utils.math :as utils.math]
-   [renderer.utils.transform :as utils.transform]))
+   [renderer.utils.matrix :as utils.matrix]))
 
 (hierarchy/derive! :rect ::element.hierarchy/box)
 (hierarchy/derive! :rect ::element.hierarchy/shape)
@@ -150,15 +150,15 @@
                                              (mapv utils.length/unit->px))
         padding (if stroke (/ stroke-width 2) 0)]
     (->> [(- x padding) (- y padding) (+ x width padding) (+ y height padding)]
-         (utils.transform/aabb transform))))
+         (utils.matrix/aabb transform))))
 
 (defmethod element.hierarchy/transform :rect
   [el matrix]
-  (if-not (or (utils.transform/axis-aligned? matrix)
-              (utils.transform/antidiagonal? matrix))
+  (if-not (or (utils.matrix/axis-aligned? matrix)
+              (utils.matrix/antidiagonal? matrix))
     (attribute.hierarchy/update-attr el :transform matrix)
     (let [[a b c d _e _f] matrix
-          swapped? (utils.transform/antidiagonal? matrix)
+          swapped? (utils.matrix/antidiagonal? matrix)
           {:keys [x y width height rx ry stroke-width]} (:attrs el)
           [x y w h stroke-width] (mapv utils.length/unit->px
                                        [x y width height stroke-width])
@@ -168,9 +168,8 @@
                     0)
           update-size (fn [ratio size]
                         (- (* (+ size stroke-width) (abs ratio)) stroke-width))
-          [ax ay] (utils.transform/point matrix [(- x padding) (- y padding)])
-          [bx by] (utils.transform/point matrix
-                                         [(+ x w padding) (+ y h padding)])
+          [ax ay] (utils.matrix/point matrix [(- x padding) (- y padding)])
+          [bx by] (utils.matrix/point matrix [(+ x w padding) (+ y h padding)])
           [w-ratio h-ratio] (if swapped? [c b] [a d])
           [w-src h-src] (if swapped? [h w] [w h])
           [rx-src ry-src] (if swapped? [ry-px rx-px] [rx-px ry-px])]

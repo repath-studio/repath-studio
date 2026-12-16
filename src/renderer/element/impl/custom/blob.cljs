@@ -16,8 +16,8 @@
    [renderer.utils.attribute :as utils.attribute]
    [renderer.utils.length :as utils.length]
    [renderer.utils.math :as utils.math]
+   [renderer.utils.matrix :as utils.matrix]
    [renderer.utils.svg :as utils.svg]
-   [renderer.utils.transform :as utils.transform]
    [renderer.views :as views]))
 
 (hierarchy/derive! :blob ::element.hierarchy/custom)
@@ -118,7 +118,7 @@
   (let [{{:keys [x y size]} :attrs} el
         [x y size] (mapv utils.length/unit->px [x y size])]
     (->> [x y (+ x size) (+ y size)]
-         (utils.transform/aabb transform))))
+         (utils.matrix/aabb transform))))
 
 (defmethod element.hierarchy/centroid :blob
   [el]
@@ -165,7 +165,7 @@
   (let [transform @(rf/subscribe [::element.subs/transform (:id el)])
         {{:keys [x y size]} :attrs} el
         [x y size] (mapv utils.length/unit->px [x y size])
-        wpoint (partial utils.transform/point transform)
+        wpoint (partial utils.matrix/point transform)
         start (wpoint [x y])
         end (wpoint (utils.math/v-add [x y] size))]
     [:<>
@@ -175,14 +175,13 @@
 (defmethod element.hierarchy/transform :blob
   [el matrix]
   (let [[sx _ _ sy _tx _ty] matrix]
-    (if-not (and (utils.transform/axis-aligned? matrix)
+    (if-not (and (utils.matrix/axis-aligned? matrix)
                  (pos? sx)
                  (= sx sy))
       (attribute.hierarchy/update-attr el :transform matrix)
       (let [{:keys [x y]} (:attrs el)
-            [x y] (utils.transform/point matrix
-                                         (mapv utils.length/unit->px
-                                               [x y]))]
+            [x y] (utils.matrix/point matrix (mapv utils.length/unit->px
+                                                   [x y]))]
         (-> el
             (attribute.hierarchy/update-attr :x (constantly x))
             (attribute.hierarchy/update-attr :y (constantly y))

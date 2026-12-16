@@ -15,9 +15,9 @@
    [renderer.utils.element :as utils.element]
    [renderer.utils.length :as utils.length]
    [renderer.utils.math :as utils.math]
+   [renderer.utils.matrix :as utils.matrix]
    [renderer.utils.path :as utils.path]
-   [renderer.utils.svg :as utils.svg]
-   [renderer.utils.transform :as utils.transform]))
+   [renderer.utils.svg :as utils.svg]))
 
 (hierarchy/derive! :path ::element.hierarchy/shape)
 
@@ -60,7 +60,7 @@
 
 (defn render-arms
   [{:keys [endpoints segments]} index segment transform]
-  (let [wpoint (partial utils.transform/point transform)
+  (let [wpoint (partial utils.matrix/point transform)
         prev-ep (some-> endpoints (get (dec index)) wpoint)
         cp0 (some-> segment (->px-point :start-control-point) wpoint)
         ep (some-> segment (->px-point :end-point) wpoint)]
@@ -196,7 +196,7 @@
         local (utils.element/untransform-point transform pos)
         closest (some-> d (utils.path/closest-point local))]
     (when closest
-      (utils.transform/point transform closest))))
+      (utils.matrix/point transform closest))))
 
 (defmethod element.hierarchy/insert-point :path
   [el transform pos]

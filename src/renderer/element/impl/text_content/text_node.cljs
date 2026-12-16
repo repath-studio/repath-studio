@@ -19,6 +19,7 @@
    [renderer.utils.font :as utils.font]
    [renderer.utils.key :as utils.key]
    [renderer.utils.length :as utils.length]
+   [renderer.utils.matrix :as utils.matrix]
    [renderer.utils.transform :as utils.transform]))
 
 (hierarchy/derive! :text-node ::element.hierarchy/text-content-child)
@@ -56,8 +57,8 @@
    layout. Unprojects it so the edit input lands over the actual glyphs."
   [el transform]
   (when-let [[x1 y1 x2 y2] (:bbox el)]
-    (let [[lx1 ly1] (utils.transform/inverse-point transform [x1 y1])
-          [lx2 ly2] (utils.transform/inverse-point transform [x2 y2])]
+    (let [[lx1 ly1] (utils.matrix/inverse-point transform [x1 y1])
+          [lx2 ly2] (utils.matrix/inverse-point transform [x2 y2])]
       [lx1 ly1 lx2 ly2])))
 
 (defn input-style

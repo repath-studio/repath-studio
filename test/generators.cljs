@@ -1,6 +1,7 @@
 (ns generators
-  (:require [clojure.test.check.generators :as gen]
-            [renderer.utils.transform :as utils.transform]))
+  (:require
+   [clojure.test.check.generators :as gen]
+   [renderer.utils.matrix :as utils.matrix]))
 
 (def coord (gen/fmap double (gen/choose -100 100)))
 
@@ -15,7 +16,7 @@
 
 (def matrix
   (gen/fmap (fn [[tx ty sx sy deg]]
-              (-> (utils.transform/translate tx ty)
-                  (utils.transform/compose (utils.transform/scale [sx sy]))
-                  (utils.transform/compose (utils.transform/rotate deg))))
+              (-> (utils.matrix/translate tx ty)
+                  (utils.matrix/compose (utils.matrix/scale [sx sy]))
+                  (utils.matrix/compose (utils.matrix/rotate deg))))
             (gen/tuple coord coord nz-coord nz-coord coord)))

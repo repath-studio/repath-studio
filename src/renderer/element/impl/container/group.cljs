@@ -12,7 +12,7 @@
    [renderer.tool.impl.base.transform.core :as-alias tool.impl.base.transform]
    [renderer.tool.subs :as-alias tool.subs]
    [renderer.utils.element :as utils.element]
-   [renderer.utils.transform :as utils.transform]))
+   [renderer.utils.matrix :as utils.matrix]))
 
 (hierarchy/derive! :g ::element.hierarchy/container)
 
@@ -37,14 +37,14 @@
            pointer-handler (partial input.impl.pointer/handler! el)
            handle-size @(rf/subscribe [::document.subs/handle-size])
            transform @(rf/subscribe [::element.subs/transform id])
-           stroke-width (/ handle-size (utils.transform/scale-factor transform))
+           stroke-width (/ handle-size (utils.matrix/scale-factor transform))
            transform? @(rf/subscribe [::tool.subs/active?
                                       ::tool.impl.base.transform/transform])]
        (when (and transform? bbox)
          (let [[min-x min-y max-x max-y] bbox
                corners [[min-x min-y] [max-x min-y]
                         [max-x max-y] [min-x max-y]]
-               world->local (partial utils.transform/inverse-point transform)
+               world->local (partial utils.matrix/inverse-point transform)
                points (->> corners
                            (map (comp (fn [[x y]] (str x "," y)) world->local))
                            (string/join " "))]

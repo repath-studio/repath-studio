@@ -26,6 +26,7 @@
    [renderer.utils.element :as utils.element]
    [renderer.utils.font :as utils.font]
    [renderer.utils.length :as utils.length]
+   [renderer.utils.matrix :as utils.matrix]
    [renderer.utils.transform :as utils.transform]
    [renderer.views :as views]))
 
@@ -70,7 +71,7 @@
 
 (defn local-bbox
   [el]
-  (element.hierarchy/bbox el utils.transform/identity-transform))
+  (element.hierarchy/bbox el utils.matrix/identity-transform))
 
 (defn tspans
   [el]
@@ -132,7 +133,7 @@
       (let [dom (measure-dom el)]
         (.appendChild svg dom)
         (let [bbox (some-> (utils.bounds/dom-el->bbox dom)
-                           (->> (utils.transform/aabb transform)))]
+                           (->> (utils.matrix/aabb transform)))]
           (.remove dom)
           bbox)))))
 
@@ -153,7 +154,7 @@
 
 (defmethod element.hierarchy/transform :multiline-text
   [el matrix]
-  (if-not (utils.transform/translation? matrix)
+  (if-not (utils.matrix/translation? matrix)
     (attribute.hierarchy/update-attr el :transform matrix)
     (let [[_ _ _ _ x y] matrix]
       (-> el
