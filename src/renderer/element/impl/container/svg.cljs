@@ -12,6 +12,7 @@
    [renderer.hierarchy :as hierarchy]
    [renderer.i18n.views :as i18n.views]
    [renderer.input.impl.pointer :as input.impl.pointer]
+   [renderer.tool.impl.element.core :as-alias element.core]
    [renderer.utils.element :as utils.element]
    [renderer.utils.length :as utils.length]
    [renderer.utils.transform :as utils.transform]))
@@ -49,6 +50,12 @@
      (/ (- y f) d)
      (/ w a)
      (/ h d)]))
+
+(defmethod element.hierarchy/snapping-points :svg
+  [el]
+  (let [[x y w h] (viewport-rect el)]
+    (mapv #(with-meta % {:label [::element.core/edge "edge"]})
+          [[x y] [(+ x w) y] [(+ x w) (+ y h)] [x (+ y h)]])))
 
 (defn render-label
   [el zoom pointer-handler]
