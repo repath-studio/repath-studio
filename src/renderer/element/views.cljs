@@ -35,9 +35,10 @@
 (defn ghost-element
   "Renders a ghost element on top of the actual element to ensure that the user
    can interact with it."
-  [el pointer-handler]
+  [el]
   (let [{:keys [attrs tag id]} el
         handle-size @(rf/subscribe [::document.subs/handle-size])
+        pointer-handler (partial input.impl.pointer/handler! el)
         transform @(rf/subscribe [::element.subs/transform id])
         stroke-width (/ (* handle-size 2)
                         (utils.matrix/scale-factor transform))]
@@ -80,10 +81,16 @@
                    :on-pointer-down pointer-handler
                    :on-pointer-move pointer-handler}]))))
 
+(defn render-child
+  [id]
+  (let [el @(rf/subscribe [::element.subs/entity id])]
+    (when (:visible el)
+      [element.hierarchy/render el])))
+
 (defn render-to-dom
   "We need a reagent form-3 component to set the style attribute manually.
    React expects a map, but we need to set a string to avoid serializing css."
-  [el _child-els _idle?]
+  [el]
   (let [ref (react/createRef)]
     (reagent/create-class
      {:display-name "element-renderer"
@@ -103,20 +110,17 @@
 
       :reagent-render
       (fn
-        [el child-els idle]
-        (let [{:keys [attrs tag title]} el
-              pointer-handler (partial input.impl.pointer/handler! el)]
+        [el]
+        (let [idle? @(rf/subscribe [::tool.subs/idle?])
+              {:keys [attrs tag title]} el]
           [:<>
            [tag (merge (dissoc attrs :style)
                        {:shape-rendering "geometricPrecision"
-                        :ref ref
-                        :on-pointer-up pointer-handler
-                        :on-pointer-down pointer-handler
-                        :on-pointer-move pointer-handler})
+                        :ref ref})
             (when title [:title title])
-            (for [child child-els]
-              ^{:key (:id child)}
-              [element.hierarchy/render child])]
+            (for [id (:children el)]
+              ^{:key id}
+              [render-child id])]
 
-           (when idle
-             [ghost-element el pointer-handler])]))})))
+           (when idle?
+             [ghost-element el])]))})))

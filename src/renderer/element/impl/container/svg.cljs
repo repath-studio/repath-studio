@@ -8,7 +8,7 @@
    [renderer.a11y.subs :as-alias a11y.subs]
    [renderer.document.subs :as-alias document.subs]
    [renderer.element.hierarchy :as element.hierarchy]
-   [renderer.element.subs :as-alias element.subs]
+   [renderer.element.views :as element.views]
    [renderer.hierarchy :as hierarchy]
    [renderer.i18n.views :as i18n.views]
    [renderer.input.impl.pointer :as input.impl.pointer]
@@ -88,7 +88,6 @@
       :reagent-render
       (fn [el]
         (let [{:keys [selected attrs children]} el
-              child-els @(rf/subscribe [::element.subs/filter-visible children])
               rect-attrs (select-keys attrs [:x :y :width :height])
               active-filter @(rf/subscribe [::a11y.subs/active-filter])
               zoom @(rf/subscribe [::document.subs/zoom])
@@ -118,6 +117,6 @@
               :on-pointer-move #(when selected (pointer-handler %))
               :on-pointer-down #(when (or selected (= (.-button %) 2))
                                   (pointer-handler %))}]
-            (for [el child-els]
-              ^{:key (:id el)}
-              [element.hierarchy/render el])]]))})))
+            (for [id children]
+              ^{:key id}
+              [element.views/render-child id])]]))})))

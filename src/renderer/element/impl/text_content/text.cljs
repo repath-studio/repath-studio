@@ -86,11 +86,10 @@
 
 (defmethod element.hierarchy/render :text
   [el]
-  (let [child-els @(rf/subscribe [::element.subs/filter-visible (:children el)])
-        idle? @(rf/subscribe [::tool.subs/idle?])
+  (let [idle? @(rf/subscribe [::tool.subs/idle?])
         editing? @(rf/subscribe [::tool.subs/editing?])
         text? (= (:tag el) :text)
         transform @(rf/subscribe [::element.subs/transform (:parent el)])]
     [:g {:cursor (when editing? "text")}
-     [element.views/render-to-dom el child-els idle?]
-     (when text? (text-ghosts el transform))]))
+     [element.views/render-to-dom el]
+     (when (and text? idle?) (text-ghosts el transform))]))

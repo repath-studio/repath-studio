@@ -86,6 +86,7 @@
 (defmethod element.hierarchy/render :multiline-text
   [el]
   (let [editing? @(rf/subscribe [::tool.subs/editing?])
+        idle? @(rf/subscribe [::tool.subs/idle?])
         hidden? (and (:selected el) editing?)
         pointer-handler (partial input.impl.pointer/handler! el)
         transform @(rf/subscribe [::element.subs/transform (:parent el)])]
@@ -96,7 +97,8 @@
                           :on-pointer-down pointer-handler
                           :on-pointer-move pointer-handler})]
            (tspans el))
-     [element.views/ghost-bbox el transform]]))
+     (when idle?
+       [element.views/ghost-bbox el transform])]))
 
 (defmethod element.hierarchy/render-to-string :multiline-text
   [el]

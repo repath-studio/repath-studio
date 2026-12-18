@@ -5,6 +5,7 @@
    [renderer.attribute.hierarchy :as attribute.hierarchy]
    [renderer.element.hierarchy :as element.hierarchy]
    [renderer.element.subs :as-alias element.subs]
+   [renderer.element.views :as element.views]
    [renderer.hierarchy :as hierarchy]
    [renderer.utils.element :as utils.element]
    [renderer.utils.matrix :as utils.matrix]))
@@ -13,11 +14,10 @@
 
 (defmethod element.hierarchy/render ::element.hierarchy/renderable
   [el]
-  (let [{:keys [children tag attrs]} el
-        child-elements @(rf/subscribe [::element.subs/filter-visible children])]
-    [tag attrs (for [child child-elements]
-                 ^{:key (:id child)}
-                 [element.hierarchy/render child])]))
+  (let [{:keys [children tag attrs]} el]
+    [tag attrs (for [id children]
+                 ^{:key id}
+                 [element.views/render-child id])]))
 
 (defmethod element.hierarchy/render-to-string ::element.hierarchy/renderable
   [el]

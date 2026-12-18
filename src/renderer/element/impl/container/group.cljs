@@ -7,6 +7,7 @@
    [renderer.document.subs :as-alias document.subs]
    [renderer.element.hierarchy :as element.hierarchy]
    [renderer.element.subs :as-alias element.subs]
+   [renderer.element.views :as element.views]
    [renderer.hierarchy :as hierarchy]
    [renderer.input.impl.pointer :as input.impl.pointer]
    [renderer.tool.impl.base.transform.core :as-alias tool.impl.base.transform]
@@ -26,12 +27,11 @@
 
 (defmethod element.hierarchy/render :g
   [el]
-  (let [{:keys [attrs children id bbox]} el
-        child-els @(rf/subscribe [::element.subs/filter-visible children])]
+  (let [{:keys [attrs children id bbox]} el]
     [:g (utils.element/style->map attrs)
-     (for [child child-els]
-       ^{:key (:id child)}
-       [element.hierarchy/render child])
+     (for [id children]
+       ^{:key id}
+       [element.views/render-child id])
      (let [ignored-ids @(rf/subscribe [::document.subs/ignored-ids])
            ignored? (contains? ignored-ids (:id el))
            pointer-handler (partial input.impl.pointer/handler! el)
