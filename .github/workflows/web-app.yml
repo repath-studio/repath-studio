@@ -48,14 +48,6 @@ jobs:
         env:
           SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v6.0.0
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5.0.0
-        with:
-          path: './resources/public'
-
       - name: Sentry release
         uses: getsentry/action-release@v3.9
         env:
@@ -66,6 +58,14 @@ jobs:
           environment: 'production'
           inject: true
           sourcemaps: './resources'
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v6.0.0
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: './resources/public'
 
       - name: Deploy to GitHub Pages
         id: deployment
