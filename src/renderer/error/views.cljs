@@ -11,8 +11,8 @@
 (m/=> submit-error-url [:-> string? string?])
 (defn submit-error-url
   [message]
-  (str "https://github.com/repath-studio/repath-studio/issues/new?"
-       "&title=" message
+  (str "https://github.com/repath-studio/repath-studio/issues/new?title="
+       (js/encodeURIComponent message)
        "&template=bug_report.md"))
 
 (defn message
