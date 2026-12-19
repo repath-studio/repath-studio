@@ -897,7 +897,6 @@
 
  :renderer.timeline.views
  {:speed "Velocità"
-  :no-filter "Nessun filtro"
   :filter "Filtro"
   :play "Riproduci"
   :pause "Pausa"}

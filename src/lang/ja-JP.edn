@@ -830,7 +830,6 @@
 
  :renderer.timeline.views
  {:speed "速度"
-  :no-filter "フィルタなし"
   :filter "フィルタ"
   :play "再生"
   :pause "一時停止"}

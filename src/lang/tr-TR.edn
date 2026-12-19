@@ -875,7 +875,6 @@
 
  :renderer.timeline.views
  {:speed "Hız"
-  :no-filter "Filtre yok"
   :filter "Filtre"
   :play "Oynat"
   :pause "Duraklat"}

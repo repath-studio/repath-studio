@@ -773,7 +773,6 @@
 
  :renderer.timeline.views
  {:speed "速度"
-  :no-filter "无过滤器"
   :filter "过滤器"
   :play "播放"
   :pause "暂停"}

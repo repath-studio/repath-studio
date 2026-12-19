@@ -823,7 +823,6 @@
 
  :renderer.timeline.views
  {:speed "속도"
-  :no-filter "필터 없음"
   :filter "필터"
   :play "재생"
   :pause "일시정지"}

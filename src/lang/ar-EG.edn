@@ -841,7 +841,6 @@
 
  :renderer.timeline.views
  {:speed "السرعة"
-  :no-filter "لا يوجد مرشح"
   :filter "مرشح"
   :play "تشغيل"
   :pause "إيقاف مؤقت"}

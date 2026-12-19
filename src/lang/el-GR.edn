@@ -908,7 +908,6 @@
 
  :renderer.timeline.views
  {:speed "Ταχύτητα"
-  :no-filter "Κανένα φίλτρο"
   :filter "Φίλτρο"
   :play "Αναπαραγωγή"
   :pause "Παύση"}
