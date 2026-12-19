@@ -146,7 +146,6 @@
     "electron": "45.6.2",
     "electron-builder": "26.18.0",
     "electron-builder-notarize": "1.5.2",
-    "highlight.js": "11.12.0",
     "imagetracerjs": "1.2.6",
     "js-beautify": "2.0.3",
     "karma": "6.4.4",
@@ -164,7 +163,6 @@
     "path-browserify": "1.0.1",
     "perfect-freehand": "1.2.3",
     "process": "0.11.10",
-    "puppeteer": "26.0.0",
     "pyodide": "314.0.8",
     "react": "19.3.1",
     "react-d3-tree": "3.6.7",
@@ -175,7 +173,6 @@
     "shx": "0.4.0",
     "snabbdom": "3.6.4",
     "sonner": "2.0.8",
-    "source-map-support": "0.5.21",
     "stream-browserify": "3.0.0",
     "style-to-object": "2.0.2",
     "svg-path-bbox": "2.1.0",
@@ -201,7 +198,6 @@
     "@parcel/watcher@2.6.0": true,
     "@sentry/capacitor@4.6.0": false,
     "@sentry/cli@3.8.2": true,
-    "electron-winstaller@5.4.0": false,
-    "puppeteer@26.0.0": false
+    "electron-winstaller@5.4.0": false
   }
 }
