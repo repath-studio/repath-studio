@@ -7,7 +7,7 @@
   "license": "AGPL-3.0",
   "version": "0.4.32",
   "scripts": {
-    "upgrade": "npx npm-check-updates -u -x 'typescript' --cooldown 7d",
+    "upgrade": "npx npm-check-updates -u -x 'typescript,@sentry/react' --cooldown 7d",
     "fonts:text": "npx shx mkdir -p resources/public/css/files && npx shx cp node_modules/@fontsource/noto-sans/files/noto-sans-latin-[1-9]00-*.woff resources/public/css/files",
     "fonts:variable": "npx shx mkdir -p resources/public/css/files && npx shx cp node_modules/@fontsource-variable/noto-sans/files/*-wght-*.woff2 node_modules/@fontsource-variable/noto-sans-mono/files/*-wght-*.woff2 resources/public/css/files",
     "pyodide": "npx shx cp -r node_modules/pyodide/. resources/public/pyodide && node src/build/fetch-pyodide-wheels.mjs",
@@ -134,7 +134,7 @@
     "@radix-ui/react-tooltip": "1.4.4",
     "@sentry/capacitor": "4.6.0",
     "@sentry/cli": "3.8.2",
-    "@sentry/react": "11.24.0",
+    "@sentry/react": "11.16.0",
     "@tailwindcss/cli": "4.3.5",
     "@xzdarcy/react-timeline-editor": "1.0.0",
     "acorn": "8.19.0",
@@ -195,9 +195,7 @@
   "overrides": {
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "@sentry/core": "11.21.0",
-    "@sentry/browser": "11.21.0",
-    "@sentry/react": "11.24.0"
+    "@sentry/react": "11.16.0"
   },
   "allowScripts": {
     "@parcel/watcher@2.6.0": true,
