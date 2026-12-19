@@ -176,11 +176,13 @@
                                     App])
 (defn update-snapping-points-cache
   [db els]
-  (let [options (-> db :snap :options)]
+  (let [options (-> db :snap :options)
+        ids (into #{} (map :id) els)]
     (update-snapping db
                      #(assoc % :snapping-points-cache
                              (reduce (partial add-to-cache db options)
-                                     (or (:snapping-points-cache %) {})
+                                     (select-keys
+                                      (:snapping-points-cache %) ids)
                                      els)))))
 
 (m/=> snapping-points [:-> App [:maybe [:sequential Element]] [:vector Vec2]])
@@ -295,8 +297,14 @@
 (defn delete-from-tree
   [db element-ids]
   (let [elements (element.handlers/entities db (vec element-ids))
-        points (snapping-points db elements)]
-    (update-tree db kdtree/delete points)))
+        points (snapping-points db elements)
+        deleted-ids (filter #(nil? (element.handlers/entity db %))
+                            element-ids)]
+    (cond-> (update-tree db kdtree/delete points)
+      (and (seq deleted-ids)
+           (:snapping-points-cache (:snapping db)))
+      (update-snapping update :snapping-points-cache
+                       #(apply dissoc % deleted-ids)))))
 
 (m/=> nearest-delta [:-> App Vec2])
 (defn nearest-delta
