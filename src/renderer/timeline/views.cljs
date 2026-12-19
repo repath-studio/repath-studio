@@ -46,8 +46,7 @@
        :onValueChange #(.setPlayRate (.-current editor-ref) %)}
       [:> Select/Trigger
        {:class "button px-2 bg-overlay rounded-sm"
-        :id "animation-speed"
-        :aria-label (i18n.views/t [::no-filter "No filter"])}
+        :id "animation-speed"}
        [:> Select/Value
         {:placeholder (i18n.views/t [::filter "Filter"])}
         [:div.flex.gap-1.justify-between.items-center
