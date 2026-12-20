@@ -400,7 +400,7 @@
            :on-error on-error}}
 
          :else
-         {:dispatch [::download]})))))
+         {:dispatch [::download id close]})))))
 
 (rf/reg-event-fx
  ::save-as
@@ -426,13 +426,15 @@
 
 (rf/reg-event-fx
  ::download
- (fn [{:keys [db]} [_]]
-   (when-let [data (some->> (:active-document db)
-                            (document.handlers/persisted db)
-                            (document.handlers/->save-format))]
-     {:db (document.handlers/update-saved-history-index db)
-      ::effects/download {:data data
-                          :title (str "document." config/ext)}})))
+ (fn [{:keys [db]} [_ id close]]
+   (let [id (or id (:active-document db))]
+     (when-let [data (some->> id
+                              (document.handlers/persisted db)
+                              (document.handlers/->save-format))]
+       {:db (document.handlers/update-saved-history-index db id)
+        :fx [[::effects/download {:data data
+                                  :title (str "document." config/ext)}]
+             (when close [:dispatch [::saved close {:id id}]])]}))))
 
 (rf/reg-event-fx
  ::saved
