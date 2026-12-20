@@ -555,7 +555,7 @@
       (-> (case channel
             "alpha" (.alpha color new-value)
             "hex" (utils.color/string->color new-value value)
-            (.set color (str notation "." channel) new-value))
+            (utils.color/set-channel color notation channel new-value))
           (utils.color/->css notation)
           (on-commit)))))
 
