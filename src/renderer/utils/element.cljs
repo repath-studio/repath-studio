@@ -45,7 +45,7 @@
   [el]
   (= (:tag el) :text-node))
 
-(m/=> text-content? [:-> Element boolean?])
+(m/=> text-content? [:-> map? boolean?])
 (defn text-content?
   [el]
   (hierarchy/gisa? (:tag el) :renderer.element.hierarchy/text-content))
