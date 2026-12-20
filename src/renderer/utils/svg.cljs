@@ -13,7 +13,8 @@
 (defn dot
   [[x y] & children]
   (let [zoom @(rf/subscribe [::document.subs/zoom])]
-    (into [:circle {:cx x
+    (into [:circle {:pointer-events "none"
+                    :cx x
                     :cy y
                     :stroke-width (/ 1 zoom)
                     :fill "var(--accent)"
