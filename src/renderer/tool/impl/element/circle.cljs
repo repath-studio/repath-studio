@@ -33,7 +33,7 @@
         offset (to-local (tool.handlers/snapped-offset db))
         position (to-local (tool.handlers/snapped-position db))
         radius (utils.math/distance position offset)
-        [cx cy] offset
+        [cx cy] (mapv utils.attribute/->fixed offset)
         attrs (-> (document.handlers/attrs db)
                   (select-keys [:stroke :fill :stroke-width]))]
     (-> db

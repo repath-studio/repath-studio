@@ -23,8 +23,10 @@
   [db]
   (let [parent-id (:id (element.handlers/hovered-svg db))
         to-local (partial element.handlers/container-local-point db parent-id)
-        [offset-x offset-y] (to-local (tool.handlers/snapped-offset db))
-        [x y] (to-local (tool.handlers/snapped-position db))
+        offset (to-local (tool.handlers/snapped-offset db))
+        [offset-x offset-y] (mapv utils.attribute/->fixed offset)
+        origin (to-local (tool.handlers/snapped-position db))
+        [x y] (mapv utils.attribute/->fixed origin)
         attrs (-> (document.handlers/attrs db)
                   (select-keys [:stroke :stroke-width]))]
     (-> db

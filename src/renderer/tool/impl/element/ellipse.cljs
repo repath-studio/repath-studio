@@ -25,7 +25,8 @@
         attrs (-> (document.handlers/attrs db)
                   (select-keys [:stroke :fill :stroke-width]))
         [offset-x offset-y] (to-local (tool.handlers/snapped-offset db))
-        [x y] (to-local (tool.handlers/snapped-position db))
+        position (to-local (tool.handlers/snapped-position db))
+        [x y] (mapv utils.attribute/->fixed position)
         [rx ry] (->> [(abs (- x offset-x)) (abs (- y offset-y))]
                      (mapv utils.attribute/->fixed))]
     (-> db

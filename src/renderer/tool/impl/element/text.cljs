@@ -9,6 +9,7 @@
    [renderer.tool.handlers :as tool.handlers]
    [renderer.tool.hierarchy :as tool.hierarchy]
    [renderer.tool.subs :as-alias tool.subs]
+   [renderer.utils.attribute :as utils.attribute]
    [renderer.utils.key :as utils.key]))
 
 (hierarchy/derive! ::text ::tool.hierarchy/element)
@@ -28,7 +29,8 @@
   (let [parent-id (:id (element.handlers/hovered-svg db))
         [offset-x offset-y] (->> (tool.handlers/snapped-offset db)
                                  (element.handlers/container-local-point
-                                  db parent-id))
+                                  db parent-id)
+                                 (mapv utils.attribute/->fixed))
         el {:type :element
             :tag :text
             :parent parent-id
