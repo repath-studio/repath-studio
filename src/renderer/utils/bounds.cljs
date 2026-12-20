@@ -77,8 +77,8 @@
   [bounds [px py]]
   (let [[min-x min-y] bounds
         [w h] (->dimensions bounds)]
-    [(/ (- px min-x) w)
-     (/ (- py min-y) h)]))
+    [(if (zero? w) 0.5 (/ (- px min-x) w))
+     (if (zero? h) 0.5 (/ (- py min-y) h))]))
 
 (m/=> ->snapping-points [:-> BBox SnapOptions [:* Vec2]])
 (defn ->snapping-points
