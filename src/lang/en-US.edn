@@ -1,7 +1,8 @@
 {:missing "Missing translation for :en-US"
 
  :renderer.app.views
- {:lock "Lock"
+ {:more-actions "More object actions"
+  :lock "Lock"
   :unlock "Unlock"
   :tree "Tree"
   :xml "XML"
@@ -66,7 +67,8 @@
   :install-now "Install now"}
 
  :renderer.menubar.views
- {:file "File"
+ {:menu "Menu"
+  :file "File"
   :recent "Recent"
   :export-as "Export as"
   :edit "Edit"
@@ -77,7 +79,8 @@
   :help "Help"}
 
  :renderer.i18n.core
- {:language "Language"}
+ {:system "System"
+  :language "Language"}
 
  :renderer.a11y.core
  {:accessibility-filter "Accessibility filter"
@@ -241,6 +244,8 @@
   :description "The <rect> element is a basic SVG shape that draws rectangles,
                 defined by their position, width, and height. The rectangles may
                 have their corners rounded."
+  :position-handle "position handle"
+  :size-handle "size handle"
   :rx-handle "x radius handle"
   :ry-handle "y radius handle"}
 
@@ -296,7 +301,9 @@
                      of the application."}
 
  :renderer.element.impl.custom.guide
- {:vertical "Vertical"
+ {:label "Guide"
+  :position "position"
+  :vertical "Vertical"
   :horizontal "Horizontal"}
 
  :renderer.element.impl.custom.multiline-text
@@ -342,7 +349,9 @@
   :label "Text"}
 
  :renderer.element.impl.text-content.text-node
- {:remove-text "Remove text"
+ {:description "A run of plain character data of text content elements."
+  :label "Text data"
+  :remove-text "Remove text"
   :set-text "Set text"}
 
  :renderer.element.impl.text-content.tspan
@@ -359,7 +368,8 @@
                 the desired <path>."}
 
  :renderer.attribute.views
- {:all "all"
+ {:select "Select %1"
+  :all "all"
   :browser-compatibility "Browser compatibility"
   :learn-more "Learn more"
   :specification "Specification"
@@ -473,19 +483,30 @@
                           ratio."}
 
  :renderer.attribute.impl.restart
- {:description "The restart attribute specifies whether or not an animation can
+ {:always "Always"
+  :never "Never"
+  :when-not-active "When not active"
+  :description "The restart attribute specifies whether or not an animation can
                 restart."}
 
  :renderer.attribute.impl.accumulate
- {:description "The accumulate attribute controls whether or not an animation
+ {:none "None"
+  :sum "Sum"
+  :description "The accumulate attribute controls whether or not an animation
                 is cumulative."}
 
  :renderer.attribute.impl.additive
- {:description "The additive attribute controls whether or not an animation is
+ {:replace "Replace"
+  :sum "Sum"
+  :description "The additive attribute controls whether or not an animation is
                 additive."}
 
  :renderer.attribute.impl.calc-mode
- {:description "The calcMode attribute specifies the interpolation mode for the
+ {:discrete "Discrete"
+  :linear "Linear"
+  :paced "Paced"
+  :spline "Spline"
+  :description "The calcMode attribute specifies the interpolation mode for the
                 animation."}
 
  :renderer.attribute.impl.attribute-name
@@ -549,8 +570,12 @@
  {:extensions "Extensions"}
 
  :renderer.tool.impl.extension.arc
- {:label "Arc"
-  :create-arc "Create arc"}
+ {:arc-options "Arc options"
+  :label "Arc"
+  :create-arc "Create arc"
+  :shape-radii "Closed with two radii"
+  :shape-open "Unclosed"
+  :shape-closed "Closed"}
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"
@@ -584,7 +609,8 @@
   :help "Click to start typing."}
 
  :renderer.tool.impl.misc.guide
- {:lock-guides "Lock guides"
+ {:guide-position "guide position"
+  :lock-guides "Lock guides"
   :idle "Drag the ruler to the canvas to create a guide."
   :create "Drop to finalize the guide."}
 
@@ -638,7 +664,10 @@
   :open-command-specification "Open command specification"}
 
  :renderer.attribute.impl.transform
- {:edit "Edit transform"}
+ {:description "The transform attribute defines a list of transform
+                definitions that are applied to an element and the element's
+                children."
+  :edit "Edit transform"}
 
  :renderer.attribute.impl.length
  {:increase "Increase"
@@ -806,7 +835,11 @@
   :create-line "Create line"}
 
  :renderer.document.events
- {:save-changes "Do you want to save your changes?"
+ {:document-migrated "Document migrated"
+  :document-migrated-description "The document was created with an older version
+                                  of the app and was migrated to the latest
+                                  version."
+  :save-changes "Do you want to save your changes?"
   :create-doc "Create document"
   :create-doc-from-template "Create document from template"
   :load-doc "Load document"
@@ -860,8 +893,9 @@
   :newest "Newest"}
 
  :renderer.timeline.views
- {:speed "Speed"
-  :filter "Filter"
+ {:go-to-end "Go to end"
+  :go-to-start "Go to start"
+  :speed "Speed"
   :play "Play"
   :pause "Pause"}
 
@@ -879,10 +913,18 @@
  {:pick-angle "Pick angle"}
 
  :renderer.attribute.impl.href
- {:select-file "Select file"}
+ {:description "The href attribute defines a link to a resource as a
+                reference URL. The exact meaning of that link depends on the
+                context of each element using it."
+  :select-file "Select file"}
 
  :renderer.attribute.impl.points
- {:edit-points "Edit points"
+ {:description "The points attribute defines a list of points. Each point is
+                defined by a pair of number representing a X and a Y
+                coordinate in the user coordinate system. If the attribute
+                contains an odd number of coordinates, the last one will be
+                ignored."
+  :edit-points "Edit points"
   :remove-point "Remove point"}
 
  :renderer.frame.views
@@ -1072,6 +1114,19 @@
  {:remove "Remove"
   :resize-thumb "Resize panel thumb"
   :adjust-hue "Adjust hue"
-  :adjust-opecity "Adjust opecity"
+  :adjust-opacity "Adjust opacity"
+  :saturation-lightness "%1% saturation, %2% lightness"
   :pick-color "Pick color"
-  :select-color-type "Select color type"}}
+  :select-color-type "Select color type"}
+
+ :renderer.shell.impl.clojurescript
+ {:label "ClojureScript"}
+
+ :renderer.shell.impl.javascript
+ {:label "JavaScript"}
+
+ :renderer.shell.impl.python
+ {:label "Python"}
+
+ :renderer.shell.views
+ {:loading-language "Loading language..."}}

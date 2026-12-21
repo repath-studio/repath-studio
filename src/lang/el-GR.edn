@@ -1,7 +1,8 @@
 {:missing "Λείπει η μετάφραση για :el-GR"
 
  :renderer.app.views
- {:lock "Κλείδωμα"
+ {:more-actions "Περισσότερες ενέργειες αντικειμένου"
+  :lock "Κλείδωμα"
   :unlock "Ξεκλείδωμα"
   :tree "Δέντρο"
   :xml "XML"
@@ -73,7 +74,8 @@
   :install-now "Εγκατάσταση τώρα"}
 
  :renderer.menubar.views
- {:file "Αρχείο"
+ {:menu "Μενού"
+  :file "Αρχείο"
   :recent "Πρόσφατα"
   :export-as "Εξαγωγή ως"
   :edit "Επεξεργασία"
@@ -84,7 +86,8 @@
   :help "Βοήθεια"}
 
  :renderer.i18n.core
- {:language "Γλώσσα"}
+ {:system "Σύστημα"
+  :language "Γλώσσα"}
 
  :renderer.a11y.core
  {:accessibility-filter "Φίλτρο προσβασιμότητας"
@@ -261,6 +264,8 @@
   :description "Το στοιχείο <rect> είναι ένα βασικό σχήμα SVG που σχεδιάζει
                 ορθογώνια, καθορισμένα από τη θέση, το πλάτος και το ύψος τους.
                 Τα ορθογώνια μπορούν να έχουν στρογγυλεμένες γωνίες."
+  :position-handle "χειριστήριο θέσης"
+  :size-handle "χειριστήριο μεγέθους"
   :rx-handle "χειριστήριο ακτίνας x"
   :ry-handle "χειριστήριο ακτίνας y"}
 
@@ -339,7 +344,8 @@
   :label "Κείμενο"}
 
  :renderer.attribute.views
- {:all "όλες"
+ {:select "Επιλογή %1"
+  :all "όλες"
   :browser-compatibility "Συμβατότητα προγράμματος περιήγησης"
   :learn-more "Μάθετε περισσότερα"
   :specification "Προδιαγραφές"
@@ -492,8 +498,12 @@
  {:extensions "Επεκτάσεις"}
 
  :renderer.tool.impl.extension.arc
- {:label "Τόξο"
-  :create-arc "Δημιουργία τόξου"}
+ {:arc-options "Επιλογές τόξου"
+  :label "Τόξο"
+  :create-arc "Δημιουργία τόξου"
+  :shape-radii "Κλειστό με δύο ακτίνες"
+  :shape-open "Ανοιχτό"
+  :shape-closed "Κλειστό"}
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"
@@ -544,25 +554,37 @@
   :help "Κάντε κλικ για να ξεκινήσετε τη πληκτρολόγηση."}
 
  :renderer.tool.impl.misc.guide
- {:lock-guides "Κλείδωμα οδηγών"
+ {:guide-position "θέση οδηγού"
+  :lock-guides "Κλείδωμα οδηγών"
   :idle "Σύρετε τον χάρακα στον καμβά για να δημιουργήσετε έναν οδηγό."
   :create "Αφήστε για να οριστικοποιήσετε τον οδηγό."}
 
  :renderer.attribute.impl.restart
- {:description "To χαρακτηριστικό restart καθορίζει εάν μια κίνηση μπορεί να
+ {:always "Πάντα"
+  :never "Ποτέ"
+  :when-not-active "Όταν μη ενεργό"
+  :description "To χαρακτηριστικό restart καθορίζει εάν μια κίνηση μπορεί να
                 ξεκινήσει ξανά ή όχι."}
 
  :renderer.attribute.impl.accumulate
- {:description "To χαρακτηριστικό accumulate καθορίζει εάν οι επαναλήψεις μιας
+ {:none "Κανένα"
+  :sum "Άθροισμα"
+  :description "To χαρακτηριστικό accumulate καθορίζει εάν οι επαναλήψεις μιας
                 κίνησης αθροίζονται με τις προηγούμενες ή αν κάθε κύκλος ξεκινά
                 από την αρχική κατάσταση."}
 
  :renderer.attribute.impl.additive
- {:description "To χαρακτηριστικό additive καθορίζει εάν μια κίνηση προσθέτει
+ {:replace "Αντικατάσταση"
+  :sum "Άθροισμα"
+  :description "To χαρακτηριστικό additive καθορίζει εάν μια κίνηση προσθέτει
                 τις νέες τιμές στις υπάρχουσες ή τις αντικαθιστά."}
 
  :renderer.attribute.impl.calc-mode
- {:description "To χαρακτηριστικό calcMode καθορίζει τη λειτουργία παρεμβολής
+ {:discrete "Διακριτός"
+  :linear "Γραμμικός"
+  :paced "Paced"
+  :spline "Σπλάιν"
+  :description "To χαρακτηριστικό calcMode καθορίζει τη λειτουργία παρεμβολής
                 μιας κίνησης."}
 
  :renderer.attribute.impl.attribute-name
@@ -634,7 +656,10 @@
   :open-command-specification "Άνοιγμα προδιαγραφής εντολής"}
 
  :renderer.attribute.impl.transform
- {:edit "Επεξεργασία μετασχηματισμού"}
+ {:description "Το γνώρισμα transform ορίζει μια λίστα ορισμών μετασχηματισμού
+                που εφαρμόζονται σε ένα στοιχείο και στα επιθυγατικά του
+                στοιχεία."
+  :edit "Επεξεργασία μετασχηματισμού"}
 
  :renderer.attribute.impl.length
  {:increase "Αύξηση"
@@ -685,7 +710,10 @@
                 με τις ανάγκες."}
 
  :renderer.element.impl.text-content.text-node
- {:remove-text "Διαφραφή κειμένου"
+ {:description "Μια ακολουθία απλών δεδομένων χαρακτήρων των στοιχείων
+                περιεχομένου κειμένου."
+  :label "Δεδομένα κειμένου"
+  :remove-text "Διαφραφή κειμένου"
   :set-text "Ορισμός κειμένου"}
 
  :renderer.attribute.impl.crossorigin
@@ -734,7 +762,9 @@
  {:help-type [:div "Εισάγετε κείμενο."]}
 
  :renderer.element.impl.custom.guide
- {:vertical "Κάθετος"
+ {:label "Οδηγός"
+  :position "θέση"
+  :vertical "Κάθετος"
   :horizontal "Οριζόντιος"}
 
  :renderer.element.impl.custom.multiline-text
@@ -852,7 +882,11 @@
   :create-line "Δημιουργία γραμμής"}
 
  :renderer.document.events
- {:save-changes "Θέλετε να αποθηκεύσετε τις αλλαγές σας;"
+ {:document-migrated "Το έγγραφο μεταφέρθηκε"
+  :document-migrated-description "Το έγγραφο δημιουργήθηκε με παλαιότερη έκδοση
+                                  της εφαρμογής και μεταφέρθηκε στην πιο
+                                  πρόσφατη έκδοση."
+  :save-changes "Θέλετε να αποθηκεύσετε τις αλλαγές σας;"
   :create-doc "Δημιουργία εγγράφου"
   :create-doc-from-template "Δημιουργία εγγράφου από πρότυπο"
   :load-doc "Φόρτωση εγγράφου"
@@ -907,8 +941,9 @@
   :newest "Νεότερο"}
 
  :renderer.timeline.views
- {:speed "Ταχύτητα"
-  :filter "Φίλτρο"
+ {:go-to-end "Μετάβαση στο τέλος"
+  :go-to-start "Μετάβαση στην αρχή"
+  :speed "Ταχύτητα"
   :play "Αναπαραγωγή"
   :pause "Παύση"}
 
@@ -926,10 +961,18 @@
  {:pick-angle "Επιλογή γωνίας"}
 
  :renderer.attribute.impl.href
- {:select-file "Επιλογή αρχείου"}
+ {:description "Το γνώρισμα href ορίζει έναν σύνδεσμο προς έναν πόρο ως URL
+                αναφοράς. Το ακριβές νόημα του συνδέσμου εξαρτάται από το
+                πλαίσιο κάθε στοιχείου που τον χρησιμοποιεί."
+  :select-file "Επιλογή αρχείου"}
 
  :renderer.attribute.impl.points
- {:edit-points "Επεξεργασία σημείων"
+ {:description "Το γνώρισμα points ορίζει μια λίστα σημείων. Κάθε σημείο
+                ορίζεται από ένα ζεύγος αριθμών που αναπαριστούν μια
+                συντεταγμένη Χ και μία Υ στο σύστημα συντεταγμένων χρήστη. Αν το
+                γνώρισμα περιέχει περιττό αριθμό συντεταγμένων, η τελευταία θα
+                αγνοηθεί."
+  :edit-points "Επεξεργασία σημείων"
   :remove-point "Αφαίρεση σημείου"}
 
  :renderer.frame.views
@@ -1117,6 +1160,19 @@
  {:remove "Αφαίρεση"
   :resize-thumb "Αλλαγή μεγέθους πάνελ"
   :adjust-hue "Ρύθμιση απόχρωσης"
-  :adjust-opecity "Ρύθμιση διαφάνειας"
+  :adjust-opacity "Ρύθμιση διαφάνειας"
+  :saturation-lightness "%1% κορεσμός, %2% φωτεινότητα"
   :pick-color "Επιλογή χρώματος"
-  :select-color-type "Επιλογή τύπου χρώματος"}}
+  :select-color-type "Επιλογή τύπου χρώματος"}
+
+ :renderer.shell.impl.clojurescript
+ {:label "ClojureScript"}
+
+ :renderer.shell.impl.javascript
+ {:label "JavaScript"}
+
+ :renderer.shell.impl.python
+ {:label "Python"}
+
+ :renderer.shell.views
+ {:loading-language "Φόρτωση γλώσσας..."}}

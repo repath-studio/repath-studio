@@ -1,7 +1,8 @@
 {:missing "Saknad översättning för :sv-SE"
 
  :renderer.app.views
- {:lock "Lås"
+ {:more-actions "Fler objektåtgärder"
+  :lock "Lås"
   :unlock "Lås upp"
   :tree "Träd"
   :xml "XML"
@@ -72,7 +73,8 @@
   :install-now "Installera nu"}
 
  :renderer.menubar.views
- {:file "Arkiv"
+ {:menu "Meny"
+  :file "Arkiv"
   :recent "Senaste"
   :export-as "Exportera som"
   :edit "Redigera"
@@ -83,7 +85,8 @@
   :help "Hjälp"}
 
  :renderer.i18n.core
- {:language "Språk"}
+ {:system "System"
+  :language "Språk"}
 
  :renderer.a11y.core
  {:accessibility-filter "Tillgänglighetsfilter"
@@ -256,12 +259,14 @@
   :description "Elementet <rect> är en SVG grundform som ritar rektanglar,
                 definierade av deras position, bredd och höjd. Rektanglarna kan
                 ha rundade hörn."
+  :position-handle "positionshandtag"
+  :size-handle "storlekshandtag"
   :rx-handle "x-radiehandtag"
   :ry-handle "y-radiehandtag"}
 
  :renderer.element.impl.custom.arc
  {:label "Båge"
-     :description "Ett segment av en ellips, ritat som en <path>. Formen
+  :description "Ett segment av en ellips, ritat som en <path>. Formen
                    definieras av dess medelpunkt, en radie per axel samt
                    start- och slutvinklarna för svepet."
   :cx "Horisontell koordinat för bågans medelpunkt."
@@ -332,7 +337,8 @@
   :label "Text"}
 
  :renderer.attribute.views
- {:all "alla"
+ {:select "Välj %1"
+  :all "alla"
   :browser-compatibility "Webbläsarkompatibilitet"
   :learn-more "Lär dig mer"
   :specification "Specifikation"
@@ -448,19 +454,30 @@
                           annat bildförhållande."}
 
  :renderer.attribute.impl.restart
- {:description "Attributet restart specificerar om en animation kan starta om
+ {:always "Alltid"
+  :never "Aldrig"
+  :when-not-active "När inte aktiv"
+  :description "Attributet restart specificerar om en animation kan starta om
                 eller inte."}
 
  :renderer.attribute.impl.accumulate
- {:description "Attributet accumulate kontrollerar om en animation är kumulativ
+ {:none "Ingen"
+  :sum "Summa"
+  :description "Attributet accumulate kontrollerar om en animation är kumulativ
                 eller inte."}
 
  :renderer.attribute.impl.additive
- {:description "Attributet additive kontrollerar om en animation är additiv
+ {:replace "Ersätt"
+  :sum "Summa"
+  :description "Attributet additive kontrollerar om en animation är additiv
                 eller inte."}
 
  :renderer.attribute.impl.calc-mode
- {:description "Attributet calcMode specificerar interpolationsläget för
+ {:discrete "Diskret"
+  :linear "Linjär"
+  :paced "Paced"
+  :spline "Spline"
+  :description "Attributet calcMode specificerar interpolationsläget för
                 animationen."}
 
  :renderer.attribute.impl.attribute-name
@@ -526,8 +543,12 @@
  {:extensions "Tillägg"}
 
  :renderer.tool.impl.extension.arc
- {:label "Båge"
-  :create-arc "Skapa båge"}
+ {:arc-options "Bågalternativ"
+  :label "Båge"
+  :create-arc "Skapa båge"
+  :shape-radii "Sluten med två radier"
+  :shape-open "Öppen"
+  :shape-closed "Sluten"}
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"
@@ -561,7 +582,8 @@
   :help "Klicka för att börja skriva."}
 
  :renderer.tool.impl.misc.guide
- {:lock-guides "Lås stödlinjer"
+ {:guide-position "stödlinjens position"
+  :lock-guides "Lås stödlinjer"
   :idle "Dra linjalen till duken för att skapa en guide."
   :create "Släpp för att slutföra guiden."}
 
@@ -616,7 +638,10 @@
   :open-command-specification "Öppna kommandospecifikation"}
 
  :renderer.attribute.impl.transform
- {:edit "Redigera transformation"}
+ {:description "transform-attributet definierar en lista med
+                transformdefinitioner som tillämpas på ett element och dess
+                underordnade element."
+  :edit "Redigera transformation"}
 
  :renderer.attribute.impl.length
  {:increase "Öka"
@@ -664,7 +689,9 @@
                 undertexten efter behov."}
 
  :renderer.element.impl.text-content.text-node
- {:remove-text "Ta bort text"
+ {:description "En sekvens ren teckendata för textinnehållselement."
+  :label "Textdata"
+  :remove-text "Ta bort text"
   :set-text "Sätt text"}
 
  :renderer.attribute.impl.crossorigin
@@ -711,7 +738,9 @@
  {:help-type [:div "Ange din text."]}
 
  :renderer.element.impl.custom.guide
- {:vertical "Vertikal"
+ {:label "Stödlinje"
+  :position "position"
+  :vertical "Vertikal"
   :horizontal "Horisontal"}
 
  :renderer.element.impl.custom.multiline-text
@@ -825,7 +854,11 @@
   :create-line "Skapa linje"}
 
  :renderer.document.events
- {:save-changes "Vill du spara dina ändringar?"
+ {:document-migrated "Dokument migrerat"
+  :document-migrated-description "Dokumentet skapades med en äldre version av
+                                  appen och migrerades till den senaste
+                                  versionen."
+  :save-changes "Vill du spara dina ändringar?"
   :create-doc "Skapa dokument"
   :create-doc-from-template "Skapa dokument från mall"
   :load-doc "Ladda dokument"
@@ -879,8 +912,9 @@
   :newest "Nyaste"}
 
  :renderer.timeline.views
- {:speed "Hastighet"
-  :filter "Filter"
+ {:go-to-end "Gå till slutet"
+  :go-to-start "Gå till början"
+  :speed "Hastighet"
   :play "Spela"
   :pause "Pausa"}
 
@@ -898,10 +932,18 @@
  {:pick-angle "Välj vinkel"}
 
  :renderer.attribute.impl.href
- {:select-file "Välj fil"}
+ {:description "href-attributet definierar en länk till en resurs som en
+                referens-URL. Den exakta betydelsen av den länken beror på
+                sammanhanget för varje element som använder den."
+  :select-file "Välj fil"}
 
  :renderer.attribute.impl.points
- {:edit-points "Redigera punkter"
+ {:description "points-attributet definierar en lista punkter. Varje punkt
+                definieras av ett par tal som representerar en X- och en
+                Y-koordinat i användarens koordinatsystem. Om attributet
+                innehåller ett udda antal koordinater kommer den sista att
+                ignoreras."
+  :edit-points "Redigera punkter"
   :remove-point "Ta bort punkt"}
 
  :renderer.frame.views
@@ -1088,6 +1130,19 @@
  {:remove "Ta bort"
   :resize-thumb "Ändra storlek på panel"
   :adjust-hue "Justera nyans"
-  :adjust-opecity "Justera opacitet"
+  :adjust-opacity "Justera opacitet"
+  :saturation-lightness "%1% mättnad, %2% ljusstyrka"
   :pick-color "Välj färg"
-  :select-color-type "Välj färgtyp"}}
+  :select-color-type "Välj färgtyp"}
+
+ :renderer.shell.impl.clojurescript
+ {:label "ClojureScript"}
+
+ :renderer.shell.impl.javascript
+ {:label "JavaScript"}
+
+ :renderer.shell.impl.python
+ {:label "Python"}
+
+ :renderer.shell.views
+ {:loading-language "Laddar språk..."}}

@@ -111,7 +111,8 @@
 (defn radio-icon-button
   [icon-name active props]
   [icon-button icon-name
-   (merge-with-class {:class ["active:overlay" (when active "accent")]}
+   (merge-with-class {:class ["active:overlay" (when active "accent")]
+                      :aria-pressed active}
                      props)])
 
 (defn tooltip-icon-button
@@ -188,9 +189,6 @@
             ".cm-content"
             {:color "var(--foreground-default)"
              :caretColor "var(--foreground-hovered)"}
-
-            "&.cm-focused"
-            {:outline "none"}
 
             ".cm-gutters"
             {:backgroundColor "var(--primary)"
@@ -395,49 +393,117 @@
        (-> (utils.color/hsl->color hue 1 0.5)
            (utils.color/->css))))
 
+(defn selection-top-lightness
+  [x]
+  (+ 0.5 (* 0.5 (- 1 x))))
+
+(defn selection-position
+  [saturation lightness]
+  [saturation (- 1 (/ lightness (selection-top-lightness saturation)))])
+
+(defn selection-color
+  [node event {:keys [hue alpha notation]}]
+  (when-let [^js rect (.getBoundingClientRect node)]
+    (let [x (utils.math/clamp (/ (- (.-clientX event) (.-left rect))
+                                 (.-width rect))
+                              0 1)
+          y (utils.math/clamp (/ (- (.-clientY event) (.-top rect))
+                                 (.-height rect))
+                              0 1)]
+      (-> (utils.color/hsl->color hue x
+                                  (* (selection-top-lightness x) (- 1 y)))
+          (utils.color/set-alpha notation alpha)))))
+
+(defn selection-key-event
+  [rect e [x y]]
+  (let [step (if (.-shiftKey e) 0.1 0.01)
+        [dx dy] (case (.-key e)
+                  "ArrowLeft" [-1 0]
+                  "ArrowRight" [1 0]
+                  "ArrowUp" [0 -1]
+                  "ArrowDown" [0 1]
+                  [0 0])]
+    (when (or (not (zero? dx)) (not (zero? dy)))
+      (.preventDefault e)
+      (.stopPropagation e)
+      #js {:clientX (+ (.-left rect)
+                       (* (+ x (* dx step)) (.-width rect)))
+           :clientY (+ (.-top rect)
+                       (* (+ y (* dy step)) (.-height rect)))})))
+
+(defn color-selection-keyboard-handlers
+  [key-event update-position on-change on-commit]
+  {:on-key-down (fn [e]
+                  (when-let [event (key-event e)]
+                    (update-position event on-change)))
+   :on-key-up (fn [e]
+                (when-let [event (key-event e)]
+                  (update-position event on-commit)))})
+
+(defn color-selection-pointer-handlers
+  [{:keys [node dragging? update-position on-change on-commit]}]
+  {:on-pointer-down (fn [e]
+                      (.preventDefault e)
+                      (.setPointerCapture (.-current node) (.-pointerId e))
+                      (reset! dragging? true)
+                      (update-position e on-change))
+   :on-pointer-move (fn [e]
+                      (when @dragging?
+                        (update-position e on-change)))
+   :on-pointer-up (fn [e]
+                    (reset! dragging? false)
+                    (update-position e on-commit))
+   :on-pointer-cancel (fn [e]
+                        (reset! dragging? false)
+                        (update-position e on-commit))})
+
 (defn color-selection
   [{:keys [color notation on-change on-commit]}]
   (reagent/with-let [dragging? (atom false)]
     (let [[hue saturation lightness] (.hsl color)
           hue (if (js/isNaN hue) 0 hue)
           alpha (.alpha color)
-          top-lightness (fn [x] (+ 0.5 (* 0.5 (- 1 x))))
-          position [saturation lightness]
+          ctx {:hue hue
+               :alpha alpha
+               :notation notation}
           node (react/createRef)
+          position (selection-position saturation lightness)
           update-position
           (fn [event cb]
-            (when-let [^js rect (.getBoundingClientRect (.-current node))]
-              (let [x (utils.math/clamp (/ (- (.-clientX event) (.-left rect))
-                                           (.-width rect))
-                                        0 1)
-                    y (utils.math/clamp (/ (- (.-clientY event) (.-top rect))
-                                           (.-height rect))
-                                        0 1)]
-                (-> (utils.color/hsl->color hue x (* (top-lightness x) (- 1 y)))
-                    (utils.color/set-alpha notation alpha)
-                    (cb)))))]
+            (some-> (.-current node)
+                    (selection-color event ctx)
+                    (cb)))
+          key-event
+          (fn [e]
+            (some-> (.-current node)
+                    (.getBoundingClientRect)
+                    (selection-key-event e position)))]
       [:div.relative.size-full.cursor-crosshair.touch-none.h-40
-       {:ref node
-        :style {:background (color-selection-gradient hue)}
-        :on-pointer-down (fn [e]
-                           (.preventDefault e)
-                           (.setPointerCapture (.-current node) (.-pointerId e))
-                           (reset! dragging? true)
-                           (update-position e on-change))
-        :on-pointer-move (fn [e]
-                           (when @dragging?
-                             (update-position e on-change)))
-        :on-pointer-up (fn [e]
-                         (reset! dragging? false)
-                         (update-position e on-commit))
-        :on-pointer-cancel (fn [e]
-                             (reset! dragging? false)
-                             (update-position e on-commit))}
+       (merge {:ref node
+               :role "slider"
+               :tab-index 0
+               :aria-label (i18n.views/t [::pick-color "Pick color"])
+               :aria-valuemin 0
+               :aria-valuemax 100
+               :aria-valuenow (int (* 100 (first position)))
+               :aria-valuetext (i18n.views/t
+                                [::saturation-lightness
+                                 "%1% saturation, %2% lightness"]
+                                [(int (* 100 (first position)))
+                                 (int (* 100 lightness))])
+               :style {:background (color-selection-gradient hue)}}
+              (color-selection-keyboard-handlers key-event update-position
+                                                 on-change on-commit)
+              (color-selection-pointer-handlers
+               {:node node
+                :dragging? dragging?
+                :update-position update-position
+                :on-change on-change
+                :on-commit on-commit}))
        [:div.absolute.h-4.w-4.rounded-full.border-2.border-white
         {:class "-translate-x-1/2 -translate-y-1/2 pointer-events-none"
          :style {:left (str (* 100 (first position)) "%")
-                 :top (str (* 100 (- 1 (/ lightness
-                                          (top-lightness saturation)))) "%")
+                 :top (str (* 100 (second position)) "%")
                  :box-shadow "0 0 0 1px rgba(0,0,0,0.5)"}}]])))
 
 (def hue-track-colors
@@ -496,7 +562,7 @@
      {:class "absolute h-full bg-transparent"}]]
    [:> Slider/Thumb
     {:class "block h-4 w-2 bg-foreground-hovered"
-     :title (i18n.views/t [::adjust-opecity "Adjust opecity"])}]])
+     :title (i18n.views/t [::adjust-opacity "Adjust opacity"])}]])
 
 (defn eye-dropper-button
   [{:keys [notation on-commit value]}]

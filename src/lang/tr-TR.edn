@@ -1,7 +1,8 @@
 {:missing ":tr-TR için çeviri bulunamadı"
 
  :renderer.app.views
- {:lock "Kilitle"
+ {:more-actions "Diğer nesne eylemleri"
+  :lock "Kilitle"
   :unlock "Kilidi Aç"
   :tree "Ağaç"
   :xml "XML"
@@ -72,7 +73,8 @@
   :install-now "Şimdi yükle"}
 
  :renderer.menubar.views
- {:file "Dosya"
+ {:menu "Menü"
+  :file "Dosya"
   :recent "Son Kullanılan"
   :export-as "Farklı dışa aktar"
   :edit "Düzenle"
@@ -83,7 +85,8 @@
   :help "Yardım"}
 
  :renderer.i18n.core
- {:language "Dil"}
+ {:system "Sistem"
+  :language "Dil"}
 
  :renderer.a11y.core
  {:accessibility-filter "Erişilebilirlik filtresi"
@@ -257,6 +260,8 @@
   :description "<rect> öğesi, konumları, genişlikleri ve yükseklikleriyle
                 tanımlanan dikdörtgenler çizen temel bir SVG şeklidir.
                 Dikdörtgenlerin köşeleri yuvarlatılabilir."
+  :position-handle "konum tutamacı"
+  :size-handle "boyut tutamacı"
   :rx-handle "x yarıçap tutamacı"
   :ry-handle "y yarıçap tutamacı"}
 
@@ -330,7 +335,8 @@
   :label "Metin"}
 
  :renderer.attribute.views
- {:all "tümü"
+ {:select "%1 seç"
+  :all "tümü"
   :browser-compatibility "Tarayıcı uyumluluğu"
   :learn-more "Daha fazla öğren"
   :specification "Belirtim"
@@ -442,19 +448,30 @@
                           sığdırılması gerektiğini gösterir."}
 
  :renderer.attribute.impl.restart
- {:description "restart özniteliği, bir animasyonun yeniden başlatılıp
+ {:always "Her zaman"
+  :never "Asla"
+  :when-not-active "Etkin değilken"
+  :description "restart özniteliği, bir animasyonun yeniden başlatılıp
                 başlatılamayacağını belirtir."}
 
  :renderer.attribute.impl.accumulate
- {:description "accumulate özniteliği, bir animasyonun kümülatif olup olmadığını
+ {:none "Yok"
+  :sum "Toplam"
+  :description "accumulate özniteliği, bir animasyonun kümülatif olup olmadığını
                 kontrol eder."}
 
  :renderer.attribute.impl.additive
- {:description "additive özniteliği, bir animasyonun eklemeli olup olmadığını
+ {:replace "Değiştir"
+  :sum "Toplam"
+  :description "additive özniteliği, bir animasyonun eklemeli olup olmadığını
                 kontrol eder."}
 
  :renderer.attribute.impl.calc-mode
- {:description "calcMode özniteliği, animasyon için enterpolasyon modunu
+ {:discrete "Ayrık"
+  :linear "Doğrusal"
+  :paced "Paced"
+  :spline "Spline"
+  :description "calcMode özniteliği, animasyon için enterpolasyon modunu
                 belirtir."}
 
  :renderer.attribute.impl.attribute-name
@@ -521,8 +538,12 @@
  {:extensions "Uzantılar"}
 
  :renderer.tool.impl.extension.arc
- {:label "Yay"
-  :create-arc "Yay oluştur"}
+ {:arc-options "Yay seçenekleri"
+  :label "Yay"
+  :create-arc "Yay oluştur"
+  :shape-radii "İki yarıçapla kapalı"
+  :shape-open "Açık"
+  :shape-closed "Kapalı"}
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"
@@ -556,7 +577,8 @@
   :help "Yazmaya başlamak için tıklayın."}
 
  :renderer.tool.impl.misc.guide
- {:lock-guides "Kılavuzları kilitle"
+ {:guide-position "kılavuz konumu"
+  :lock-guides "Kılavuzları kilitle"
   :idle "Kılavuz oluşturmak için cetveli tuval üzerine sürükleyin."
   :create "Kılavuzu tamamlamak için bırakın."}
 
@@ -610,7 +632,9 @@
   :open-command-specification "Komut belirtimini aç"}
 
  :renderer.attribute.impl.transform
- {:edit "Dönüşümü düzenle"}
+ {:description "transform özniteliği, bir öğeye ve onun alt öğelerine uygulanan
+                dönüşüm tanımlarının bir listesini tanımlar."
+  :edit "Dönüşümü düzenle"}
 
  :renderer.attribute.impl.length
  {:increase "Artır"
@@ -657,7 +681,9 @@
                 tanır."}
 
  :renderer.element.impl.text-content.text-node
- {:remove-text "Metni kaldır"
+ {:description "Metin içerik ögelerine ait düz karakter verilerinin bir dizisi."
+  :label "Metin verisi"
+  :remove-text "Metni kaldır"
   :set-text "Metin ayarla"}
 
  :renderer.attribute.impl.crossorigin
@@ -705,7 +731,9 @@
  {:help-type [:div "Metninizi girin."]}
 
  :renderer.element.impl.custom.guide
- {:vertical "Dikey"
+ {:label "Kılavuz"
+  :position "konum"
+  :vertical "Dikey"
   :horizontal "Yatay"}
 
  :renderer.element.impl.custom.multiline-text
@@ -820,7 +848,10 @@
   :create-line "Çizgi oluştur"}
 
  :renderer.document.events
- {:save-changes "Değişikliklerinizi kaydetmek istiyor musunuz?"
+ {:document-migrated "Belge geçirildi"
+  :document-migrated-description "Belge, uygulamanın eski bir sürümüyle
+                                  oluşturulmuş ve en son sürüme geçirilmişti."
+  :save-changes "Değişikliklerinizi kaydetmek istiyor musunuz?"
   :create-doc "Belge oluştur"
   :create-doc-from-template "Şablondan belge oluştur"
   :load-doc "Belge yükle"
@@ -874,8 +905,9 @@
   :newest "En yeni"}
 
  :renderer.timeline.views
- {:speed "Hız"
-  :filter "Filtre"
+ {:go-to-end "Sona git"
+  :go-to-start "Başa git"
+  :speed "Hız"
   :play "Oynat"
   :pause "Duraklat"}
 
@@ -893,10 +925,17 @@
  {:pick-angle "Açı seç"}
 
  :renderer.attribute.impl.href
- {:select-file "Dosya seç"}
+ {:description "href özniteliği, bir kaynağa bağlantıyı başvuru URL'si olarak
+                tanımlar. Bu bağlantının tam anlamı, onu kullanan her ögenin
+                bağlamına bağlıdır."
+  :select-file "Dosya seç"}
 
  :renderer.attribute.impl.points
- {:edit-points "Noktaları düzenle"
+ {:description "points özniteliği bir nokta listesi tanımlar. Her nokta,
+                kullanıcı koordinat sisteminde bir X ve Y koordinatını temsil
+                eden bir sayı çiftiyle tanımlanır. Öznitelik tek sayıda
+                koordinat içeriyorsa sonuncusu yok sayılacaktır."
+  :edit-points "Noktaları düzenle"
   :remove-point "Noktasını kaldır"}
 
  :renderer.frame.views
@@ -1084,6 +1123,19 @@
  {:remove "Kaldır"
   :resize-thumb "Panel boyutunu değiştir"
   :adjust-hue "Tonu ayarla"
-  :adjust-opecity "Saydamlığı ayarla"
+  :adjust-opacity "Saydamlığı ayarla"
+  :saturation-lightness "%1% doygunluk, %2% parlaklık"
   :pick-color "Renk seç"
-  :select-color-type "Renk türünü seç"}}
+  :select-color-type "Renk türünü seç"}
+
+ :renderer.shell.impl.clojurescript
+ {:label "ClojureScript"}
+
+ :renderer.shell.impl.javascript
+ {:label "JavaScript"}
+
+ :renderer.shell.impl.python
+ {:label "Python"}
+
+ :renderer.shell.views
+ {:loading-language "Dil yükleniyor..."}}

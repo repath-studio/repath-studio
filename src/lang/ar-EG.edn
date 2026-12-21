@@ -1,7 +1,8 @@
 {:missing "ترجمة مفقودة لـ :ar-EG"
 
  :renderer.app.views
- {:lock "قفل"
+ {:more-actions "المزيد من إجراءات الكائن"
+  :lock "قفل"
   :unlock "فتح"
   :tree "الشجرة"
   :xml "XML"
@@ -71,7 +72,8 @@
   :install-now "ثبّت الآن"}
 
  :renderer.menubar.views
- {:file "ملف"
+ {:menu "قائمة"
+  :file "ملف"
   :recent "الحديثة"
   :export-as "تصدير كـ"
   :edit "تحرير"
@@ -82,7 +84,8 @@
   :help "مساعدة"}
 
  :renderer.i18n.core
- {:language "اللغة"}
+ {:system "النظام"
+  :language "اللغة"}
 
  :renderer.a11y.core
  {:accessibility-filter "مرشح إمكانية الوصول"
@@ -250,6 +253,8 @@
   :description "عنصر <rect> هو شكل SVG أساسي يرسم مستطيلات، محددة بـ
                 موضعها وعرضها وارتفاعها. قد تحتوي المستطيلات على زوايا
                 مدورة."
+  :position-handle "مقبض الموضع"
+  :size-handle "مقبض الحجم"
   :rx-handle "مقبض نصف القطر x"
   :ry-handle "مقبض نصف القطر y"}
 
@@ -320,7 +325,8 @@
   :label "نص"}
 
  :renderer.attribute.views
- {:all "الكل"
+ {:select "اختيار %1"
+  :all "الكل"
   :browser-compatibility "توافق المتصفح"
   :learn-more "تعلم المزيد"
   :specification "المواصفة"
@@ -453,8 +459,12 @@
  {:extensions "امتدادات"}
 
  :renderer.tool.impl.extension.arc
- {:label "قوس"
-  :create-arc "إنشاء قوس"}
+ {:arc-options "خيارات القوس"
+  :label "قوس"
+  :create-arc "إنشاء قوس"
+  :shape-radii "مغلق بنصفي قطر"
+  :shape-open "مفتوح"
+  :shape-closed "مغلق"}
 
  :renderer.tool.impl.extension.blob
  {:label "نقطة"
@@ -488,24 +498,36 @@
   :help "انقر لبدء الكتابة."}
 
  :renderer.tool.impl.misc.guide
- {:lock-guides "قفل الأدلة"
+ {:guide-position "موضع الدليل"
+  :lock-guides "قفل الأدلة"
   :idle "اسحب المسطرة إلى اللوحة لإنشاء دليل."
   :create "أسقط لإتمام الدليل."}
 
  :renderer.attribute.impl.restart
- {:description "خاصية restart تحدد ما إذا كان يمكن إعادة تشغيل الرسوم
+ {:always "دائمًا"
+  :never "أبدًا"
+  :when-not-active "عند عدم التنشيط"
+  :description "خاصية restart تحدد ما إذا كان يمكن إعادة تشغيل الرسوم
                 المتحركة أم لا."}
 
  :renderer.attribute.impl.accumulate
- {:description "خاصية accumulate تتحكم في ما إذا كانت الرسوم المتحركة تراكمية
+ {:none "بلا"
+  :sum "مجموع"
+  :description "خاصية accumulate تتحكم في ما إذا كانت الرسوم المتحركة تراكمية
                 أم لا."}
 
  :renderer.attribute.impl.additive
- {:description "خاصية additive تتحكم في ما إذا كانت الرسوم المتحركة إضافية أم
+ {:replace "استبدال"
+  :sum "مجموع"
+  :description "خاصية additive تتحكم في ما إذا كانت الرسوم المتحركة إضافية أم
                 لا."}
 
  :renderer.attribute.impl.calc-mode
- {:description "خاصية calcMode تحدد وضع الاستيفاء للرسوم المتحركة."}
+ {:discrete "منفصل"
+  :linear "خطي"
+  :paced "Paced"
+  :spline "سبلن"
+  :description "خاصية calcMode تحدد وضع الاستيفاء للرسوم المتحركة."}
 
  :renderer.attribute.impl.attribute-name
  {:description "خاصية attributeName تشير إلى اسم خاصية CSS أو
@@ -589,7 +611,9 @@
   :open-command-specification "فتح مواصفات الأمر"}
 
  :renderer.attribute.impl.transform
- {:edit "تعديل التحويل"}
+ {:description "يحدد السند transform قائمة بتعريفات التحويل المطبَّقة على العنصر
+                وعلى عناصره الفرعية."
+  :edit "تعديل التحويل"}
 
  :renderer.attribute.impl.length
  {:increase "زيادة"
@@ -635,7 +659,9 @@
                 الحاجة."}
 
  :renderer.element.impl.text-content.text-node
- {:remove-text "إزالة النص"
+ {:description "تسلسل من بيانات الأحرف غير المنسّقة لعناصر محتوى النص."
+  :label "بيانات نص"
+  :remove-text "إزالة النص"
   :set-text "تعيين النص"}
 
  :renderer.attribute.impl.crossorigin
@@ -677,7 +703,9 @@
  {:help-type [:div "أدخل النص الخاص بك."]}
 
  :renderer.element.impl.custom.guide
- {:vertical "عمودي"
+ {:label "دليل"
+  :position "موضع"
+  :vertical "عمودي"
   :horizontal "أفقي"}
 
  :renderer.element.impl.custom.multiline-text
@@ -786,7 +814,10 @@
   :create-line "إنشاء خط"}
 
  :renderer.document.events
- {:save-changes "هل تريد حفظ التغييرات؟"
+ {:document-migrated "تم ترحيل المستند"
+  :document-migrated-description "أُنشئ المستند باستخدام إصدار أقدم من التطبيق
+                                  وتم ترحيله إلى أحدث إصدار."
+  :save-changes "هل تريد حفظ التغييرات؟"
   :create-doc "إنشاء مستند"
   :create-doc-from-template "إنشاء مستند من قالب"
   :load-doc "تحميل مستند"
@@ -840,8 +871,9 @@
   :newest "الأحدث"}
 
  :renderer.timeline.views
- {:speed "السرعة"
-  :filter "مرشح"
+ {:go-to-end "الانتقال إلى النهاية"
+  :go-to-start "الانتقال إلى البداية"
+  :speed "السرعة"
   :play "تشغيل"
   :pause "إيقاف مؤقت"}
 
@@ -859,10 +891,15 @@
  {:pick-angle "اختيار زاوية"}
 
  :renderer.attribute.impl.href
- {:select-file "اختيار ملف"}
+ {:description "يحدد السند href ارتباطاً بمورد بصيغة عنوان URL مرجعي. المعنى
+                الدقيق لهذا الارتباط يعتمد على سياق كل عنصر يستخدمه."
+  :select-file "اختيار ملف"}
 
  :renderer.attribute.impl.points
- {:edit-points "تحرير النقاط"
+ {:description "يحدد السند points قائمة بالنقاط. تُعرَّف كل نقطة بزوج من الأرقام
+                يمثل إحداثي X وإحداثي Y في نظام إحداثيات المستخدم. إذا كان السند
+                يحتوي على عدد فردي من الإحداثيات فسيتم تجاهل الأخيرة."
+  :edit-points "تحرير النقاط"
   :remove-point "إزالة نقطة"}
 
  :renderer.frame.views
@@ -1049,6 +1086,19 @@
  {:remove "إزالة"
   :resize-thumb "تغيير حجم لوح التحكم"
   :adjust-hue "ضبط درجة اللون"
-  :adjust-opecity "ضبط الشفافية"
+  :adjust-opacity "ضبط الشفافية"
+  :saturation-lightness "%1% تشبّع، %2% سطوع"
   :pick-color "اختيار لون"
-  :select-color-type "اختيار نوع اللون"}}
+  :select-color-type "اختيار نوع اللون"}
+
+ :renderer.shell.impl.clojurescript
+ {:label "ClojureScript"}
+
+ :renderer.shell.impl.javascript
+ {:label "JavaScript"}
+
+ :renderer.shell.impl.python
+ {:label "Python"}
+
+ :renderer.shell.views
+ {:loading-language "جارٍ تحميل اللغة..."}}

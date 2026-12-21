@@ -1,7 +1,8 @@
 {:missing "缺少 :zh-CN 的翻译"
 
  :renderer.app.views
- {:lock "锁定"
+ {:more-actions "更多对象操作"
+  :lock "锁定"
   :unlock "解锁"
   :tree "树"
   :xml "XML"
@@ -69,7 +70,8 @@
   :install-now "立即安装"}
 
  :renderer.menubar.views
- {:file "文件"
+ {:menu "菜单"
+  :file "文件"
   :recent "最近"
   :export-as "导出为"
   :edit "编辑"
@@ -80,7 +82,8 @@
   :help "帮助"}
 
  :renderer.i18n.core
- {:language "语言"}
+ {:system "系统"
+  :language "语言"}
 
  :renderer.a11y.core
  {:accessibility-filter "辅助功能过滤器"
@@ -238,6 +241,8 @@
  {:label "矩形"
   :description "元素 <rect> 是一个基本的 SVG 形状，绘制由位置、宽度和高度定义的
                 矩形。矩形可以有圆角。"
+  :position-handle "位置手柄"
+  :size-handle "大小手柄"
   :rx-handle "x 半径手柄"
   :ry-handle "y 半径手柄"}
 
@@ -303,7 +308,8 @@
   :label "文本"}
 
  :renderer.attribute.views
- {:all "全部"
+ {:select "选择 %1"
+  :all "全部"
   :browser-compatibility "浏览器兼容性"
   :learn-more "了解更多"
   :specification "规范"
@@ -382,16 +388,27 @@
                           viewBox 的元素如何适合具有不同纵横比的视口。"}
 
  :renderer.attribute.impl.restart
- {:description "restart 属性指定动画是否可以重新启动。"}
+ {:always "总是"
+  :never "从不"
+  :when-not-active "未激活时"
+  :description "restart 属性指定动画是否可以重新启动。"}
 
  :renderer.attribute.impl.accumulate
- {:description "accumulate 属性控制动画是否为累积的。"}
+ {:none "无"
+  :sum "求和"
+  :description "accumulate 属性控制动画是否为累积的。"}
 
  :renderer.attribute.impl.additive
- {:description "additive 属性控制动画是否为附加的。"}
+ {:replace "替换"
+  :sum "求和"
+  :description "additive 属性控制动画是否为附加的。"}
 
  :renderer.attribute.impl.calc-mode
- {:description "calcMode 属性指定动画的插值模式。"}
+ {:discrete "离散"
+  :linear "线性"
+  :paced "Paced"
+  :spline "样条"
+  :description "calcMode 属性指定动画的插值模式。"}
 
  :renderer.attribute.impl.attribute-name
  {:description "attributeName 属性指示在动画期间将要更改的目标元素的 CSS 属性或属性的名称。"
@@ -424,8 +441,12 @@
  {:extensions "扩展"}
 
  :renderer.tool.impl.extension.arc
- {:label "圆弧"
-  :create-arc "创建圆弧"}
+ {:arc-options "圆弧选项"
+  :label "圆弧"
+  :create-arc "创建圆弧"
+  :shape-radii "以两条半径闭合"
+  :shape-open "开放"
+  :shape-closed "闭合"}
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"
@@ -459,7 +480,8 @@
   :help "点击开始输入."}
 
  :renderer.tool.impl.misc.guide
- {:lock-guides "锁定参考线"
+ {:guide-position "参考线位置"
+  :lock-guides "锁定参考线"
   :idle "将标尺拖到画布上以创建参考线。"
   :create "放下以完成参考线。"}
 
@@ -534,7 +556,8 @@
   :open-command-specification "打开命令规范"}
 
  :renderer.attribute.impl.transform
- {:edit "编辑变换"}
+ {:description "transform 属性定义了应用于元素及其子元素的变换定义列表。"
+  :edit "编辑变换"}
 
  :renderer.attribute.impl.length
  {:increase "增加"
@@ -576,7 +599,9 @@
                 文本。可以按需调整该子文本的样式和/或位置。"}
 
  :renderer.element.impl.text-content.text-node
- {:remove-text "移除文本"
+ {:description "文本内容元素的纯字符数据序列。"
+  :label "文本数据"
+  :remove-text "移除文本"
   :set-text "设置文本"}
 
  :renderer.attribute.impl.crossorigin
@@ -616,7 +641,9 @@
  {:help-type [:div "输入您的文本。"]}
 
  :renderer.element.impl.custom.guide
- {:vertical "垂直"
+ {:label "参考线"
+  :position "位置"
+  :vertical "垂直"
   :horizontal "水平"}
 
  :renderer.element.impl.custom.multiline-text
@@ -719,7 +746,9 @@
   :create-line "创建线条"}
 
  :renderer.document.events
- {:save-changes "您要保存更改吗？"
+ {:document-migrated "文档已迁移"
+  :document-migrated-description "该文档由应用的旧版本创建，并已迁移到最新版本。"
+  :save-changes "您要保存更改吗？"
   :create-doc "创建文档"
   :create-doc-from-template "从模板创建文档"
   :load-doc "加载文档"
@@ -772,8 +801,9 @@
   :newest "最新的"}
 
  :renderer.timeline.views
- {:speed "速度"
-  :filter "过滤器"
+ {:go-to-end "跳至结尾"
+  :go-to-start "跳至开头"
+  :speed "速度"
   :play "播放"
   :pause "暂停"}
 
@@ -791,10 +821,13 @@
  {:pick-angle "选择角度"}
 
  :renderer.attribute.impl.href
- {:select-file "选择文件"}
+ {:description "href 属性以引用 URL 的形式定义到资源的链接。该链接的确切含义取决于使用它的每个元素的上下文。"
+  :select-file "选择文件"}
 
  :renderer.attribute.impl.points
- {:edit-points "编辑点"
+ {:description "points 属性定义点的列表。每个点由一对数字定义，表示用户坐标系中的 X 和 Y
+                坐标。如果属性包含奇数个坐标，则最后一个将被忽略。"
+  :edit-points "编辑点"
   :remove-point "删除点"}
 
  :renderer.frame.views
@@ -980,6 +1013,19 @@
  {:remove "删除"
   :resize-thumb "调整面板大小"
   :adjust-hue "调整色调"
-  :adjust-opecity "调整不透明度"
+  :adjust-opacity "调整不透明度"
+  :saturation-lightness "饱和度 %1%，亮度 %2%"
   :pick-color "选择颜色"
-  :select-color-type "选择颜色类型"}}
+  :select-color-type "选择颜色类型"}
+
+ :renderer.shell.impl.clojurescript
+ {:label "ClojureScript"}
+
+ :renderer.shell.impl.javascript
+ {:label "JavaScript"}
+
+ :renderer.shell.impl.python
+ {:label "Python"}
+
+ :renderer.shell.views
+ {:loading-language "正在加载语言..."}}

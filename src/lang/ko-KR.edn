@@ -1,7 +1,8 @@
 {:missing ":ko-KR에 대한 번역이 없습니다"
 
  :renderer.app.views
- {:lock "잠금"
+ {:more-actions "추가 개체 작업"
+  :lock "잠금"
   :unlock "잠금 해제"
   :tree "트리"
   :xml "XML"
@@ -72,7 +73,8 @@
   :install-now "지금 설치"}
 
  :renderer.menubar.views
- {:file "파일"
+ {:menu "메뉴"
+  :file "파일"
   :recent "최근"
   :export-as "내보내기"
   :edit "편집"
@@ -83,7 +85,8 @@
   :help "도움말"}
 
  :renderer.i18n.core
- {:language "언어"}
+ {:system "시스템"
+  :language "언어"}
 
  :renderer.a11y.core
  {:accessibility-filter "접근성 필터"
@@ -249,6 +252,8 @@
   :description "<rect> 요소는 위치, 너비, 높이로 정의된 사각형을
                 그리는 기본 SVG 모양입니다. 사각형의 모서리는
                 둥글게 할 수 있습니다."
+  :position-handle "위치 핸들"
+  :size-handle "크기 핸들"
   :rx-handle "x 반지름 핸들"
   :ry-handle "y 반지름 핸들"}
 
@@ -319,7 +324,8 @@
   :label "텍스트"}
 
  :renderer.attribute.views
- {:all "모두"
+ {:select "%1 선택"
+  :all "모두"
   :browser-compatibility "브라우저 호환성"
   :learn-more "더 알아보기"
   :specification "사양"
@@ -411,16 +417,27 @@
                           어떻게 맞춰져야 하는지를 나타냅니다."}
 
  :renderer.attribute.impl.restart
- {:description "restart 속성은 애니메이션을 다시 시작할 수 있는지 여부를 지정합니다."}
+ {:always "항상"
+  :never "절대"
+  :when-not-active "비활성일 때"
+  :description "restart 속성은 애니메이션을 다시 시작할 수 있는지 여부를 지정합니다."}
 
  :renderer.attribute.impl.accumulate
- {:description "accumulate 속성은 애니메이션이 누적적인지 여부를 제어합니다."}
+ {:none "없음"
+  :sum "합"
+  :description "accumulate 속성은 애니메이션이 누적적인지 여부를 제어합니다."}
 
  :renderer.attribute.impl.additive
- {:description "additive 속성은 애니메이션이 첨가적인지 여부를 제어합니다."}
+ {:replace "바꾸기"
+  :sum "합"
+  :description "additive 속성은 애니메이션이 첨가적인지 여부를 제어합니다."}
 
  :renderer.attribute.impl.calc-mode
- {:description "calcMode 속성은 애니메이션의 보간 모드를 지정합니다."}
+ {:discrete "이산"
+  :linear "선형"
+  :paced "Paced"
+  :spline "스플라인"
+  :description "calcMode 속성은 애니메이션의 보간 모드를 지정합니다."}
 
  :renderer.attribute.impl.attribute-name
  {:description "attributeName 속성은 애니메이션 중에 변경될 대상 요소의 CSS 속성이나 속성의
@@ -482,8 +499,12 @@
  {:extensions "확장"}
 
  :renderer.tool.impl.extension.arc
- {:label "호"
-  :create-arc "호 만들기"}
+ {:arc-options "호 옵션"
+  :label "호"
+  :create-arc "호 만들기"
+  :shape-radii "반지름 두 개로 닫힘"
+  :shape-open "열림"
+  :shape-closed "닫힘"}
 
  :renderer.tool.impl.extension.blob
  {:label "블롭"
@@ -517,7 +538,8 @@
   :help "클릭하여 입력을 시작합니다."}
 
  :renderer.tool.impl.misc.guide
- {:lock-guides "안내선 잠금"
+ {:guide-position "안내선 위치"
+  :lock-guides "안내선 잠금"
   :idle "안내선을 만들려면 눈금자를 캔버스로 드래그하세요."
   :create "안내선을 완성하려면 놓으세요."}
 
@@ -569,7 +591,8 @@
   :open-command-specification "명령 사양 열기"}
 
  :renderer.attribute.impl.transform
- {:edit "변퉘 편집"}
+ {:description "transform 속성은 요소와 그 하위 요소에 적용되는 변환 정의 목록을 정의합니다."
+  :edit "변퉘 편집"}
 
  :renderer.attribute.impl.length
  {:increase "증가"
@@ -615,7 +638,9 @@
                 위치를 조정할 수 있습니다."}
 
  :renderer.element.impl.text-content.text-node
- {:remove-text "텍스트 제거"
+ {:description "텍스트 콘텐츠 요소의 일반 문자 데이터 한 덩어리."
+  :label "텍스트 데이터"
+  :remove-text "텍스트 제거"
   :set-text "텍스트 설정"}
 
  :renderer.attribute.impl.crossorigin
@@ -660,7 +685,9 @@
  {:help-type [:div "텍스트를 입력하세요."]}
 
  :renderer.element.impl.custom.guide
- {:vertical "수직"
+ {:label "안내선"
+  :position "위치"
+  :vertical "수직"
   :horizontal "수평"}
 
  :renderer.element.impl.custom.multiline-text
@@ -768,7 +795,9 @@
   :create-line "선 생성"}
 
  :renderer.document.events
- {:save-changes "변경사항을 저장하시겠습니까?"
+ {:document-migrated "문서를 마이그레이션했습니다"
+  :document-migrated-description "이 문서는 이전 버전의 앱에서 만들어 최신 버전으로 마이그레이션되었습니다."
+  :save-changes "변경사항을 저장하시겠습니까?"
   :create-doc "문서 생성"
   :create-doc-from-template "템플릿으로 문서 생성"
   :load-doc "문서 로드"
@@ -822,8 +851,9 @@
   :newest "가장 최신"}
 
  :renderer.timeline.views
- {:speed "속도"
-  :filter "필터"
+ {:go-to-end "끝으로 이동"
+  :go-to-start "처음으로 이동"
+  :speed "속도"
   :play "재생"
   :pause "일시정지"}
 
@@ -841,10 +871,14 @@
  {:pick-angle "각도 선택"}
 
  :renderer.attribute.impl.href
- {:select-file "파일 선택"}
+ {:description "href 속성은 참조 URL 형식으로 리소스에 대한 링크를 정의합니다. 해당 링크의 정확한 의미는 이를 사용하는 각
+                요소의 컨텍스트에 따라 달라집니다."
+  :select-file "파일 선택"}
 
  :renderer.attribute.impl.points
- {:edit-points "점 편집"
+ {:description "points 속성은 점 목록을 정의합니다. 각 점은 사용자 좌표계에서 X좌표와 Y좌표를 나타내는 숫자 한 쌍으로
+                정의됩니다. 속성에 홀수개의 좌표가 있으면 마지막 좌표는 무시됩니다."
+  :edit-points "점 편집"
   :remove-point "포인트 제거"}
 
  :renderer.frame.views
@@ -1030,6 +1064,19 @@
  {:remove "제거"
   :resize-thumb "패널 크기 조정"
   :adjust-hue "색조 조정"
-  :adjust-opecity "불투명도 조정"
+  :adjust-opacity "불투명도 조정"
+  :saturation-lightness "채도 %1%, 명도 %2%"
   :pick-color "색상 선택"
-  :select-color-type "색상 유형 선택"}}
+  :select-color-type "색상 유형 선택"}
+
+ :renderer.shell.impl.clojurescript
+ {:label "ClojureScript"}
+
+ :renderer.shell.impl.javascript
+ {:label "JavaScript"}
+
+ :renderer.shell.impl.python
+ {:label "Python"}
+
+ :renderer.shell.views
+ {:loading-language "언어 불러오는 중..."}}

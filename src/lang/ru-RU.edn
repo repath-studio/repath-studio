@@ -1,7 +1,8 @@
 {:missing "Отсутствует перевод для :ru-RU"
 
  :renderer.app.views
- {:lock "Заблокировать"
+ {:more-actions "Другие действия с объектом"
+  :lock "Заблокировать"
   :unlock "Разблокировать"
   :tree "Дерево"
   :xml "XML"
@@ -72,7 +73,8 @@
   :install-now "Установить сейчас"}
 
  :renderer.menubar.views
- {:file "Файл"
+ {:menu "Меню"
+  :file "Файл"
   :recent "Недавние"
   :export-as "Экспортировать как"
   :edit "Правка"
@@ -83,7 +85,8 @@
   :help "Справка"}
 
  :renderer.i18n.core
- {:language "Язык"}
+ {:system "Системный"
+  :language "Язык"}
 
  :renderer.a11y.core
  {:accessibility-filter "Фильтр доступности"
@@ -256,6 +259,8 @@
   :description "Элемент <rect> является базовой формой SVG, которая рисует
                 прямоугольники, определённые их позицией, шириной и высотой.
                 Прямоугольники могут иметь закруглённые углы."
+  :position-handle "маркер позиции"
+  :size-handle "маркер размера"
   :rx-handle "маркер радиуса x"
   :ry-handle "маркер радиуса y"}
 
@@ -332,7 +337,8 @@
   :label "Текст"}
 
  :renderer.attribute.views
- {:all "всё"
+ {:select "Выбрать %1"
+  :all "всё"
   :browser-compatibility "Совместимость браузеров"
   :learn-more "Узнать больше"
   :specification "Спецификация"
@@ -446,19 +452,30 @@
                           соотношением сторон."}
 
  :renderer.attribute.impl.restart
- {:description "Атрибут restart указывает, может ли анимация перезапускаться или
+ {:always "Всегда"
+  :never "Никогда"
+  :when-not-active "Когда не активно"
+  :description "Атрибут restart указывает, может ли анимация перезапускаться или
                 нет."}
 
  :renderer.attribute.impl.accumulate
- {:description "Атрибут accumulate контролирует, является ли анимация
+ {:none "Нет"
+  :sum "Суммирование"
+  :description "Атрибут accumulate контролирует, является ли анимация
                 накопительной или нет."}
 
  :renderer.attribute.impl.additive
- {:description "Атрибут additive контролирует, является ли анимация аддитивной
+ {:replace "Замена"
+  :sum "Суммирование"
+  :description "Атрибут additive контролирует, является ли анимация аддитивной
                 или нет."}
 
  :renderer.attribute.impl.calc-mode
- {:description "Атрибут calcMode указывает режим интерполяции для анимации."}
+ {:discrete "Дискретный"
+  :linear "Линейный"
+  :paced "Paced"
+  :spline "Сплайн"
+  :description "Атрибут calcMode указывает режим интерполяции для анимации."}
 
  :renderer.attribute.impl.attribute-name
  {:description "Атрибут attributeName указывает имя свойства CSS или атрибута
@@ -495,8 +512,12 @@
  {:extensions "Расширения"}
 
  :renderer.tool.impl.extension.arc
- {:label "Дуга"
-  :create-arc "Создать дугу"}
+ {:arc-options "Параметры дуги"
+  :label "Дуга"
+  :create-arc "Создать дугу"
+  :shape-radii "Закрыто с двумя радиусами"
+  :shape-open "Открыто"
+  :shape-closed "Закрыто"}
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"
@@ -530,7 +551,8 @@
   :help "Щёлкните для начала ввода."}
 
  :renderer.tool.impl.misc.guide
- {:lock-guides "Заблокировать направляющие"
+ {:guide-position "позиция направляющей"
+  :lock-guides "Заблокировать направляющие"
   :idle "Перетащите линейку на холст, чтобы создать направляющую."
   :create "Отпустите, чтобы завершить создание направляющей."}
 
@@ -611,7 +633,9 @@
   :open-command-specification "Открыть спецификацию команды"}
 
  :renderer.attribute.impl.transform
- {:edit "Редактировать преобразование"}
+ {:description "Атрибут transform определяет список определений трансформации,
+                применяемых к элементу и его дочерним элементам."
+  :edit "Редактировать преобразование"}
 
  :renderer.attribute.impl.length
  {:increase "Увеличить"
@@ -659,7 +683,10 @@
                 и/или положение этого подтекста по мере необходимости."}
 
  :renderer.element.impl.text-content.text-node
- {:remove-text "Удалить текст"
+ {:description "Последовательность простых символьных данных элементов
+                текстового содержания."
+  :label "Текстовые данные"
+  :remove-text "Удалить текст"
   :set-text "Установить текст"}
 
  :renderer.attribute.impl.crossorigin
@@ -707,7 +734,9 @@
  {:help-type [:div "Введите ваш текст."]}
 
  :renderer.element.impl.custom.guide
- {:vertical "Вертикальная"
+ {:label "Направляющая"
+  :position "позиция"
+  :vertical "Вертикальная"
   :horizontal "Горизонтальная"}
 
  :renderer.element.impl.custom.multiline-text
@@ -824,7 +853,11 @@
   :create-line "Создать линию"}
 
  :renderer.document.events
- {:save-changes "Хотите сохранить ваши изменения?"
+ {:document-migrated "Документ мигрирован"
+  :document-migrated-description "Документ был создан в более старой версии
+                                  приложения и был мигрирован в последнюю
+                                  версию."
+  :save-changes "Хотите сохранить ваши изменения?"
   :create-doc "Создать документ"
   :create-doc-from-template "Создать документ из шаблона"
   :load-doc "Загрузить документ"
@@ -878,8 +911,9 @@
   :newest "Самые новые"}
 
  :renderer.timeline.views
- {:speed "Скорость"
-  :filter "Фильтр"
+ {:go-to-end "Перейти к концу"
+  :go-to-start "Перейти к началу"
+  :speed "Скорость"
   :play "Воспроизвести"
   :pause "Пауза"}
 
@@ -897,10 +931,17 @@
  {:pick-angle "Выбрать угол"}
 
  :renderer.attribute.impl.href
- {:select-file "Выбрать файл"}
+ {:description "Атрибут href определяет ссылку на ресурс в виде URL-адреса
+                ссылки. Точное значение этой ссылки зависит от контекста каждого
+                элемента, использующего её."
+  :select-file "Выбрать файл"}
 
  :renderer.attribute.impl.points
- {:edit-points "Редактировать точки"
+ {:description "Атрибут points определяет список точек. Каждая точка задаётся
+                парой чисел, представляющих координаты X и Y в пользовательской
+                системе координат. Если атрибут содержит нечётное количество
+                координат, последняя будет проигнорирована."
+  :edit-points "Редактировать точки"
   :remove-point "Удалить точку"}
 
  :renderer.frame.views
@@ -1089,6 +1130,19 @@
  {:remove "Удалить"
   :resize-thumb "Изменить размер панели"
   :adjust-hue "Настроить оттенок"
-  :adjust-opecity "Настроить непрозрачность"
+  :adjust-opacity "Настроить непрозрачность"
+  :saturation-lightness "%1% насыщенности, %2% яркости"
   :pick-color "Выбрать цвет"
-  :select-color-type "Выбрать тип цвета"}}
+  :select-color-type "Выбрать тип цвета"}
+
+ :renderer.shell.impl.clojurescript
+ {:label "ClojureScript"}
+
+ :renderer.shell.impl.javascript
+ {:label "JavaScript"}
+
+ :renderer.shell.impl.python
+ {:label "Python"}
+
+ :renderer.shell.views
+ {:loading-language "Загрузка языка..."}}

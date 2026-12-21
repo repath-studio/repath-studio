@@ -24,10 +24,10 @@
 (defmethod attribute.hierarchy/description [::element.hierarchy/element :points]
   []
   [::description
-   ["The points attribute defines a list of points. Each point is defined by a
-     pair of number representing a X and a Y coordinate in the user coordinate
-     system. If the attribute contains an odd number of coordinates, the last
-     one will be ignored."]])
+   "The points attribute defines a list of points. Each point is defined by a
+    pair of number representing a X and a Y coordinate in the user coordinate
+    system. If the attribute contains an odd number of coordinates, the last
+    one will be ignored."])
 
 (rf/reg-event-db
  ::drop-point

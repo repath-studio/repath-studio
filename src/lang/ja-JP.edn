@@ -1,7 +1,8 @@
 {:missing ":ja-JP の翻訳がありません"
 
  :renderer.app.views
- {:lock "ロック"
+ {:more-actions "その他のオブジェクト操作"
+  :lock "ロック"
   :unlock "ロック解除"
   :tree "ツリー"
   :xml "XML"
@@ -73,7 +74,8 @@
   :install-now "今すぐインストール"}
 
  :renderer.menubar.views
- {:file "ファイル"
+ {:menu "メニュー"
+  :file "ファイル"
   :recent "最近使用"
   :export-as "形式を指定してエクスポート"
   :edit "編集"
@@ -84,7 +86,8 @@
   :help "ヘルプ"}
 
  :renderer.i18n.core
- {:language "言語"}
+ {:system "システム"
+  :language "言語"}
 
  :renderer.a11y.core
  {:accessibility-filter "アクセシビリティフィルタ"
@@ -249,6 +252,8 @@
  {:label "矩形"
   :description "<rect>要素は、位置、幅、高さによって定義される矩形を描画する基本的な
                 SVG形状です。矩形の角を丸くすることもできます。"
+  :position-handle "位置ハンドル"
+  :size-handle "サイズハンドル"
   :rx-handle "x半径ハンドル"
   :ry-handle "y半径ハンドル"}
 
@@ -319,7 +324,8 @@
   :label "テキスト"}
 
  :renderer.attribute.views
- {:all "すべて"
+ {:select "%1を選択"
+  :all "すべて"
   :browser-compatibility "ブラウザ互換性"
   :learn-more "詳細を学ぶ"
   :specification "仕様"
@@ -417,16 +423,27 @@
                           示します。"}
 
  :renderer.attribute.impl.restart
- {:description "restart属性は、アニメーションを再開できるかどうかを指定します。"}
+ {:always "常に"
+  :never "決して"
+  :when-not-active "非アクティブな場合"
+  :description "restart属性は、アニメーションを再開できるかどうかを指定します。"}
 
  :renderer.attribute.impl.accumulate
- {:description "accumulate属性は、アニメーションが累積的かどうかを制御します。"}
+ {:none "なし"
+  :sum "合計"
+  :description "accumulate属性は、アニメーションが累積的かどうかを制御します。"}
 
  :renderer.attribute.impl.additive
- {:description "additive属性は、アニメーションが加算的かどうかを制御します。"}
+ {:replace "置換"
+  :sum "合計"
+  :description "additive属性は、アニメーションが加算的かどうかを制御します。"}
 
  :renderer.attribute.impl.calc-mode
- {:description "calcMode属性は、アニメーションの補間モードを指定します。"}
+ {:discrete "離散"
+  :linear "線形"
+  :paced "Paced"
+  :spline "スプライン"
+  :description "calcMode属性は、アニメーションの補間モードを指定します。"}
 
  :renderer.attribute.impl.attribute-name
  {:description "attributeName属性は、アニメーション中に変更されるターゲット
@@ -463,8 +480,12 @@
  {:extensions "拡張機能"}
 
  :renderer.tool.impl.extension.arc
- {:label "円弧"
-  :create-arc "円弧を作成"}
+ {:arc-options "円弧のオプション"
+  :label "円弧"
+  :create-arc "円弧を作成"
+  :shape-radii "二つの半径で閉じた"
+  :shape-open "開いた"
+  :shape-closed "閉じた"}
 
  :renderer.tool.impl.extension.blob
  {:label "ブロブ"
@@ -498,7 +519,8 @@
   :help "クリックして入力を開始。"}
 
  :renderer.tool.impl.misc.guide
- {:lock-guides "ガイドをロック"
+ {:guide-position "ガイド位置"
+  :lock-guides "ガイドをロック"
   :idle "定規をキャンバスにドラッグしてガイドを作成します。"
   :create "ガイドを確定するにはドロップしてください。"}
 
@@ -575,7 +597,8 @@
   :open-command-specification "コマンド仕様を開く"}
 
  :renderer.attribute.impl.transform
- {:edit "変形を編集"}
+ {:description "transform属性は、要素とその子要素に適用される変換定義のリストを定義します。"
+  :edit "変形を編集"}
 
  :renderer.attribute.impl.length
  {:increase "増加"
@@ -621,7 +644,9 @@
                 たは位置を調整できます。"}
 
  :renderer.element.impl.text-content.text-node
- {:remove-text "テキストを削除"
+ {:description "テキストコンテンツ要素のプレーンな文字データの連なり。"
+  :label "テキストデータ"
+  :remove-text "テキストを削除"
   :set-text "テキストを設定"}
 
  :renderer.attribute.impl.crossorigin
@@ -666,7 +691,9 @@
  {:help-type [:div "テキストを入力してください。"]}
 
  :renderer.element.impl.custom.guide
- {:vertical "垂直"
+ {:label "ガイド"
+  :position "位置"
+  :vertical "垂直"
   :horizontal "水平"}
 
  :renderer.element.impl.custom.multiline-text
@@ -775,7 +802,9 @@
   :create-line "線を作成"}
 
  :renderer.document.events
- {:save-changes "変更を保存しますか？"
+ {:document-migrated "ドキュメントを移行しました"
+  :document-migrated-description "ドキュメントはアプリの古いバージョンで作成され、最新バージョンに移行されました。"
+  :save-changes "変更を保存しますか？"
   :create-doc "ドキュメントを作成"
   :create-doc-from-template "テンプレートからドキュメントを作成"
   :load-doc "ドキュメントを読み込み"
@@ -829,8 +858,9 @@
   :newest "最新"}
 
  :renderer.timeline.views
- {:speed "速度"
-  :filter "フィルタ"
+ {:go-to-end "末尾へ移動"
+  :go-to-start "先頭へ移動"
+  :speed "速度"
   :play "再生"
   :pause "一時停止"}
 
@@ -848,10 +878,14 @@
  {:pick-angle "角度を選択"}
 
  :renderer.attribute.impl.href
- {:select-file "ファイルを選択"}
+ {:description "href属性は、参照URLとしてリソースへのリンクを定義します。そのリンクの正確な意味は、
+                それを使用する各要素のコンテキストに依存します。"
+  :select-file "ファイルを選択"}
 
  :renderer.attribute.impl.points
- {:edit-points "ポイントを編集"
+ {:description "points属性は点のリストを定義します。各点は、ユーザー座標系におけるX座標とY座標を表す数値のペアで定義されます。
+                属性に奇数個の座標が含まれている場合、最後は無視されます。"
+  :edit-points "ポイントを編集"
   :remove-point "ポイントを削除"}
 
  :renderer.frame.views
@@ -1038,6 +1072,19 @@
  {:remove "削除"
   :resize-thumb "パネルのサイズ変更"
   :adjust-hue "色相を調整"
-  :adjust-opecity "不透明度を調整"
+  :adjust-opacity "不透明度を調整"
+  :saturation-lightness "彩度%1%、明度%2%"
   :pick-color "色を選ぶ"
-  :select-color-type "カラータイプの選択"}}
+  :select-color-type "カラータイプの選択"}
+
+ :renderer.shell.impl.clojurescript
+ {:label "ClojureScript"}
+
+ :renderer.shell.impl.javascript
+ {:label "JavaScript"}
+
+ :renderer.shell.impl.python
+ {:label "Python"}
+
+ :renderer.shell.views
+ {:loading-language "言語を読み込んでいます..."}}

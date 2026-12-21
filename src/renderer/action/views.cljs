@@ -266,10 +266,13 @@
 (defn radio-icon-button
   [action & {:as props}]
   (when-let [action (deref-action action)]
-    [icon-button action
-     (views/merge-with-class {:class ["active:overlay"
-                                      (when (checked? action) "accent")]}
-                             props)]))
+    [views/radio-icon-button
+     (:icon action)
+     (checked? action)
+     (merge {:disabled (disabled? action)
+             :title (label action)
+             :on-click (dispatch action)}
+            props)]))
 
 (defn switch
   [action & {:as props}]

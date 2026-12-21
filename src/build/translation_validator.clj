@@ -20,6 +20,7 @@
 
 (defn lang-dir [] (io/file "src" "lang"))
 (defn src-dir [] (io/file "src"))
+(defn base-file [] (io/file (lang-dir) (str base-lang ".edn")))
 
 (defn lang-files
   [dir]
@@ -73,6 +74,49 @@
     (cond-> {}
       (seq missing) (assoc :missing-keys missing)
       (seq extra) (assoc :extra-keys extra))))
+
+(defn strip-non-code [s]
+  (-> s
+      (string/replace #"\"[^\"]*\"" " ")
+      (string/replace #";[^\n]*" " ")))
+
+(def alias-pattern
+  #"\[([a-zA-Z0-9_.-]+)\s+:(?:as-alias|as)\s+([a-zA-Z0-9_.-]+)\]")
+
+(defn translation-tokens [source]
+  (into #{}
+        (map second)
+        (concat
+         (re-seq #":label\s+\[::([a-zA-Z0-9_./-]+)" source)
+         (re-seq #"\bt\s+(?:db\s+)?\[::([a-zA-Z0-9_./-]+)" source)
+         (re-seq #"\[::(description)(?=\s|\])" source))))
+
+(defn translation-keys [file]
+  (let [source (strip-non-code (slurp file))
+        ns-str (or (second (re-find #"\(ns\s+([\w.-]+)" source)) "unknown")
+        aliases (into {}
+                      (map (fn [[_ full-ns alias-name]] [alias-name full-ns])
+                           (re-seq alias-pattern source)))]
+    (into #{}
+          (map (fn [token]
+                 (let [[ns-part name-part] (if (string/includes? token "/")
+                                             (string/split token #"/" 2)
+                                             [nil token])
+                       full-ns (or (get aliases ns-part) ns-part ns-str)]
+                   (keyword full-ns name-part))))
+          (translation-tokens source))))
+
+(defn validate-translation-keys [base-keys]
+  (->> (file-seq (io/file (src-dir)))
+       (filter #(string/ends-with? (.getName %) ".cljs"))
+       (mapcat (fn [file]
+                 (keep (fn [k]
+                         (when-not (contains? base-keys k)
+                           (str "  - " k " -> translation key not found in "
+                                (base-file)
+                                " (referenced in " file ")")))
+                       (translation-keys file))))
+       (sort)))
 
 (defn validate-source-keys
   "Verifies that every namespaced base key exists as a `::key` literal in its
@@ -218,8 +262,6 @@
       (println)
       true)))
 
-(defn base-file [] (io/file (lang-dir) (str base-lang ".edn")))
-
 (defn other-lang-files
   []
   (remove #(= base-lang (lang-id %)) (lang-files (lang-dir))))
@@ -240,7 +282,7 @@
   [source-issues]
   (if (seq source-issues)
     (do
-      (println "Base keys missing from their source namespace:")
+      (println "Translation key issues:")
       (run! println source-issues))
     (println "All base keys exist in their source namespaces.")))
 
@@ -264,7 +306,8 @@
   (let [base-keys (dictionary->keys (read-lang (base-file)))
         other-files (other-lang-files)
         issues (sort (compute-key-set-issues base-keys other-files))
-        source-issues (validate-source-keys base-keys)]
+        source-issues (concat (validate-source-keys base-keys)
+                              (validate-translation-keys base-keys))]
     (println "Validating translations against" (str base-lang ".edn") "...")
     (println)
     (print-key-set-issues issues)

@@ -46,9 +46,10 @@
        :onValueChange #(.setPlayRate (.-current editor-ref) %)}
       [:> Select/Trigger
        {:class "button px-2 bg-overlay rounded-sm"
-        :id "animation-speed"}
+        :id "animation-speed"
+        :title (i18n.views/t [::speed "Speed"])}
        [:> Select/Value
-        {:placeholder (i18n.views/t [::filter "Filter"])}
+        {:placeholder (i18n.views/t [::speed "Speed"])}
         [:div.flex.gap-1.justify-between.items-center
          {:style {:min-width "50px"}}
          [:span (str speed "x")]
@@ -98,7 +99,8 @@
      {:class "bg-primary @container/toolbar"}
      [views/icon-button "go-to-start"
       {:on-click #(.setTime (.-current timeline-ref) 0)
-       :disabled (zero? tm)}]
+       :disabled (zero? tm)
+       :title (i18n.views/t [::go-to-start "Go to start"])}]
      [views/radio-icon-button (if paused? "play" "pause") (not paused?)
       {:title (if paused?
                 (i18n.views/t [::play "Play"])
@@ -110,7 +112,8 @@
                     (.pause (.-current timeline-ref)))}]
      [views/icon-button "go-to-end"
       {:on-click #(.setTime (.-current timeline-ref) end)
-       :disabled (>= tm end)}]
+       :disabled (>= tm end)
+       :title (i18n.views/t [::go-to-end "Go to end"])}]
      [action.views/tooltip-icon-button :timeline/toggle-replay]
      [speed-select timeline-ref]
      [:span.font-mono.px-2 time-formatted]

@@ -1,7 +1,8 @@
 {:missing "Traduzione mancante per :it-IT"
 
  :renderer.app.views
- {:lock "Blocca"
+ {:more-actions "Altre azioni sull'oggetto"
+  :lock "Blocca"
   :unlock "Sblocca"
   :tree "Albero"
   :xml "XML"
@@ -73,7 +74,8 @@
   :install-now "Installa ora"}
 
  :renderer.menubar.views
- {:file "File"
+ {:menu "Menu"
+  :file "File"
   :recent "Recenti"
   :export-as "Esporta come"
   :edit "Modifica"
@@ -85,7 +87,8 @@
   :help "Aiuto"}
 
  :renderer.i18n.core
- {:language "Lingua"}
+ {:system "Sistema"
+  :language "Lingua"}
 
  :renderer.a11y.core
  {:accessibility-filter "Filtro accessibilità"
@@ -260,6 +263,8 @@
   :description "L'elemento <rect> è una forma SVG di base che disegna
                 rettangoli, definiti dalla loro posizione, larghezza e altezza.
                 I rettangoli possono avere gli angoli arrotondati."
+  :position-handle "maniglia di posizione"
+  :size-handle "maniglia di dimensione"
   :rx-handle "maniglia di raggio x"
   :ry-handle "maniglia di raggio y"}
 
@@ -337,7 +342,8 @@
   :label "Testo"}
 
  :renderer.attribute.views
- {:all "tutto"
+ {:select "Seleziona %1"
+  :all "tutto"
   :browser-compatibility "Compatibilità browser"
   :learn-more "Scopri di più"
   :specification "Specifica"
@@ -459,19 +465,30 @@
                           rapporto d'aspetto diverso."}
 
  :renderer.attribute.impl.restart
- {:description "L'attributo restart specifica se un'animazione può
+ {:always "Sempre"
+  :never "Mai"
+  :when-not-active "Quando non attivo"
+  :description "L'attributo restart specifica se un'animazione può
                 riavviarsi o meno."}
 
  :renderer.attribute.impl.accumulate
- {:description "L'attributo accumulate controlla se un'animazione è cumulativa o
+ {:none "Nessuno"
+  :sum "Somma"
+  :description "L'attributo accumulate controlla se un'animazione è cumulativa o
                 meno."}
 
  :renderer.attribute.impl.additive
- {:description "L'attributo additive controlla se un'animazione è additiva o
+ {:replace "Sostituisci"
+  :sum "Somma"
+  :description "L'attributo additive controlla se un'animazione è additiva o
                 meno."}
 
  :renderer.attribute.impl.calc-mode
- {:description "L'attributo calcMode specifica la modalità di interpolazione per
+ {:discrete "Discreto"
+  :linear "Lineare"
+  :paced "Paced"
+  :spline "Spline"
+  :description "L'attributo calcMode specifica la modalità di interpolazione per
                 l'animazione."}
 
  :renderer.attribute.impl.attribute-name
@@ -537,8 +554,12 @@
  {:extensions "Estensioni"}
 
  :renderer.tool.impl.extension.arc
- {:label "Arco"
-  :create-arc "Crea arco"}
+ {:arc-options "Opzioni arco"
+  :label "Arco"
+  :create-arc "Crea arco"
+  :shape-radii "Chiuso con due raggi"
+  :shape-open "Aperto"
+  :shape-closed "Chiuso"}
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"
@@ -572,7 +593,8 @@
   :help "Clicca per iniziare a digitare."}
 
  :renderer.tool.impl.misc.guide
- {:lock-guides "Blocca guide"
+ {:guide-position "posizione della guida"
+  :lock-guides "Blocca guide"
   :idle "Trascina il righello sulla tela per creare una guida."
   :create "Rilascia per finalizzare la guida."}
 
@@ -627,7 +649,9 @@
   :open-command-specification "Apri specifica del comando"}
 
  :renderer.attribute.impl.transform
- {:edit "Modifica trasformazione"}
+ {:description "L'attributo transform definisce un elenco di definizioni di
+                trasformazione applicate a un elemento e agli elementi figlio."
+  :edit "Modifica trasformazione"}
 
  :renderer.attribute.impl.length
  {:increase "Aumenta"
@@ -677,7 +701,10 @@
                 alle esigenze."}
 
  :renderer.element.impl.text-content.text-node
- {:remove-text "Rimuovi testo"
+ {:description "Una sequenza di dati di caratteri grezzi degli elementi di
+                contenuto di testo."
+  :label "Dati di testo"
+  :remove-text "Rimuovi testo"
   :set-text "Imposta testo"}
 
  :renderer.attribute.impl.crossorigin
@@ -725,7 +752,9 @@
  {:help-type [:div "Inserisci il tuo testo."]}
 
  :renderer.element.impl.custom.guide
- {:vertical "Verticale"
+ {:label "Guida"
+  :position "posizione"
+  :vertical "Verticale"
   :horizontal "Orizzontale"}
 
  :renderer.element.impl.custom.multiline-text
@@ -842,7 +871,11 @@
   :create-line "Crea linea"}
 
  :renderer.document.events
- {:save-changes "Vuoi salvare le tue modifiche?"
+ {:document-migrated "Documento migrato"
+  :document-migrated-description "Il documento è stato creato con una versione
+                                  precedente dell'app ed è stato migrato alla
+                                  versione più recente."
+  :save-changes "Vuoi salvare le tue modifiche?"
   :create-doc "Crea documento"
   :create-doc-from-template "Crea documento da modello"
   :load-doc "Carica documento"
@@ -896,8 +929,9 @@
   :newest "Più recente"}
 
  :renderer.timeline.views
- {:speed "Velocità"
-  :filter "Filtro"
+ {:go-to-end "Vai alla fine"
+  :go-to-start "Vai all'inizio"
+  :speed "Velocità"
   :play "Riproduci"
   :pause "Pausa"}
 
@@ -915,10 +949,18 @@
  {:pick-angle "Preleva angolo"}
 
  :renderer.attribute.impl.href
- {:select-file "Seleziona file"}
+ {:description "L'attributo href definisce un collegamento a una risorsa come
+                URL di riferimento. Il significato esatto di tale collegamento
+                dipende dal contesto di ciascun elemento che lo utilizza."
+  :select-file "Seleziona file"}
 
  :renderer.attribute.impl.points
- {:edit-points "Modifica punti"
+ {:description "L'attributo points definisce un elenco di punti. Ogni punto è
+                definito da una coppia di numeri che rappresentano una
+                coordinata X e una coordinata Y nel sistema di coordinate
+                utente. Se l'attributo contiene un numero dispari di coordinate,
+                l'ultima verrà ignorata."
+  :edit-points "Modifica punti"
   :remove-point "Rimuovi punto"}
 
  :renderer.frame.views
@@ -1106,6 +1148,19 @@
  {:remove "Rimuovi"
   :resize-thumb "Ridimensiona pannello"
   :adjust-hue "Regola la tonalità"
-  :adjust-opecity "Regola l'opacità"
+  :adjust-opacity "Regola l'opacità"
+  :saturation-lightness "%1% saturazione, %2% luminosità"
   :pick-color "Scegli un colore"
-  :select-color-type "Seleziona il tipo di colore"}}
+  :select-color-type "Seleziona il tipo di colore"}
+
+ :renderer.shell.impl.clojurescript
+ {:label "ClojureScript"}
+
+ :renderer.shell.impl.javascript
+ {:label "JavaScript"}
+
+ :renderer.shell.impl.python
+ {:label "Python"}
+
+ :renderer.shell.views
+ {:loading-language "Caricamento della lingua..."}}

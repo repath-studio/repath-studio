@@ -1,7 +1,8 @@
 {:missing "Ontbrekende vertaling voor :nl-NL"
 
  :renderer.app.views
- {:lock "Vergrendelen"
+ {:more-actions "Meer objectacties"
+  :lock "Vergrendelen"
   :unlock "Ontgrendelen"
   :tree "Boom"
   :xml "XML"
@@ -72,7 +73,8 @@
   :install-now "Nu installeren"}
 
  :renderer.menubar.views
- {:file "Bestand"
+ {:menu "Menu"
+  :file "Bestand"
   :recent "Recent"
   :export-as "Exporteren als"
   :edit "Bewerken"
@@ -83,7 +85,8 @@
   :help "Help"}
 
  :renderer.i18n.core
- {:language "Taal"}
+ {:system "Systeem"
+  :language "Taal"}
 
  :renderer.a11y.core
  {:accessibility-filter "Toegankelijkheidsfilter"
@@ -260,6 +263,8 @@
   :description "Het <rect> element is een SVG basisvorm die rechthoeken tekent,
                 gedefinieerd door hun positie, breedte en hoogte. De rechthoeken
                 kunnen afgeronde hoeken hebben."
+  :position-handle "positiegreep"
+  :size-handle "groottegreep"
   :rx-handle "x-straalgreep"
   :ry-handle "y-straalgreep"}
 
@@ -335,7 +340,8 @@
   :label "Tekst"}
 
  :renderer.attribute.views
- {:all "alle"
+ {:select "%1 selecteren"
+  :all "alle"
   :browser-compatibility "Browser compatibiliteit"
   :learn-more "Meer leren"
   :specification "Specificatie"
@@ -460,19 +466,30 @@
                           een andere beeldverhouding."}
 
  :renderer.attribute.impl.restart
- {:description "Het restart attribuut specificeert of een animatie opnieuw kan
+ {:always "Altijd"
+  :never "Nooit"
+  :when-not-active "Wanneer niet actief"
+  :description "Het restart attribuut specificeert of een animatie opnieuw kan
                 starten of niet."}
 
  :renderer.attribute.impl.accumulate
- {:description "Het accumulate attribuut controleert of een animatie cumulatief
+ {:none "Geen"
+  :sum "Som"
+  :description "Het accumulate attribuut controleert of een animatie cumulatief
                 is of niet."}
 
  :renderer.attribute.impl.additive
- {:description "Het additive attribuut controleert of een animatie additief is
+ {:replace "Vervangen"
+  :sum "Som"
+  :description "Het additive attribuut controleert of een animatie additief is
                 of niet."}
 
  :renderer.attribute.impl.calc-mode
- {:description "Het calcMode attribuut specificeert de interpolatiemodus voor de
+ {:discrete "Discreet"
+  :linear "Lineair"
+  :paced "Paced"
+  :spline "Spline"
+  :description "Het calcMode attribuut specificeert de interpolatiemodus voor de
                 animatie."}
 
  :renderer.attribute.impl.attribute-name
@@ -540,8 +557,12 @@
  {:extensions "Extensies"}
 
  :renderer.tool.impl.extension.arc
- {:label "Boog"
-  :create-arc "Boog maken"}
+ {:arc-options "Boogopties"
+  :label "Boog"
+  :create-arc "Boog maken"
+  :shape-radii "Gesloten met twee stralen"
+  :shape-open "Open"
+  :shape-closed "Gesloten"}
 
  :renderer.tool.impl.extension.blob
  {:label "Blob"
@@ -575,7 +596,8 @@
   :help "Klik om te beginnen met typen."}
 
  :renderer.tool.impl.misc.guide
- {:lock-guides "Hulplijnen vergrendelen"
+ {:guide-position "positie van de hulplijn"
+  :lock-guides "Hulplijnen vergrendelen"
   :idle "Sleep de liniaal naar het canvas om een gids te maken."
   :create "Laat los om de gids te voltooien."}
 
@@ -630,7 +652,10 @@
   :open-command-specification "Opdrachtspecificatie openen"}
 
  :renderer.attribute.impl.transform
- {:edit "Transformatie bewerken"}
+ {:description "Het transform-attribuut definieert een lijst met
+                transformatiedefinities die op een element en de onderliggende
+                elementen worden toegepast."
+  :edit "Transformatie bewerken"}
 
  :renderer.attribute.impl.length
  {:increase "Verhogen"
@@ -680,7 +705,9 @@
                 aangepast."}
 
  :renderer.element.impl.text-content.text-node
- {:remove-text "Tekst verwijderen"
+ {:description "Een reeks platte tekengegevens van tekstinhoudselementen."
+  :label "Tekstgegevens"
+  :remove-text "Tekst verwijderen"
   :set-text "Tekst instellen"}
 
  :renderer.attribute.impl.crossorigin
@@ -728,7 +755,9 @@
  {:help-type [:div "Voer uw tekst in."]}
 
  :renderer.element.impl.custom.guide
- {:vertical "Verticaal"
+ {:label "Hulplijn"
+  :position "positie"
+  :vertical "Verticaal"
   :horizontal "Horizontaal"}
 
  :renderer.element.impl.custom.multiline-text
@@ -844,7 +873,11 @@
   :create-line "Lijn maken"}
 
  :renderer.document.events
- {:save-changes "Wilt u uw wijzigingen opslaan?"
+ {:document-migrated "Document gemigreerd"
+  :document-migrated-description "Het document is gemaakt met een oudere versie
+                                  van de app en is gemigreerd naar de nieuwste
+                                  versie."
+  :save-changes "Wilt u uw wijzigingen opslaan?"
   :create-doc "Document maken"
   :create-doc-from-template "Document maken van sjabloon"
   :load-doc "Document laden"
@@ -898,8 +931,9 @@
   :newest "Nieuwste"}
 
  :renderer.timeline.views
- {:speed "Snelheid"
-  :filter "Filter"
+ {:go-to-end "Ga naar einde"
+  :go-to-start "Ga naar begin"
+  :speed "Snelheid"
   :play "Afspelen"
   :pause "Pauzeren"}
 
@@ -917,10 +951,18 @@
  {:pick-angle "Hoek kiezen"}
 
  :renderer.attribute.impl.href
- {:select-file "Bestand selecteren"}
+ {:description "Het href-attribuut definieert een koppeling naar een bron als
+                referentie-URL. De exacte betekenis van die koppeling hangt af
+                van de context van elk element dat het gebruikt."
+  :select-file "Bestand selecteren"}
 
  :renderer.attribute.impl.points
- {:edit-points "Punten bewerken"
+ {:description "Het points-attribuut definieert een lijst met punten. Elk punt
+                wordt gedefinieerd door een paar getallen die een X- en een
+                Y-coördinaat in het gebruikerscoördinatenstelsel weergeven. Als
+                het attribuut een oneven aantal coördinaten bevat, wordt de
+                laatste genegeerd."
+  :edit-points "Punten bewerken"
   :remove-point "Punt verwijderen"}
 
  :renderer.frame.views
@@ -1108,6 +1150,19 @@
  {:remove "Verwijderen"
   :resize-thumb "Paneel formaat wijzigen"
   :adjust-hue "Tint aanpassen"
-  :adjust-opecity "Deckkracht aanpassen"
+  :adjust-opacity "Deckkracht aanpassen"
+  :saturation-lightness "%1% verzadiging, %2% helderheid"
   :pick-color "Kleur kiezen"
-  :select-color-type "Kleurentype kiezen"}}
+  :select-color-type "Kleurentype kiezen"}
+
+ :renderer.shell.impl.clojurescript
+ {:label "ClojureScript"}
+
+ :renderer.shell.impl.javascript
+ {:label "JavaScript"}
+
+ :renderer.shell.impl.python
+ {:label "Python"}
+
+ :renderer.shell.views
+ {:loading-language "Taal laden..."}}
