@@ -18,7 +18,7 @@
 
 (defn tokenize
   [s]
-  (vec (remove string/blank? (string/split (or s "") #"[, ]"))))
+  (vec (remove string/blank? (string/split (or s "") #"[,\s]+"))))
 
 (defn ->type
   [s]
@@ -88,7 +88,7 @@
 (defn parse-ops
   [s]
   (when (and (string? s) (not (string/blank? s)))
-    (let [matches (re-seq #"([a-zA-Z]+)(?:[(](.*?)[)])?" s)
+    (let [matches (re-seq #"([a-zA-Z]+)(?:[(]([\s\S]*?)[)])?" s)
           ops (vec (map (fn [[_ op-type args]]
                           (parse-op (->type op-type) (tokenize args)))
                         matches))]
@@ -135,8 +135,14 @@
   [[a b c d]]
   (let [det (- (* a d) (* b c))]
     (when (>= (Math/abs det) utils.matrix/EPSILON)
-      (let [sx (Math/hypot a b)
-            theta (Math/atan2 b a)
+      (let [scale0 (Math/hypot a b)
+            theta0 (Math/atan2 b a)
+            flip-column? (and (neg? det) (neg? a))
+            sx (if flip-column? (- scale0) scale0)
+            theta1 (if flip-column? (+ theta0 Math/PI) theta0)
+            theta (if (> theta1 Math/PI)
+                    (- theta1 (* 2 Math/PI))
+                    theta1)
             sy (/ det sx)
             v1 (+ c (* sy (Math/sin theta)))
             v2 (- d (* sy (Math/cos theta)))

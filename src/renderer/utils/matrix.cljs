@@ -8,6 +8,17 @@
 
 (def identity-transform [1 0 0 1 0 0])
 
+(defn linear-scale
+  [[a b c d]]
+  (max (Math/abs a) (Math/abs b) (Math/abs c) (Math/abs d)))
+
+(defn normalize-linear
+  [[a b c d]]
+  (let [magnitude (linear-scale [a b c d])]
+    (if (zero? magnitude)
+      [a b c d]
+      [(/ a magnitude) (/ b magnitude) (/ c magnitude) (/ d magnitude)])))
+
 (m/=> identity? [:-> TransformationMatrix boolean?])
 (defn identity?
   [m]
@@ -16,9 +27,10 @@
 
 (m/=> axis-aligned? [:-> TransformationMatrix boolean?])
 (defn axis-aligned?
-  [[_a b c _d _e _f]]
-  (and (< (Math/abs b) EPSILON)
-       (< (Math/abs c) EPSILON)))
+  [[a b c d _e _f]]
+  (let [[_ nb nc _] (normalize-linear [a b c d])]
+    (and (< (Math/abs nb) EPSILON)
+         (< (Math/abs nc) EPSILON))))
 
 (m/=> point [:-> TransformationMatrix Vec2 Vec2])
 (defn point
@@ -28,15 +40,26 @@
 
 (m/=> inverse [:-> TransformationMatrix TransformationMatrix])
 (defn inverse
-  [[a b c d e f]]
-  (let [det (if (zero? (- (* a d) (* b c))) 1 (- (* a d) (* b c)))
-        i (/ 1 det)]
-    [(* d i)
-     (- (* b i))
-     (- (* c i))
-     (* a i)
-     (* i (- (* c f) (* d e)))
-     (* i (- (* b e) (* a f)))]))
+  [m]
+  (let [[a b c d e f] m
+        magnitude (linear-scale [a b c d])
+        [na nb nc nd] (normalize-linear [a b c d])
+        det (- (* na nd) (* nb nc))
+        error (cond
+                (or (not (js/isFinite magnitude))
+                    (not (js/isFinite det)))
+                "Cannot invert a matrix with non-finite values"
+
+                (zero? det)
+                "Cannot invert a singular matrix")]
+    (when error (throw (ex-info error {:matrix m})))
+    (let [i (/ 1 (* magnitude det))]
+      [(* nd i)
+       (- (* nb i))
+       (- (* nc i))
+       (* na i)
+       (* i (- (* nc f) (* nd e)))
+       (* i (- (* nb e) (* na f)))])))
 
 (m/=> inverse-point [:-> TransformationMatrix Vec2 Vec2])
 (defn inverse-point
@@ -120,7 +143,8 @@
 (m/=> scale-factor [:-> TransformationMatrix number?])
 (defn scale-factor
   [[a b c d _e _f]]
-  (Math/sqrt (* (Math/hypot a b) (Math/hypot c d))))
+  (* (Math/sqrt (Math/hypot a b))
+     (Math/sqrt (Math/hypot c d))))
 
 (m/=> translation? [:-> TransformationMatrix boolean?])
 (defn translation?
@@ -130,13 +154,17 @@
 (m/=> determinant [:-> TransformationMatrix number?])
 (defn determinant
   [[a b c d _e _f]]
-  (- (* a d) (* b c)))
+  (let [magnitude (linear-scale [a b c d])
+        [na nb nc nd] (normalize-linear [a b c d])]
+    (* magnitude magnitude (- (* na nd) (* nb nc)))))
 
 (m/=> uniform? [:-> TransformationMatrix boolean?])
 (defn uniform?
   [[a b c d _e _f]]
-  (every? #(< (Math/abs %) EPSILON) [(+ (* a c) (* b d))
-                                     (- (Math/hypot a b) (Math/hypot c d))]))
+  (let [[na nb nc nd] (normalize-linear [a b c d])]
+    (every? #(< (Math/abs %) EPSILON)
+            [(+ (* na nc) (* nb nd))
+             (- (Math/hypot na nb) (Math/hypot nc nd))])))
 
 (m/=> scale-rotation [:-> TransformationMatrix Vec2])
 (defn scale-rotation
@@ -145,6 +173,7 @@
 
 (m/=> antidiagonal? [:-> TransformationMatrix boolean?])
 (defn antidiagonal?
-  [[a _b _c d _e _f]]
-  (and (< (Math/abs a) EPSILON)
-       (< (Math/abs d) EPSILON)))
+  [[a b c d _e _f]]
+  (let [[na _ _ nd] (normalize-linear [a b c d])]
+    (and (< (Math/abs na) EPSILON)
+         (< (Math/abs nd) EPSILON))))
