@@ -2,6 +2,7 @@
 [default.extend-words]
 edn = "edn"
 juxt = "juxt"
+nd = "nd"
 
 [files]
 extend-exclude = ["src/lang/*.edn", "SECURITY.md", "android", "ios"]
