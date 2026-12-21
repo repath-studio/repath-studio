@@ -20,7 +20,9 @@
 (m/=> deregister-language [:-> App LanguageCodeIdentifier App])
 (defn deregister-language
   [db id]
-  (update db :languages dissoc id))
+  (cond-> (update db :languages dissoc id)
+    (= (:user-lang db) id)
+    (assoc :user-lang "system")))
 
 (m/=> set-translation [:-> App LanguageCodeIdentifier keyword? Translation App])
 (defn set-translation

@@ -474,7 +474,7 @@
 (mx/defn deregister-language
   "Deregisters a language."
   [id]
-  (rf/dispatch [::i18n.events/deregister-language (keyword id)]))
+  (rf/dispatch [::i18n.events/deregister-language id]))
 
 (mx/defn actions
   "Returns the registered actions."

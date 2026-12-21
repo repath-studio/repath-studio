@@ -49,7 +49,8 @@
     :dispatch-n [[::action.events/remove-action-from-group
                   :i18n/language
                   (action-id id)]
-                 [::action.events/deregister-action (action-id id)]]}))
+                 [::action.events/deregister-action (action-id id)]
+                 [::set-lang-attrs]]}))
 
 (rf/reg-event-db
  ::set-translation
