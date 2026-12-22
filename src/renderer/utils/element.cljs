@@ -10,6 +10,7 @@
    [malli.core :as m]
    [malli.transform :as m.transform]
    [reagent.dom.server :as dom.server]
+   [renderer.attribute.hierarchy :as attribute.hierarchy]
    [renderer.db :refer [BBox Vec2 JS_Element TransformationMatrix Viewbox]]
    [renderer.element.db
     :as element.db
@@ -518,6 +519,27 @@
                    (assoc :bbox (local-bbox el)))]
         {:elements [el]
          :bbox (:bbox el)}))))
+
+(m/=> transform-radii [:-> Element TransformationMatrix Element])
+(defn transform-radii
+  [el matrix]
+  (let [[a b c d _e _f] matrix
+        swapped? (utils.matrix/antidiagonal? matrix)
+        {:keys [cx cy rx ry stroke-width]} (:attrs el)
+        [cx cy rx ry] (mapv utils.length/unit->px [cx cy rx ry])
+        [cx cy] (utils.matrix/point matrix [cx cy])
+        padding (/ (utils.length/unit->px stroke-width) 2)
+        update-size (fn [ratio size]
+                      (- (* (+ size padding) (abs ratio)) padding))
+        [rx-ratio ry-ratio] (if swapped? [c b] [a d])
+        [rx-src ry-src] (if swapped? [ry rx] [rx ry])]
+    (-> el
+        (attribute.hierarchy/update-attr :cx (constantly cx))
+        (attribute.hierarchy/update-attr :cy (constantly cy))
+        (attribute.hierarchy/update-attr
+         :rx (constantly (update-size rx-ratio rx-src)))
+        (attribute.hierarchy/update-attr
+         :ry (constantly (update-size ry-ratio ry-src))))))
 
 (m/=> remove-els-fn [:-> [:set ElementId] [:set ElementId] fn?])
 (defn remove-els-fn

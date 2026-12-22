@@ -14,6 +14,7 @@
    [renderer.hierarchy :as hierarchy]
    [renderer.input.impl.pointer :as input.impl.pointer]
    [renderer.utils.attribute :as utils.attribute]
+   [renderer.utils.element :as utils.element]
    [renderer.utils.length :as utils.length]
    [renderer.utils.math :as utils.math]
    [renderer.utils.matrix :as utils.matrix]
@@ -332,26 +333,6 @@
           [(point params (start-angle el))
            (point params (end-angle el))])))
 
-(defn transform-radii
-  [el matrix]
-  (let [[a b c d _e _f] matrix
-        swapped? (utils.matrix/antidiagonal? matrix)
-        {:keys [cx cy rx ry stroke-width]} (:attrs el)
-        [cx cy rx ry] (mapv utils.length/unit->px [cx cy rx ry])
-        [cx cy] (utils.matrix/point matrix [cx cy])
-        padding (/ (utils.length/unit->px stroke-width) 2)
-        update-size (fn [ratio size]
-                      (- (* (+ size padding) (abs ratio)) padding))
-        [rx-ratio ry-ratio] (if swapped? [c b] [a d])
-        [rx-src ry-src] (if swapped? [ry rx] [rx ry])]
-    (-> el
-        (attribute.hierarchy/update-attr :cx (constantly cx))
-        (attribute.hierarchy/update-attr :cy (constantly cy))
-        (attribute.hierarchy/update-attr
-         :rx (constantly (update-size rx-ratio rx-src)))
-        (attribute.hierarchy/update-attr
-         :ry (constantly (update-size ry-ratio ry-src))))))
-
 (defn transform-angles
   [el old-params matrix]
   (let [params (arc-params el)
@@ -375,7 +356,7 @@
               (utils.matrix/antidiagonal? matrix))
     (attribute.hierarchy/update-attr el :transform matrix)
     (let [old-params (arc-params el)
-          el (transform-radii el matrix)]
+          el (utils.element/transform-radii el matrix)]
       (cond-> el
         (pos? (arc-sweep el))
         (transform-angles old-params matrix)))))
