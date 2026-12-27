@@ -517,7 +517,7 @@
 (rf/reg-event-fx
  ::print
  (fn [{:keys [db]} _]
-   (let [svg (document.handlers/->svg db)]
+   (let [svg (document.handlers/->print-html db)]
      (if (app.handlers/desktop? db)
        {::effects/ipc-invoke
         {:channel "print"

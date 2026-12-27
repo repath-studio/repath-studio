@@ -280,6 +280,18 @@
                             :width (str w)
                             :height (str h))))])))))
 
+(m/=> ->print-html [:-> App string?])
+(defn ->print-html
+  [db]
+  (let [[w h] (-> (element.handlers/root-children db)
+                  (utils.element/united-bbox)
+                  (utils.bounds/->dimensions))]
+    (str "<!doctype html><html><head><style>"
+         "@page { size: " w "pt " h "pt; margin: 0 } "
+         "body { margin: 0 } "
+         "body > svg { display: block; width: " w "pt; height: " h "pt }"
+         "</style></head><body>" (->svg db) "</body></html>")))
+
 (m/=> migrate [:-> map? map?])
 (defn migrate
   [document]
