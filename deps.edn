@@ -15,8 +15,8 @@
         org.slf4j/slf4j-nop {:mvn/version "2.0.20"}
         re-frame/re-frame {:mvn/version "1.4.7"}
         re-pressed/re-pressed {:mvn/version "0.3.2"}
-        reagent/reagent {:mvn/version "2.0.1"}
-        thheller/shadow-cljs {:mvn/version "3.6.0"}}
+        reagent/reagent {:mvn/version "2.1.0-rc1"}
+        thheller/shadow-cljs {:mvn/version "3.7.1"}}
  :aliases
  {:dev {:extra-paths ["test" "portfolio/src"]
         :extra-deps
