@@ -66,9 +66,10 @@
 (m/=> pointer [:-> App PointerEvent App])
 (defn pointer
   [db e]
-  (-> db
-      (snap.handlers/update-nearest-neighbors)
-      (input.hierarchy/pointer e)))
+  (cond-> db
+    (:active-document db)
+    (-> (snap.handlers/update-nearest-neighbors)
+        (input.hierarchy/pointer e))))
 
 (m/=> keyboard [:-> App KeyboardEvent App])
 (defn keyboard
@@ -78,9 +79,13 @@
 (m/=> wheel [:-> App WheelEvent App])
 (defn wheel
   [db e]
-  (input.hierarchy/wheel db e))
+  (cond-> db
+    (:active-document db)
+    (input.hierarchy/wheel e)))
 
 (m/=> drag [:-> App DragEvent App])
 (defn drag
   [db e]
-  (input.hierarchy/drag db e))
+  (cond-> db
+    (:active-document db)
+    (input.hierarchy/drag e)))
